@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the loop of choose an action, run it, feed the result back is what makes a system an agent. A longer prompt or a bigger model only changes what a single call can do, not the structure around it."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked 'it read the calendar by opening the booking system on its own'. The model only writes text, so what it outputs is a request: check_calendar with machine = laser cutter and date = tomorrow (option c). The program around the model runs the tool and sends the result back. The model never touches the booking system, which is why the program needs to be the one with access."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the agent is stuck repeating itself, so more steps or more context add nothing. A step limit that stops the loop and reports back is the safeguard. For your assistant, this also caps the cost of a runaway request."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The answer is 4, not 1. You wrote that the model runs the 3 tools itself, which is the same mix-up as in q2. The program runs the tools. Each model call ends with one tool request or the final answer, so the three tool requests take 3 calls and the final answer takes a 4th. Each call is billed, so a request with three tools costs about four calls, not one."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "'It sends it back to the model' is the right half: that is what the program does. The question also asked why. The reason is that the model has not seen the result yet, so it needs it as part of its next input to decide the next step or write the final answer. Next time, add that 'because' part."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is exactly right: the model is sent each tool's name and a short description, and picks the one that fits. That is why a clear description matters for your tools. The second sentence is wrong, though: the model does not remember earlier sessions on its own. Each call starts fresh, and only what the program puts in the input is seen. Any memory between sessions has to be saved and loaded by your program."
+    }
+  ],
+  "summary": "You have the loop itself and the stopping condition down, and you know the model chooses tools from their descriptions. The idea to fix is who does what: the model only writes text, including tool requests, and the program runs the tools and sends the results back. Also, the model remembers nothing between calls unless the program supplies it. Next step: redo the trace of 'Is the laser cutter free tomorrow at 3 pm, and do I need training?' on paper, writing under each step whether the model or the program does it, and counting the model calls."
+}

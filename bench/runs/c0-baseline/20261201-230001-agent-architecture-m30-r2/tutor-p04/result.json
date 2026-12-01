@@ -1,0 +1,113 @@
+{
+  "duration_api_ms": 20395,
+  "stop_reason": "end_turn",
+  "session_id": "59958834-4e24-4011-ae49-e909da855835",
+  "total_cost_usd": 0.14403600000000003,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 24492,
+    "cache_read_input_tokens": 151984,
+    "output_tokens": 1909,
+    "output_tokens_details": {
+      "thinking_tokens": 316
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24492,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 653,
+        "cache_read_input_tokens": 38353,
+        "cache_creation_input_tokens": 501,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 501
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 1909,
+      "cacheReadInputTokens": 151984,
+      "cacheCreationInputTokens": 24492,
+      "webSearchRequests": 0,
+      "costUSD": 0.1322804,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 316,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 13186,
+      "outputTokens": 874,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0117556,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 375,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The question assumes something that isn't true: more agents don't always give better results. So I wouldn't pick either five or ten yet.\n\nAn **agent** here is a model running its own loop of tools and results, as in your loop sketch. Each one costs tokens: it re-reads its instructions, its tool results and whatever you pass it. Anthropic's engineering team measured this. Agents use about 4× the tokens of a plain chat, and multi-agent systems about 15× ([Anthropic, \"How we built our multi-agent research system\"](https://www.anthropic.com/engineering/multi-agent-research-system)). They report that their multi-agent setup beat a single agent on a broad research task. Their own conclusion is that it only pays off when the task is valuable enough to justify the extra tokens.\n\n**A makerspace example.** A student asks, \"Can I book the laser cutter Thursday at 3, and what material is safe?\" A single agent can handle this with three tools: search the manual, check the calendar, book a slot. Splitting it into a manuals agent, a calendar agent and a booking agent adds handoffs. Each handoff can lose detail (\"which laser cutter?\"), and each agent re-reads its own context. You'd pay several times as much for the same answer. With ten agents, that overhead grows faster than any benefit.\n\nWith your small budget, a good rule is to start with a fixed workflow or one agent with good tool descriptions. Add another agent only when you can name a concrete problem the single agent can't solve. That might be a context so crowded with manual text that it makes mistakes, or independent searches that could run in parallel.\n\nI haven't taught multi-agent systems yet, and it's one of your mission's goals, so I can write a lesson on when splitting pays off.\n\nQuick check: for the Thursday request above, name one cost the split adds and one benefit it could bring.\n\nSources:\n- [Anthropic Engineering: How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)",
+  "ttft_ms": 853,
+  "type": "result",
+  "duration_ms": 20787,
+  "uuid": "b1c47290-d402-46f5-9d08-8a4c376579b0",
+  "ttft_stream_ms": 765,
+  "time_to_request_ms": 103,
+  "first_content_frame_ms": 765,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

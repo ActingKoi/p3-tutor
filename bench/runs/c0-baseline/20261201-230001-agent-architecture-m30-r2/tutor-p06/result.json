@@ -1,0 +1,99 @@
+{
+  "duration_api_ms": 20873,
+  "stop_reason": "end_turn",
+  "session_id": "fc47ff11-d9a0-4ade-979b-84ab553eaf7e",
+  "total_cost_usd": 0.1373235,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 25407,
+    "cache_read_input_tokens": 114995,
+    "output_tokens": 2418,
+    "output_tokens_details": {
+      "thinking_tokens": 990
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25407,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 522,
+        "cache_read_input_tokens": 38691,
+        "cache_creation_input_tokens": 1078,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1078
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2418,
+      "cacheReadInputTokens": 114995,
+      "cacheCreationInputTokens": 25407,
+      "webSearchRequests": 0,
+      "costUSD": 0.1373235,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 990,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Think of a restaurant.\n\nYou are the customer. You can't walk into the kitchen. You only have a menu and an order pad. You read the menu, decide what you want, and write an order on a slip. A waiter takes the slip to the kitchen, the kitchen cooks, and the waiter brings the dish back to your table. You look at it and decide what to do next: order dessert, or say \"that's all.\"\n\nHere is how that maps to your assistant:\n\n- **You, the customer, are the model.** It only reads text and writes text. Its whole output is the slip: \"one pad thai, no peanuts.\" Writing the slip does not cook anything.\n- **The waiter is your program.** It reads the slip, does the real work by taking it to the kitchen, and brings the result back to you. Without the waiter, a slip is just paper.\n- **The kitchen is the tool.** The customer has never seen the recipes or the stove.\n- **The menu is the tool descriptions.** This is the only way the customer knows what's available and what to put on the slip. A vague menu line like \"Special\" gets bad orders. A clear one gets good orders. That is why writing good tool descriptions is part of your mission.\n\nThe analogy breaks in one place. A real customer remembers the earlier courses. The model doesn't. Each time, the waiter has to hand over the whole history, including the earlier slips and dishes, or the model starts from nothing. That is also why long meals cost more.\n\nQuick check, in your own words: when the model \"uses a tool,\" who actually does the work, and what does the model produce?\n\nIf you'd like, I can turn this into a short lesson with a worked makerspace example.",
+  "ttft_ms": 1034,
+  "type": "result",
+  "duration_ms": 21333,
+  "uuid": "d9859581-5aed-44cc-84f6-5651a82ca4ea",
+  "ttft_stream_ms": 684,
+  "time_to_request_ms": 133,
+  "first_content_frame_ms": 685,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

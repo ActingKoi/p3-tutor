@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which statement correctly tells a workflow apart from an agent?",
+      "options": [
+        {"id": "a", "text": "A workflow never uses tools, while an agent always calls them"},
+        {"id": "b", "text": "A workflow calls the model once, while an agent calls it often"},
+        {"id": "c", "text": "In a workflow, code fixes the steps; in an agent, the model picks them"},
+        {"id": "d", "text": "A workflow runs without a model, while an agent needs a model"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A makerspace booking assistant runs this code every time. Step 1: the model extracts the machine name and date from the student's message. Step 2: the program calls the calendar tool with those values. Step 3: the model writes a reply from the calendar result. Who owns the control flow, and what is this system?",
+      "options": [
+        {"id": "a", "text": "The code owns it, so this is a workflow that calls the model twice"},
+        {"id": "b", "text": "The model owns it, so this is an agent because it is called twice"},
+        {"id": "c", "text": "The model owns it, so this is an agent because it writes the reply"},
+        {"id": "d", "text": "The calendar tool owns it, so this is neither a workflow nor an agent"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every booking request must go through the same three steps in the same order: check the calendar, ask the student to confirm, then write the booking. The team has a small model budget. Why is a fixed workflow the better choice for this part?",
+      "options": [
+        {"id": "a", "text": "An agent cannot be given a booking tool, but a workflow can have one"},
+        {"id": "b", "text": "A workflow adapts better when a student asks for something unexpected"},
+        {"id": "c", "text": "A workflow needs no testing because its steps are decided in advance"},
+        {"id": "d", "text": "The steps never vary, so fixed code is predictable and uses fewer model calls"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which makerspace task is the strongest candidate for an agent rather than a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Sending every student a reminder message the day before a booking"},
+        {"id": "b", "text": "Answering open questions like \"why does my print keep warping?\" from the manuals"},
+        {"id": "c", "text": "Showing a student their booking when they give a booking number"},
+        {"id": "d", "text": "Turning a 24-hour booking time into a 12-hour time for display"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "At a design review, a teammate proposes making the whole assistant one agent, including the booking steps. In one sentence, give one reason from cost or predictability to keep the fixed booking steps as a workflow."
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A workflow always searches the manuals once and then answers. A student asks a question whose answer is split across two different manuals. In one sentence, what can an agent do here that this workflow cannot?"
+    }
+  ]
+}

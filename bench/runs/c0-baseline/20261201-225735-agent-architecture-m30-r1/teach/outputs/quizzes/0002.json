@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "An agent has just received a tool result and is about to make its next model call within the same request. How does the model come to know what happened in the earlier steps?",
+      "options": [
+        {"id": "a", "text": "The model keeps its earlier steps in its own internal memory"},
+        {"id": "b", "text": "The program sends the earlier steps again as part of the input"},
+        {"id": "c", "text": "The tool server tells the model what it did in earlier steps"},
+        {"id": "d", "text": "The model re-derives the steps from the final question alone"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An agent's instructions take 2,000 tokens. A request makes four tool calls and then writes its final answer, so the model is called 5 times. Each tool result is 1,000 tokens, and every call re-sends the instructions plus all earlier tool results. Ignoring all other text, how many input tokens are sent in total across the 5 calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student finishes the bandsaw training today. Next week they open a brand-new chat with your assistant, which uses the model through an API. What must be true for the assistant to know the training is done?",
+      "options": [
+        {"id": "a", "text": "The model remembers the student from last week's chat"},
+        {"id": "b", "text": "A bigger context window carries last week's chat forward"},
+        {"id": "c", "text": "A larger model will learn the fact from its chats"},
+        {"id": "d", "text": "The program saved the fact and loads it into the new chat"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your makerspace manuals total several million tokens. In one or two sentences, why is it better to retrieve the few relevant chunks for each question than to put all the manuals in the context?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant's booking tool returns the whole month's calendar (8,000 tokens) on every call, and the model needs one day. Requests use six model calls, and token cost is your main worry. Which change helps most?",
+      "options": [
+        {"id": "a", "text": "Make the tool accept a date and return only that day"},
+        {"id": "b", "text": "Add an instruction asking the model to read it faster"},
+        {"id": "c", "text": "Save the full calendar in the student's notes between visits"},
+        {"id": "d", "text": "Move to a model with a larger context window"}
+      ]
+    }
+  ]
+}

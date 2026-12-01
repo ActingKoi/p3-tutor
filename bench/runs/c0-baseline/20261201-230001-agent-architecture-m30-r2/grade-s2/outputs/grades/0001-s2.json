@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. What makes a system an agent is the loop: the model picks an action, the program runs it, and the result comes back for the next step. A longer prompt or a bigger model changes what one call can do, not the structure of the system."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The model only writes a structured request naming check_calendar with the machine and date as arguments. The program around it runs the tool. Keep this in mind for q4 and q6."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked 'left to run longer, it will eventually fix the bug'. That is tempting because more tries often help a person. But this agent gets the same failing result every step, so more steps add nothing, and all 40 are already in its context. The loop needs a stopping condition: a step limit that ends it and reports back to a person. It also protects your model budget, since every extra step costs money."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your number, 4, is right: three tool requests plus the final answer. But your reason says the model 'runs' each tool itself. It does not. Each call ends with the model requesting one tool; the program runs it and calls the model again with the result. So the count is one model call for the question and one for each of the three results. The tool runs are not model calls."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right on both parts. The result goes back in as the next input, and the model uses it to decide its next step. Your group-chat comparison works: each tool result is a new message the model then replies to. Remember that the program also calls the model again, which is what starts that next turn."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name does matter, and the model never sees the code, so you are right about that. But the model relies on the whole tool description: the name, what the tool does, and the parameters it takes. A name alone can mislead. For example, 'check_calendar' does not say whether it wants a machine or a date. Writing clear descriptions is one of your mission goals, so this is worth getting precise."
+    }
+  ],
+  "summary": "You have the agent loop down: what makes an agent, what the model outputs when it uses a tool, and how results return to it. Two things to work on. First, the program runs the tools, not the model; your q4 reasoning slipped back to the model running them. Second, loops need a stopping condition, because more steps do not fix a repeating failure. Next step: reread your agent-loop notes and write one sentence on who does what in each step (model versus program). Then think about what a good description for check_calendar would contain, since the model picks tools from descriptions, not names alone."
+}

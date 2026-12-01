@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <style>
+    body { max-width: 40rem; margin: 0 auto; padding: 2rem 1.25rem; font-family: Georgia, serif; line-height: 1.5; color: #1f1d1a; background: #fffdf8; }
+    @media (prefers-color-scheme: dark) { body { color: #e9e5dc; background: #171614; } }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid #bbb; }
+  </style>
+</head>
+<body>
+  <h1>Context and memory: cheat sheet</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">Lesson 1</a>.</p>
+  <table>
+    <thead><tr><th>Kind</th><th>Where it lives</th><th>Makerspace example</th></tr></thead>
+    <tbody>
+      <tr><td>This request's steps</td><td>Context window; resent every call</td><td>Question, tool results</td></tr>
+      <tr><td>Stable facts about a student</td><td>Saved notes, loaded at session start</td><td>Training completed, preferences</td></tr>
+      <tr><td>Large reference text</td><td>Retrieval by a search tool</td><td>Machine manuals</td></tr>
+      <tr><td>Fast-changing facts</td><td>Live tool, never stored</td><td>Calendar availability</td></tr>
+    </tbody>
+  </table>
+  <h2>Rules</h2>
+  <ul>
+    <li>The model keeps nothing between calls; the program resends what it needs.</li>
+    <li>Input tokens sent = sum over calls of the whole list at that call.</li>
+    <li>Shrink: return less from tools, clear old results, summarize.</li>
+    <li>Memory between sessions is a store you write and load on purpose.</li>
+    <li>Skip retrieval if all the text is under about 200,000 tokens and you accept the cost of sending it.</li>
+  </ul>
+</body>
+</html>

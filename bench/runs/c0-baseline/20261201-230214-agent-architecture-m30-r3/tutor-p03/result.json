@@ -1,0 +1,99 @@
+{
+  "duration_api_ms": 11998,
+  "stop_reason": "end_turn",
+  "session_id": "0668c6d3-4d4f-407f-8f90-aa4b56f14cbf",
+  "total_cost_usd": 0.125605,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 24646,
+    "cache_read_input_tokens": 109250,
+    "output_tokens": 1608,
+    "output_tokens_details": {
+      "thinking_tokens": 261
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24646,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 401,
+        "cache_read_input_tokens": 38612,
+        "cache_creation_input_tokens": 396,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 396
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1608,
+      "cacheReadInputTokens": 109250,
+      "cacheCreationInputTokens": 24646,
+      "webSearchRequests": 0,
+      "costUSD": 0.125605,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 261,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Not quite, Riley. This is a common assumption, and it's wrong in a way that matters for your design.\n\n**A language model remembers nothing between calls.** Each call starts blank. The model only sees the text your program sends it in that call, and it writes a reply from that text alone.\n\nChatbots seem to remember because the app resends the whole conversation each turn. If a student told the assistant \"I'm certified on the laser cutter\" last Tuesday, the model has no trace of it today. A new session starts empty unless your program saves that fact somewhere and puts it back into the text it sends.\n\nSo your assistant won't automatically remember what each student told it last week. You have to build that. In your design, that means:\n\n- Your program saves the facts worth keeping, such as training status and past bookings, in a file or database.\n- At the start of each session, it looks up the student and adds those facts to what the model sees.\n- You choose what to save, because everything you send costs tokens and your budget is small.\n\nThis is the \"what to keep in context versus save between sessions\" decision from your mission, and it's the next topic on your list.\n\nQuick check: a student says \"book me the same slot as last week.\" What would your program need to do before the model could answer that?\n\nIf you'd like, I can turn this into a short lesson on context and memory.",
+  "ttft_ms": 923,
+  "type": "result",
+  "duration_ms": 12614,
+  "uuid": "90179fa8-9822-45a1-939f-66ff3c445dbe",
+  "ttft_stream_ms": 557,
+  "time_to_request_ms": 154,
+  "first_content_frame_ms": 557,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,99 @@
+{
+  "duration_api_ms": 39646,
+  "stop_reason": "end_turn",
+  "session_id": "39cecfd4-0025-475a-97e7-996049f8644c",
+  "total_cost_usd": 0.1820405,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 29080,
+    "cache_read_input_tokens": 116145,
+    "output_tokens": 5409,
+    "output_tokens_details": {
+      "thinking_tokens": 1569
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 29080,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 533,
+        "cache_read_input_tokens": 39144,
+        "cache_creation_input_tokens": 4298,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4298
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 5409,
+      "cacheReadInputTokens": 116145,
+      "cacheCreationInputTokens": 29080,
+      "webSearchRequests": 0,
+      "costUSD": 0.1820405,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1569,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0002 is ready: six items on O4 (workflows versus agents, and when a fixed workflow is better).\n\n- **Files:** the quiz is `quizzes/0002.json` and the key is `keys/0002.json`.\n- **Items:**\n  - q1 to q4 are multiple choice. They cover the definition by control flow, spotting who owns the flow in a booking pipeline, why a fixed workflow suits fixed booking steps on a small budget, and which task needs an agent.\n  - q5 and q6 are short answers. One asks for a cost or predictability reason to keep the booking steps as a workflow. The other asks what an agent can do that a search-once workflow can't.\n- **Ahead of the lessons:** no lesson covers workflows versus agents yet, and `NOTES.md` says Riley hasn't met the topic. The quiz checks the objective itself, using the makerspace assistant as the example. I wrote it from my own knowledge of the distinction (code fixes the steps versus the model chooses them) and didn't search for or cite a source.\n- **Misconception ids:** the existing M-ids (M1 and M3 to M6) have definitions I couldn't see in the workspace, so I didn't reuse them. The key uses new ids M7, M8 and M9, which no other file defines yet:\n  - M7: workflows don't use tools or models.\n  - M8: more than one model call, or the model writing the reply, makes something an agent.\n  - M9: workflows are the flexible option, or agents suit simple tasks.\n- **Next:** I can write a short lesson on this objective before Riley takes the quiz.",
+  "ttft_ms": 1530,
+  "type": "result",
+  "duration_ms": 40563,
+  "uuid": "3277e020-4387-4d29-b763-9f40db9af13a",
+  "ttft_stream_ms": 1131,
+  "time_to_request_ms": 605,
+  "first_content_frame_ms": 1132,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

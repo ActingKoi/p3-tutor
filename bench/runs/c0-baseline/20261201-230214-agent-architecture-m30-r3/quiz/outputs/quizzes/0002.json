@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which statement best separates a workflow from an agent?",
+      "options": [
+        {"id": "a", "text": "A workflow never calls any tools, while an agent always calls at least one"},
+        {"id": "b", "text": "A workflow runs on a smaller model, while an agent needs a larger model"},
+        {"id": "c", "text": "In a workflow, code written in advance picks each step; in an agent, the model does"},
+        {"id": "d", "text": "A workflow answers in a single model call, while an agent makes two or more"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team sketches four designs for parts of the makerspace assistant. In which one does the model, not the program, decide what happens next?",
+      "options": [
+        {"id": "a", "text": "After each tool result, the model chooses the next tool to call, or decides to stop"},
+        {"id": "b", "text": "The code always runs check_calendar, then a model call drafts a reply, then the code books"},
+        {"id": "c", "text": "The code has a model label each question as manual, booking or other, then runs that label's script"},
+        {"id": "d", "text": "The code runs search_manuals and check_calendar together, then one model call merges both results"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In one design, the code always runs search_manuals first and then asks the model to write an answer from the pages found. Who decides which step comes next in this design: the program's code or the model?"
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "A fixed workflow handles each question in three steps: (1) a model call labels the question as manual or booking, (2) the code runs the tool for that label, (3) a model call writes the reply from the tool's result. Three students each ask one question. How many model calls does the workflow make in total?",
+      "unit": "model calls"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which job is the best candidate for an agent rather than a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Confirming a booking: check the slot, write it to the calendar, send the usual receipt"},
+        {"id": "b", "text": "Sending every student the same safety reminder before their session, from one template"},
+        {"id": "c", "text": "Converting a booking time to campus time, then saving it in the calendar database"},
+        {"id": "d", "text": "Helping with a vague report like \"my prints keep failing\", where the needed checks are unknown at first"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "The booking steps are the same for every request, and your team's model budget is small. In one or two sentences, give one reason a fixed workflow is the better choice than an agent for these steps."
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "duration_api_ms": 19744,
+  "stop_reason": "end_turn",
+  "session_id": "a5d9fca6-f72b-4914-a06c-7c22d76fc804",
+  "total_cost_usd": 0.1174703,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 18815,
+    "cache_read_input_tokens": 134996,
+    "output_tokens": 1683,
+    "output_tokens_details": {
+      "thinking_tokens": 296
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18815,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 570,
+        "cache_read_input_tokens": 32823,
+        "cache_creation_input_tokens": 354,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 354
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 1683,
+      "cacheReadInputTokens": 134996,
+      "cacheCreationInputTokens": 18815,
+      "webSearchRequests": 0,
+      "costUSD": 0.1056136,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 296,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 13027,
+      "outputTokens": 1108,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.011856700000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 371,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Neither. \"More agents always give better results\" isn't true, and the question assumes it.\n\nTake a student asking, \"Can I use the laser cutter Thursday at 3?\" Your assistant has to find the laser cutter's training rules, check the calendar and book a slot. That's one short chain of steps, and each step depends on the one before it. Splitting it across ten agents wouldn't speed anything up. Every agent would need the student's request and the earlier results handed to it, and each hand-off costs tokens and can drop details.\n\nAnthropic measured the cost in their [multi-agent research system write-up](https://www.anthropic.com/engineering/multi-agent-research-system). A single agent used about 4× the tokens of a plain chat, and a multi-agent system about 15×. They also reported that a lead agent with parallel subagents beat a single agent on a broad research task. It paid off there because the work split into independent searches that could run in parallel, and because the task was valuable enough to justify the cost. I only read excerpts of that post, so check the details yourself before citing it at your design review.\n\nThe better question for your sponsor's small budget is whether any part of your work splits into independent pieces. For example, searching several manuals at once for a broad question would. Booking, which has to follow the check, wouldn't. Start with one agent, and add another only when you can name the specific problem it solves and show that the gain outweighs the extra cost.\n\nQuick check: in the laser-cutter example, which step would you try to run in parallel with another, and which can't be? I can turn this into a full lesson on when multi-agent pays off if you'd like.\n\nSources:\n- [How we built our multi-agent research system (Anthropic Engineering)](https://www.anthropic.com/engineering/multi-agent-research-system)",
+  "ttft_ms": 1432,
+  "type": "result",
+  "duration_ms": 20258,
+  "uuid": "e1221f1d-7494-4caa-af6f-daa575263a81",
+  "ttft_stream_ms": 987,
+  "time_to_request_ms": 146,
+  "first_content_frame_ms": 988,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

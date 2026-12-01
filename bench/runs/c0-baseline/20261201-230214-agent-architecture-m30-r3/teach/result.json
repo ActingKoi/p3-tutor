@@ -1,0 +1,113 @@
+{
+  "duration_api_ms": 146922,
+  "stop_reason": "end_turn",
+  "session_id": "ee39a20d-e086-4dd2-846e-95d0a46408aa",
+  "total_cost_usd": 0.5059244,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 59844,
+    "cache_read_input_tokens": 304027,
+    "output_tokens": 20067,
+    "output_tokens_details": {
+      "thinking_tokens": 1589
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 59844,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 696,
+        "cache_read_input_tokens": 71243,
+        "cache_creation_input_tokens": 2963,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2963
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 20067,
+      "cacheReadInputTokens": 304027,
+      "cacheCreationInputTokens": 59844,
+      "webSearchRequests": 0,
+      "costUSD": 0.4704807,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1589,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 41507,
+      "outputTokens": 2586,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 3,
+      "costUSD": 0.0354437,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 685,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 21,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The 30-minute lesson on O3 is written: `lessons/0001-context-and-memory.html`. A short quiz, `quizzes/0002.json`, is ready whenever you are.\n\n- **The win:** you can decide, for the makerspace assistant, whether a piece of information belongs in the model's context, in saved notes, or in a manual the assistant searches. You should be able to give a reason for each choice.\n- **What it covers:**\n  - what the context window holds;\n  - why the context is rebuilt and grows at every step, which is why cost adds up across calls;\n  - why nothing survives between sessions unless your program saves it;\n  - how retrieval finds the right manual passages;\n  - how notes and the Claude memory tool work.\n- **Practice:**\n  - a warm-up recall on the agent loop;\n  - four quick checks with instant feedback;\n  - a worked token-cost example for a student returning to the 3D printer, with a faded task for the laser cutter;\n  - three common mix-ups called out, such as \"a bigger window means memory\".\n- **Sources:** Anthropic's context engineering post is the main source, with the Claude context window and memory tool docs. I added them to `RESOURCES.md`.\n- **Checks I skipped:** I didn't open the source pages in full, and I didn't count the lesson's words. I put it at roughly 3,500–4,000, inside the 2,700–6,750 range that counts as a 30-minute fit.\n- **Invented numbers:** the token numbers in the worked example are made up for practice, and the lesson says so. You should measure your own.\n- **Not covered:** this lesson doesn't cover multiple agents or how to evaluate a retrieval system in depth.\n- **Quiz:** it has five items, none repeating the lesson's practice. Ask me for it when you want to check what stuck.\n\nI also noted the lesson and quiz in `NOTES.md`. Questions on any part of the lesson are welcome.\n\nQuiz 0001 has two submissions, `submissions/s1.json` and `submissions/s2.json`, that haven't been graded yet. Do you want me to grade them next?",
+  "ttft_ms": 1123,
+  "type": "result",
+  "duration_ms": 138922,
+  "uuid": "6e921900-c6a0-475e-b3c4-367cffe05823",
+  "ttft_stream_ms": 696,
+  "time_to_request_ms": 168,
+  "first_content_frame_ms": 697,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student chats with your makerspace assistant on Monday and closes the window. On Thursday they start a new session. Your program does nothing special at the start. What does the model have about Monday?",
+      "options": [
+        {"id": "a", "text": "A short summary it wrote itself when Monday's session ended"},
+        {"id": "b", "text": "The full Monday conversation, because the window keeps old chats"},
+        {"id": "c", "text": "Nothing, because it receives only what the program sends it"},
+        {"id": "d", "text": "The student's name and training status, learned during the chat"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Your agent's first model call receives 3,000 tokens (system prompt, tool descriptions and the question). After every call, the program adds 500 tokens (the model's tool request plus the tool result) to the running context and resends all of it on the next call. The agent makes 4 model calls in total. How many input tokens are sent across all 4 calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A 400-page laser cutter manual is available. A student asks how to clean the lens. Which approach best fits a small model budget?",
+      "options": [
+        {"id": "a", "text": "Search the manual and send only the few best-matching passages"},
+        {"id": "b", "text": "Send the whole manual so that the model cannot miss anything"},
+        {"id": "c", "text": "Send the first fifty pages, since they usually cover basics"},
+        {"id": "d", "text": "Send nothing and rely on what the model learned in training"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one word, where must a student's training status be stored so that it survives from one session to the next: inside the context window, or outside it?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Which of these should your assistant NOT save as a note for later sessions, and instead look up fresh with a tool when needed?",
+      "options": [
+        {"id": "a", "text": "Whether the student completed the laser cutter safety class"},
+        {"id": "b", "text": "Which machine the student said they use most often"},
+        {"id": "c", "text": "Whether the 3D printer is booked on Friday afternoon"},
+        {"id": "d", "text": "The student's preferred name for the assistant to use"}
+      ]
+    }
+  ]
+}

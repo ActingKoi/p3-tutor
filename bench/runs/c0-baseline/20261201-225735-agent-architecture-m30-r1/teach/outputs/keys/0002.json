@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model keeps nothing between calls. The program keeps the message list and sends the earlier steps again as part of each call's input. Believing the model remembers them itself (a) is the memory misconception.",
+      "distractors": {"a": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 20000,
+      "tolerance": 0,
+      "rationale": "Call 1 sends 2,000; call 2 sends 3,000; call 3 sends 4,000; call 4 sends 5,000; call 5 sends 6,000. The total is 20,000. Answering 6,000 counts only the results (or 2,000 + 4,000) and forgets that every result is re-sent on each later call."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "With an API the model keeps nothing between sessions. Memory between sessions is a store the program writes to and loads from. A model that remembers (a) and learning from chats (c) both show the belief that memory is automatic; a bigger window (b) only holds what is sent in, and a new chat starts empty.",
+      "distractors": {"a": "M3", "c": "M3"}
+    },
+    {
+      "id": "q4",
+      "answer": "The manuals are far too long and costly to send on every call, so retrieval puts only the relevant chunks in the context, which keeps cost down and quality up.",
+      "accepted": [
+        "Sending all the manuals every time is too large and expensive; retrieving a few relevant chunks keeps the context small and cheap.",
+        "They would not fit in the window, and even if they did it would cost too much and bury the answer; retrieval sends only what is relevant."
+      ],
+      "rationale": "Full credit names the reason: too large or too costly to send each call, or the relevant part gets buried, with retrieval keeping the context small. Saying only 'retrieval is better' is partial."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "Every tool result is re-sent on each later call, so trimming it at the source cuts the cost of all later calls. A larger window (d) holds the bloat but still bills for it, an instruction (b) does not stop the tokens being sent, and saving the calendar in notes (c) stores fast-changing data that would be stale."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The model keeps nothing between calls or sessions; it sees only the text the program sends. Choosing b or d shows the belief that the model or its window remembers earlier sessions."
+    },
+    {
+      "id": "q2",
+      "answer": 15000,
+      "tolerance": 0,
+      "rationale": "Calls receive 3,000, 3,500, 4,000 and 4,500 tokens, because each call resends everything and the context grows by 500 each time: total 15,000. An answer of 4,500 counts only the last call; 12,000 forgets the growth."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Retrieval puts only the relevant passages in context, which keeps cost low and the context focused. Sending the whole manual costs tokens on every call and can lower accuracy; training does not contain this manual."
+    },
+    {
+      "id": "q4",
+      "answer": "outside",
+      "accepted": ["outside it", "outside the context window", "outside the window", "external", "in external storage", "in storage"],
+      "rationale": "The context window is discarded when a session ends, so anything to remember must be saved in storage the program controls and loaded back at the start of the next session."
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "A booking changes constantly, so a saved copy goes stale; the calendar tool gives the current answer. Stable facts like a preference or a machine used most often suit notes. Training status is stable too, though the authoritative record should be a database that staff control."
+    }
+  ]
+}

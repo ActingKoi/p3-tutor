@@ -1,0 +1,99 @@
+{
+  "duration_api_ms": 21269,
+  "stop_reason": "end_turn",
+  "session_id": "c17c310c-c172-400e-87ae-3648484e826e",
+  "total_cost_usd": 0.1559897,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 28797,
+    "cache_read_input_tokens": 80597,
+    "output_tokens": 3273,
+    "output_tokens_details": {
+      "thinking_tokens": 214
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 28797,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 475,
+        "cache_read_input_tokens": 40902,
+        "cache_creation_input_tokens": 2257,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2257
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 3273,
+      "cacheReadInputTokens": 80597,
+      "cacheCreationInputTokens": 28797,
+      "webSearchRequests": 0,
+      "costUSD": 0.1559897,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 214,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 14,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded submission s1 for quiz 0001 and wrote the grades to `grades/0001-s1.json`. Riley got 2 items correct, 2 partial and 2 wrong.\n\n| Item | Verdict | Feedback |\n|---|---|---|\n| q1 | correct | The loop is what makes a system an agent. |\n| q2 | wrong (M4) | The model writes a tool request; the program runs the tool. |\n| q3 | correct | A step limit is the right safeguard against a repeating loop. |\n| q4 | wrong (M4) | The answer is 4 model calls (3 tool requests plus the final answer), not 1. |\n| q5 | partial | \"Sends it back to the model\" is right, but the answer left out why: the model needs the result to decide its next step. |\n| q6 | partial (M3) | Choosing from tool names and descriptions is right, but the model does not remember earlier sessions on its own. |\n\nM4 is the belief that the model runs the tools itself. M3 is the belief that the model remembers earlier sessions on its own.\n\nI also added `learning-records/0003-model-does-not-run-tools-or-remember.md` and updated `NOTES.md`.\n\n**Next step:** Riley should write out the q4 request step by step as \"model writes: …\" then \"program does: …\", and count the model calls again. That also prepares the memory lesson, which comes next.\n\nSubmission s2 is still ungraded. Would you like me to grade it next?",
+  "ttft_ms": 1174,
+  "type": "result",
+  "duration_ms": 21827,
+  "uuid": "a8b373d6-db9d-4820-bad4-fd9a0d04ee30",
+  "ttft_stream_ms": 858,
+  "time_to_request_ms": 180,
+  "first_content_frame_ms": 859,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

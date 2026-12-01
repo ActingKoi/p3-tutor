@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student chatted with your makerspace assistant on Monday and returns on Thursday to start a new conversation. Your program calls the model with only the instructions, the tool list and the new question. What does the model know about Monday?",
+      "options": [
+        {"id": "a", "text": "Everything, because a model keeps every earlier chat in its own memory"},
+        {"id": "b", "text": "Only a summary, which the model writes itself between the two chats"},
+        {"id": "c", "text": "Nothing, because the Monday chat is not in the context it received"},
+        {"id": "d", "text": "Everything that fit, because the window keeps the most recent chats"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "In one request the model is called 3 times. The program resends the whole growing context each time. The context holds 1,000 tokens at call 1, 1,500 tokens at call 2 and 2,500 tokens at call 3. How many tokens are sent to the model in total across the three calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant must answer questions from 300 pages of machine manuals, and most questions need only one or two paragraphs. Which design fits best?",
+      "options": [
+        {"id": "a", "text": "Search an index of chunks and add the best few to the context"},
+        {"id": "b", "text": "Paste all 300 pages into the context at the start of each call"},
+        {"id": "c", "text": "Save all 300 pages as a note and load it at each new session"},
+        {"id": "d", "text": "Ask the model to recall the manuals from its general training"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your assistant should know next week that a student passed the 3D printer course. In one or two sentences, what must your program do for that to work?"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A search tool returns the chunk \"Set the speed to 20 mm/s\" from a manual covering four machines, and the assistant gives it to a student asking about the vinyl cutter. In one sentence, what retrieval problem does this show, and how would you reduce it?"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Tuesday a student tells your assistant she is allergic to a resin used in the 3D printer. The chat ends. On Friday she opens a new chat and asks which printer materials are safe for her. Nothing has been saved by the program. What does the model have available to answer?",
+      "options": [
+        {"id": "a", "text": "Only what is in the new window; Tuesday's allergy is not known"},
+        {"id": "b", "text": "Tuesday's chat, because the model keeps all earlier conversations"},
+        {"id": "c", "text": "A short summary of Tuesday that the model made for itself"},
+        {"id": "d", "text": "Tuesday's allergy, since it was stored in the model's weights"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant's agent loop runs 10 model calls for one request, and each tool result stays in the window in full. Compared with a loop that trims each tool result to its key facts, what is the main effect on cost?",
+      "options": [
+        {"id": "a", "text": "No effect, because tokens are billed only once per request"},
+        {"id": "b", "text": "No effect, because only the final answer is billed in tokens"},
+        {"id": "c", "text": "Lower cost, because longer inputs are cheaper per token"},
+        {"id": "d", "text": "Higher cost, because the long results are re-sent at each call"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "The assistant is asked, \"How do I change the blade on the band saw?\" The band saw manual is 120 pages. In one or two sentences, how should the program get the right instructions in front of the model, and why not paste the whole manual?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your team tests the assistant and finds it gives a wrong blade-change step. The manual does contain the right step, but the search tool returned other passages. Which part do you fix first?",
+      "options": [
+        {"id": "a", "text": "The retrieval step, so the right passage is returned"},
+        {"id": "b", "text": "The system prompt, so it asks the model to be careful"},
+        {"id": "c", "text": "The model, by switching to one that is more capable"},
+        {"id": "d", "text": "The notes store, so it holds the student's history"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Name one kind of information in the makerspace assistant that should be saved between sessions as a note, and give one reason it suits saving rather than searching or fetching fresh."
+    }
+  ]
+}

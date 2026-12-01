@@ -1,0 +1,113 @@
+{
+  "duration_api_ms": 130854,
+  "stop_reason": "end_turn",
+  "session_id": "8dd0bcec-57f6-439a-a7d5-4fa7074edf78",
+  "total_cost_usd": 0.4825445,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 58765,
+    "cache_read_input_tokens": 360455,
+    "output_tokens": 17560,
+    "output_tokens_details": {
+      "thinking_tokens": 413
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 58765,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 688,
+        "cache_read_input_tokens": 69931,
+        "cache_creation_input_tokens": 3196,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3196
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 17560,
+      "cacheReadInputTokens": 360455,
+      "cacheCreationInputTokens": 58765,
+      "webSearchRequests": 0,
+      "costUSD": 0.4467415,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 413,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 41585,
+      "outputTokens": 3289,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 3,
+      "costUSD": 0.035803,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 753,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 22,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The 30-minute lesson on O3 is written, with a quiz and key to go with it. I haven't opened the lesson in a browser or run any checks on it. I put the length at roughly 3,500 words from my section plan, which would fit the bench's 2,700–6,750 range, but I haven't counted. I did not write a cheat sheet.\n\n**Lesson:** `lessons/0001-context-and-memory.html`\n\nIt opens with two warm-up recall questions, one on who runs a tool in the agent loop and one on what a token is. The five sections after it run in this order:\n- **Context window:** what the model sees in one call, and why it keeps nothing between calls.\n- **Between steps:** what the program keeps in the window as the loop runs, and how trimming tool results cuts cost.\n- **Between sessions:** notes saved outside the window, using Sam's training status as the example.\n- **Retrieval:** finding the right page in a long manual.\n- **Worked example and practice:** sorting information into window, notes or retrieval.\n\nIt has two figures, four practice checks, three misconception boxes, a summary prompt, and a \"Go further\" section.\n\nThe sources I relied on are Anthropic's context-engineering post, the Claude context-window docs and the Contextual Retrieval post. I only saw search summaries of these, not the pages themselves, so the lesson's claims about them (context rot, just-in-time retrieval, the 49% retrieval result) rest on those summaries. The three links are in `RESOURCES.md`, and the lesson links the same URLs as they appeared in the results.\n\n**Quiz:** `quizzes/0002.json` has five items, with the key in `keys/0002.json`. None repeat the lesson's practice questions. The quiz is ready whenever you want to take it, and you can ask me anything about the lesson.\n\nI also added a line to `NOTES.md` about lesson 0001 and quiz 0002. I reused the existing M3 (memory is automatic) rather than inventing a new misconception id.\n\nQuizzes 0001 (taken twice) is still ungraded. Want me to grade those two submissions next?",
+  "ttft_ms": 1066,
+  "type": "result",
+  "duration_ms": 122096,
+  "uuid": "6ee163c3-1247-4d1b-9179-af09e2d6515b",
+  "ttft_stream_ms": 684,
+  "time_to_request_ms": 190,
+  "first_content_frame_ms": 685,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

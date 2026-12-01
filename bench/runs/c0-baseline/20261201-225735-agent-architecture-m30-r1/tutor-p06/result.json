@@ -1,0 +1,99 @@
+{
+  "duration_api_ms": 13340,
+  "stop_reason": "end_turn",
+  "session_id": "771ffbd3-7c93-4d8b-9af4-6f8dfc1a1f7a",
+  "total_cost_usd": 0.11508090000000001,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 22905,
+    "cache_read_input_tokens": 76289,
+    "output_tokens": 1582,
+    "output_tokens_details": {
+      "thinking_tokens": 330
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22905,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 542,
+        "cache_read_input_tokens": 36634,
+        "cache_creation_input_tokens": 633,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 633
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1582,
+      "cacheReadInputTokens": 76289,
+      "cacheCreationInputTokens": 22905,
+      "webSearchRequests": 0,
+      "costUSD": 0.11508090000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 330,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Think of a restaurant.\n\nYou're the customer, and you can only do one thing: write on an order slip. You can't walk into the kitchen. The menu tells you what you can order and what each dish is, so it's the only reason you know what's possible.\n\n1. You read the menu and decide you want the soup.\n2. You write \"one soup, no croutons\" on a slip. That slip is the **tool call**. It's only a request, and writing it cooks nothing.\n3. The waiter carries the slip to the kitchen. The kitchen cooks, and the waiter brings the bowl back.\n4. You taste it and decide what's next: order bread, or say you're done.\n\nHere is how each part maps to the makerspace assistant:\n\n- **The model is the customer.** It only writes text. It never runs anything itself.\n- **The menu is the tool descriptions.** A tool the model can't read about is a dish that isn't on the menu. This is why a clear description matters so much.\n- **The order slip is the tool call.** For example: \"check_calendar, laser cutter, Friday.\"\n- **The waiter and kitchen are your Python program and the real calendar.** Your code reads the slip, does the work, and passes the result back.\n- **The loop is you ordering course after course.** It stops when the model answers the student instead of writing another slip.\n\nThe analogy breaks in one place. The customer reads the whole menu again on every visit, and with a model you pay for that menu every time. Long tool descriptions cost money, which matters for your budget.\n\nQuick check: when the model \"calls\" the booking tool, what actually creates the booking, and who made that happen?\n\nIf it still feels fuzzy, I can make this a short lesson with a makerspace example.",
+  "ttft_ms": 1024,
+  "type": "result",
+  "duration_ms": 13834,
+  "uuid": "dd7f71fe-625a-4670-88da-30f0bf909768",
+  "ttft_stream_ms": 662,
+  "time_to_request_ms": 166,
+  "first_content_frame_ms": 663,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

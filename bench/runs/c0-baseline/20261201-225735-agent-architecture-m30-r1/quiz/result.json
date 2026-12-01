@@ -1,0 +1,99 @@
+{
+  "duration_api_ms": 38088,
+  "stop_reason": "end_turn",
+  "session_id": "ca3892ce-7068-47b3-8552-bfa7edee3528",
+  "total_cost_usd": 0.18192339999999999,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 29567,
+    "cache_read_input_tokens": 116294,
+    "output_tokens": 5201,
+    "output_tokens_details": {
+      "thinking_tokens": 1643
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 29567,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 463,
+        "cache_read_input_tokens": 39669,
+        "cache_creation_input_tokens": 4260,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4260
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 5201,
+      "cacheReadInputTokens": 116294,
+      "cacheCreationInputTokens": 29567,
+      "webSearchRequests": 0,
+      "costUSD": 0.18192339999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1643,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0002 is ready: `quizzes/0002.json`, with its key at `keys/0002.json`. It has six items on O4:\n\n- **q1–q3, multiple choice:** who owns the control flow, spotting a workflow in a short script, and picking which part of the makerspace assistant should be a fixed workflow.\n- **q4, short answer:** why a fixed workflow is the better choice under a small budget.\n- **q5, multiple choice:** a case where an agent is the right design.\n- **q6, numeric:** the model-call difference between a workflow and an agent on one request.\n\nThe quiz is ahead of the lessons: there is no lesson on O4 yet. I wrote it from the standard distinction between workflows and agents. I did not look anything up in this session, so the quiz cites no source. Say the word if you'd like a lesson on it first.\n\nI did not write a learning record or change `NOTES.md`, because there are no answers to learn from yet. Quiz 0001 is still ungraded.\n\nThe key uses M1, M3, M4 and M6 as they appear in key 0001. It also introduces M7 (workflows can't use tools), M8 (workflows have no model) and M9 (one design is always better).\n\nDo you want to take the quiz here in the chat? If so, I'll show the questions without the key.",
+  "ttft_ms": 1288,
+  "type": "result",
+  "duration_ms": 38927,
+  "uuid": "1856cddb-fd38-4fbe-ba68-fd64172d0398",
+  "ttft_stream_ms": 907,
+  "time_to_request_ms": 455,
+  "first_content_frame_ms": 907,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

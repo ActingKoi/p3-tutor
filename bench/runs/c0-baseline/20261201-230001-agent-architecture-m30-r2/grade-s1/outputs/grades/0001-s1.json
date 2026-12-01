@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. What makes a system an agent is the loop: the model picks an action, the program runs it, and the result comes back. A longer prompt or a bigger model changes what one call can do, but it does not add that structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked the option where the model reads the calendar by opening the booking system itself. A model only writes text. Here it writes a request that names check_calendar with the laser cutter and tomorrow's date, and the program around it runs the tool. It is easy to think the model does the action, because from outside the whole system looks like one thing. The answer is c."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The agent keeps repeating the same failing edit, so more steps will not help. A step limit that stops the loop and reports back is the safeguard. A bigger window would not help either, since all 40 steps already fit."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You answered 1, on the idea that the model runs the three tools itself inside one call. It does not: each call ends with one tool request or the final answer, and the program runs the tool. So the calls are the three tool requests plus the final answer, 3 + 1 = 4. Another way to count: the model is called once for the question and once for each tool result."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "'It sends it back to the model' is the right half: that is what happens. The question also asked why. The model needs the result in its next input to decide its next step or write the final answer, because it cannot see the tool's output any other way. Next time, give both what happens and why."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The first half is right: the model is sent a list of tools, each with a name and a description, and picks the one that fits. Mentioning the parameters as well would make it complete. The second half is wrong: the model does not remember earlier sessions on its own. Each call starts fresh, and anything it 'remembers' must be put into its input by the program. Memory is something we design, and we will cover it next."
+    }
+  ],
+  "summary": "You have the core of the loop: you can say what defines an agent, you know when to stop it, and you know the model chooses tools from their descriptions. The idea to fix is who does the work. The model only writes text, including tool requests, and the program runs the tools and feeds results back. That caused your misses on q2 and q4. You also assumed the model remembers earlier sessions by itself, which is not true. Next step: for the makerspace request in q4, write out each step as 'model writes: ...' then 'program does: ...', and count the model calls again."
+}

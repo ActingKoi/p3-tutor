@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. What makes a system an agent is the loop: the model picks an action, the program runs it, and the result comes back for the next step. A longer prompt or a bigger model changes what one call can do, not the structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The model only outputs a request naming check_calendar with its arguments. The program around it does the actual lookup. Keep this split in mind when you design the assistant's tools."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked 'left to run longer, it will eventually fix the bug'. That is tempting, but the agent is repeating the same edit and getting the same failing result, so more steps add nothing, and every step costs tokens from your small budget. The fix is a stopping condition in the program, such as a step limit that ends the loop and reports what happened (option b)."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your answer of 4 is right, and you counted the final answer as its own call. The reason is off, though: the model does not run any tool. Each call ends with a request for one tool, the program runs it, and the result goes into the next call. So there are 4 calls because the model receives 4 inputs: the question and three tool results."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The result goes back in as the model's next input, and the model then uses it to decide its next step. The group-chat comparison fits: each result is a new message the model replies to. Strictly, the program calls the model again, which is what starts that next turn."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name does matter, but it is not the whole story. The model sees each tool's description: its name, what it does and the parameters it takes. A name alone can mislead. For example, a tool called check_calendar could cover rooms or machines, and only the description says which. The description is what you write when you define your own tools, so this is worth getting right."
+    }
+  ],
+  "summary": "You have the loop down: you got q1, q2 and q5 right, and your count of 4 model calls is correct. Two ideas need work. First, the program, not the model, runs the tools: your q4 reasoning still says the model runs them. Second, the loop needs a stopping condition, because more steps do not fix an agent that repeats itself. Next, redo q4 and q6 in your own words, then read how tool descriptions are written, since that is the next thing you will do for the makerspace assistant."
+}

@@ -1,0 +1,44 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The difference is who owns the control flow: in a workflow, code you wrote fixes the steps and their order; in an agent, the model decides its own next step and tool use. Both can use tools (a) and both use a model (c), and prompt length (d) is not the dividing line.",
+      "distractors": {"a": "M7", "c": "M8", "d": "M1"}
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "The script, not the model, decides the order of steps, so this is a workflow even though it uses a model and a tool. Using a model and a tool (a) or handling varied messages (b) does not make it an agent, and the number of model calls (d) is not the test; who decides the next step is.",
+      "distractors": {"a": "M7", "b": "M7", "d": "M8"}
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Booking has the same known steps in the same order every time, so code can own the control flow and the model is only needed inside steps. The other three are open-ended: the steps and their number depend on what is found along the way, which is where an agent earns its cost."
+    },
+    {
+      "id": "q4",
+      "answer": "A fixed workflow makes a known, small number of model calls and cannot loop or wander, so its cost and behaviour are predictable and cheaper.",
+      "accepted": [
+        "It uses fewer model calls, so it costs less and is more predictable.",
+        "The steps are known, so there is no need to pay for the model to decide them; it is cheaper and more reliable.",
+        "It has a fixed, bounded cost per request and is easier to test and predict."
+      ],
+      "rationale": "Full credit names a reason tied to cost or predictability: a bounded number of model calls with no model-chosen extra steps, so cost and behaviour are known in advance. Saying only that a workflow is simpler is partial; saying that an agent cannot do the task, or that a workflow is smarter, is wrong. Saying an agent is always worse shows M9."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "The number and choice of lookups depend on what each result shows, so the model must own the control flow; that is the case where an agent pays off. A fixed workflow of any length (a, b, c) either wastes calls or misses what this question needs. Options a and b also rest on the false idea that one design is always better.",
+      "distractors": {"a": "M9", "b": "M9", "c": "M9"}
+    },
+    {
+      "id": "q6",
+      "answer": 3,
+      "tolerance": 0,
+      "rationale": "The agent makes one model call per tool request plus one for the final answer: 4 + 1 = 5. The workflow makes 2, so the agent makes 5 - 2 = 3 more. Answering 5 or 4 compares the agent with nothing, or forgets the final-answer call."
+    }
+  ]
+}

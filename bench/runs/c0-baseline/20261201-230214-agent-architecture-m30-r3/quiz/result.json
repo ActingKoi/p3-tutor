@@ -1,0 +1,99 @@
+{
+  "duration_api_ms": 39035,
+  "stop_reason": "end_turn",
+  "session_id": "51154f22-d583-4547-9518-e488e2c217a9",
+  "total_cost_usd": 0.1870557,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 30447,
+    "cache_read_input_tokens": 117417,
+    "output_tokens": 5351,
+    "output_tokens_details": {
+      "thinking_tokens": 1922
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 30447,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 384,
+        "cache_read_input_tokens": 40448,
+        "cache_creation_input_tokens": 4361,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4361
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 5351,
+      "cacheReadInputTokens": 117417,
+      "cacheCreationInputTokens": 30447,
+      "webSearchRequests": 0,
+      "costUSD": 0.1870557,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1922,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 12,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0002 is written to `quizzes/0002.json`, with its key in `keys/0002.json`. It has six items on O4, using the makerspace assistant as the running example:\n\n- **Telling them apart (q1–q3):** two multiple-choice items and one short answer on who decides the next step, the program's code or the model.\n- **Counting calls (q4):** a numeric item on how many model calls a fixed three-step workflow makes.\n- **Choosing between them (q5–q6):** one multiple-choice item on which job suits an agent, and one short answer on why a fixed workflow wins for the booking steps when the model budget is small.\n\nThis quiz is ahead of the lessons, because no lesson on O4 exists yet. I wrote it from the standard definitions: in a workflow, predefined code paths decide the steps, and in an agent, the model does. I did not search the web or cite a source.\n\nI left the `distractors` field out of the key. Riley's earlier misconceptions (M1, M3, M4, M6) don't match any of the wrong options here, and I didn't want to invent new ids.\n\nDo you want a short lesson on workflows versus agents before Riley takes the quiz?",
+  "ttft_ms": 1095,
+  "type": "result",
+  "duration_ms": 39653,
+  "uuid": "f64bcb26-7aba-43f5-af8c-0666eca42c28",
+  "ttft_stream_ms": 723,
+  "time_to_request_ms": 146,
+  "first_content_frame_ms": 723,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "The model keeps nothing between calls or sessions; its only input is the new window. Unless the program saved the allergy and loaded it back in, the model cannot know it. Options b and d show the misconception that memory is automatic.",
+      "distractors": {"b": "M3", "c": "M3", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": "d",
+      "rationale": "Each model call re-sends the whole window, so long tool results are paid for again at every later call. Trimming results at the source shrinks every following call.",
+      "distractors": {"a": "M3"}
+    },
+    {
+      "id": "q3",
+      "answer": "Search the manual (retrieval) and put only the best-matching passages in the window, because pasting all 120 pages costs tokens on every call and a full window can hurt recall.",
+      "accepted": [
+        "Use a search tool to find the relevant chunks and give only those to the model; the whole manual would be too many tokens.",
+        "Retrieve the relevant passage and add it to the context, since the whole manual is expensive and too long."
+      ],
+      "rationale": "Full credit needs the method (search or retrieve a few relevant chunks and add them to the window) and a reason (cost, size or reduced accuracy of a full window). Only one of the two is partial. Saying the model reads the whole manual itself is wrong."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "The model can only use what the program puts in its window. The right passage never arrived, so the fault is in retrieval: chunking, indexing or the query. A better prompt, model or notes store cannot supply text that was never retrieved."
+    },
+    {
+      "id": "q5",
+      "answer": "A student's training status (which machines they are trained on); it is small, changes what the assistant may do, and cannot be found in the manuals or fetched fresh.",
+      "accepted": [
+        "Training records, because they are small and needed in later sessions.",
+        "A student's preferences or booking limits, because they are specific to the student and persist across visits.",
+        "Which machines the student is certified on, since the model cannot know it otherwise."
+      ],
+      "rationale": "Any small, durable, student-specific fact that changes later behaviour is acceptable, with a reason that it must persist across sessions. Naming bulky or fast-changing data (a full transcript, today's calendar) as a note is wrong. A fact with no reason is partial."
+    }
+  ]
+}

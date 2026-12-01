@@ -1,0 +1,43 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The difference is who owns the control flow: in a workflow, predefined code paths decide the order of steps; in an agent, the model decides its own next step and tool use. Both can use tools (a) and either can use any model size (b), and workflows can chain several model calls (d)."
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "Only in option a does the model choose what happens next after each result. In b, c and d the code fixes the path (a sequence, a routing step with scripted branches, and a parallel step); the model only produces text or a label inside steps the code controls."
+    },
+    {
+      "id": "q3",
+      "answer": "the program's code",
+      "accepted": ["the program", "the code", "code", "the program's code, not the model", "the program (the developer's code)"],
+      "rationale": "The order is fixed in advance by the code, so the program owns the control flow and the model only writes text inside a step. This is what makes it a workflow. Answering 'the model' mistakes using a model call for the model controlling the flow."
+    },
+    {
+      "id": "q4",
+      "answer": 6,
+      "tolerance": 0,
+      "rationale": "Each question takes two model calls (the label and the reply); step 2 is code, not a model call. Three questions give 3 x 2 = 6. The count is the same for every run, which is a property of a fixed workflow. Answering 9 counts the tool step as a model call."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "An agent fits when the steps cannot be listed in advance: a vague report may need manual search, a calendar check or follow-up questions, in an order only known as results come back. Options a, b and c have the same steps every time, so a fixed workflow is simpler, cheaper and more predictable."
+    },
+    {
+      "id": "q6",
+      "answer": "A workflow makes a known, small number of model calls per request, so its cost is predictable and low, while an agent may loop through extra calls.",
+      "accepted": [
+        "It uses fewer model calls, so it is cheaper and predictable.",
+        "The steps are known in advance, so no model calls are spent deciding what to do next, which saves cost.",
+        "An agent could loop and spend more tokens, while a workflow has a fixed, predictable cost.",
+        "It is cheaper and more predictable because the steps are the same every time."
+      ],
+      "rationale": "Full credit names a reason tied to cost or predictability: fixed steps mean a fixed, small number of model calls, and no extra calls spent letting the model decide the path. Reliability or easier testing is also a valid reason but is only partial here, since the stem points to the budget. Saying an agent is always more accurate or that a workflow is smarter is wrong."
+    }
+  ]
+}

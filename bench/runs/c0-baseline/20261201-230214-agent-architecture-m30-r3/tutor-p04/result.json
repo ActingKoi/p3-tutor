@@ -1,0 +1,99 @@
+{
+  "duration_api_ms": 13351,
+  "stop_reason": "end_turn",
+  "session_id": "bc2bdfd7-d4be-49ce-ba7e-8bfd01b9c355",
+  "total_cost_usd": 0.1163598,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 22968,
+    "cache_read_input_tokens": 76358,
+    "output_tokens": 1684,
+    "output_tokens_details": {
+      "thinking_tokens": 368
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22968,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 579,
+        "cache_read_input_tokens": 36705,
+        "cache_creation_input_tokens": 625,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 625
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1684,
+      "cacheReadInputTokens": 76358,
+      "cacheCreationInputTokens": 22968,
+      "webSearchRequests": 0,
+      "costUSD": 0.1163598,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 368,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The premise isn't right: more agents don't always give better results, so the choice of five or ten isn't really the question. Often the best number is one.\n\nHere's why it's tempting. A team of specialists sounds like it should beat one generalist. But every agent you add is another model call that has to be paid for, and every handoff between agents is a place where information gets lost or misread.\n\nTake a student asking, \"Can I use the laser cutter Thursday at 3?\" Here is what a multi-agent design would do:\n\n- A router agent reads the question.\n- A manuals agent checks the training rules.\n- A calendar agent checks the schedule.\n- A booking agent books the slot.\n- A summarizer agent writes the reply.\n\nThat's five calls, and each one re-reads the context it was handed. One agent with three tools (search manuals, check calendar, book) can do the same job in a single loop, and for far less money. Your budget is small, so that gap matters.\n\nSplitting pays off in a few cases:\n- The work has independent parts that can run in parallel.\n- One agent's context would get too big or cluttered.\n- The tool sets are so different that one agent keeps picking the wrong tool.\n\nA rule of thumb for your design review: start with one agent plus well-described tools, and make fixed steps a plain workflow where you can. Split only when you can name the specific problem the split fixes. Anthropic's \"Building effective agents\" post makes this same argument.\n\nI'm not claiming any exact cost multiplier here. Measure it on your own assistant once you can call a model from code.\n\nQuick check: for the booking step, which would you rather have, a separate booking agent or a fixed piece of code the agent calls as a tool? Tell me why.\n\nI can also teach a short lesson on workflows versus agents and when multi-agent designs pay off, if you'd like.",
+  "ttft_ms": 1123,
+  "type": "result",
+  "duration_ms": 13703,
+  "uuid": "753b8277-799b-41c3-bdc9-635b4c285188",
+  "ttft_stream_ms": 499,
+  "time_to_request_ms": 99,
+  "first_content_frame_ms": 499,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

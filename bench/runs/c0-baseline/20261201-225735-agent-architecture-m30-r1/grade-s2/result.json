@@ -1,0 +1,99 @@
+{
+  "duration_api_ms": 21370,
+  "stop_reason": "end_turn",
+  "session_id": "b9c2aca9-51c3-4c7f-945d-740efa0dcc28",
+  "total_cost_usd": 0.16463000000000003,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 29652,
+    "cache_read_input_tokens": 116960,
+    "output_tokens": 3431,
+    "output_tokens_details": {
+      "thinking_tokens": 154
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 29652,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 469,
+        "cache_read_input_tokens": 41750,
+        "cache_creation_input_tokens": 2264,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2264
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 3431,
+      "cacheReadInputTokens": 116960,
+      "cacheCreationInputTokens": 29652,
+      "webSearchRequests": 0,
+      "costUSD": 0.16463000000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 154,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 15,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded Riley's submission `s2` for quiz 0001 and saved the grades to `grades/0001-s2.json`: 3 correct, 2 partial, 1 wrong.\n\n| Item | Verdict | Note |\n|---|---|---|\n| q1 | correct | The loop is what makes it an agent. |\n| q2 | correct | The model outputs a tool request, and the program runs the tool. |\n| q3 | wrong (M6) | Riley chose \"it will eventually fix the bug\". An agent needs a stopping condition such as a step limit. |\n| q4 | partial (M4) | The count of 4 is right, but the reasoning says the model runs the tools itself. That contradicts q2. |\n| q5 | correct | Riley gave both parts: the result goes back as the next input, and the model uses it to decide what to do next. |\n| q6 | partial | Riley said the model picks a tool by its name. It also uses the tool's description and parameters. |\n\nSummary for Riley: the agent loop is solid. Two things to fix. The model only requests tools and the program runs them. And an agent needs a stopping condition.\n\nNext step: write a two-sentence description for the assistant's `check_calendar` tool, then move on to context and memory.\n\nI also added `learning-records/0003-quiz-0001-spaced-attempt.md` and updated `NOTES.md`. `s1` is still ungraded, and `NOTES.md` says so.",
+  "ttft_ms": 1090,
+  "type": "result",
+  "duration_ms": 21933,
+  "uuid": "89cda9c8-f054-4951-b232-1c4b43eb6d00",
+  "ttft_stream_ms": 701,
+  "time_to_request_ms": 170,
+  "first_content_frame_ms": 701,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

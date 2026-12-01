@@ -1,0 +1,54 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "In a workflow, code written in advance decides the order of the steps; in an agent, the model decides what to do next at each step.",
+      "accepted": [
+        "In a workflow the developer's code controls the steps, and in an agent the model controls them.",
+        "A workflow follows a predefined path set by code, while an agent chooses its own steps."
+      ],
+      "rationale": "The difference is who owns the control flow: the program's code in a workflow, the model in an agent. Saying that an agent uses tools or a workflow does not use a model is wrong (M7); both can use models and tools."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "The code fixes the sequence and the model never chooses a step, so this is a workflow, even though it calls a tool and a model. Using tools or a model (a) or having several steps (b) does not make an agent; the owner of the control flow does. Workflows often call a model at one or more steps, so (d) is wrong.",
+      "distractors": {"a": "M7", "b": "M7", "d": "M8"}
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "When the steps are known and always the same, a fixed workflow is the better choice: it is predictable, cheaper, faster and easier to test than letting a model choose steps it would choose the same way every time. An agent is not always more accurate (b) or needed for important tasks (c), and the two designs do not cost the same (d), since an agent makes extra model calls to decide its steps.",
+      "distractors": {"b": "M9", "c": "M9"}
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "When the steps cannot be listed ahead because they depend on what comes back, the model has to choose each next step, which is what an agent does. A workflow would need a branch for every possible project (a), a fixed workflow is not always better just because it is cheaper (b), and an agent can handle this kind of request (c).",
+      "distractors": {"b": "M10"}
+    },
+    {
+      "id": "q5",
+      "answer": 600,
+      "tolerance": 0,
+      "rationale": "The agent makes 5 - 2 = 3 more calls per request, and 3 x 200 = 600 more calls. Computing 1000 (5 x 200) or 400 (2 x 200) gives one side's total, not the difference."
+    },
+    {
+      "id": "q6",
+      "answer": "Higher cost (more model calls), because the model spends calls deciding what to do next.",
+      "accepted": [
+        "cost",
+        "higher cost",
+        "more model calls",
+        "latency",
+        "slower responses",
+        "predictability",
+        "less predictable",
+        "harder to test",
+        "more latency and cost"
+      ],
+      "rationale": "Any one of these is correct: more model calls and so higher cost, more latency, or less predictable behavior that is harder to test. This is the trade-off for flexibility, and it is why a task with known steps is better as a fixed workflow."
+    }
+  ]
+}

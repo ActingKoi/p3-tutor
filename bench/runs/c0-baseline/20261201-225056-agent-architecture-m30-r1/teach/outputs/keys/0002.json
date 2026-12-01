@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "A model call sees only the context it is given, and nothing persists in the model between calls. The Monday chat was not sent, so the model knows nothing about it. Options a and d show the misconception that the assistant remembers earlier conversations automatically.",
+      "distractors": {"a": "M3", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 5000,
+      "tolerance": 0,
+      "rationale": "Each call sends the whole context so far: 1,000 + 1,500 + 2,500 = 5,000. Answering 2,500 counts only the final context and misses that earlier content is resent and paid for at every call."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Retrieval puts only the relevant chunks into the context, so cost and size stay small. Pasting everything (b) is costly on every call and may not fit; a 300-page note (c) has the same problem; the model's training (d) does not contain the makerspace's own manuals.",
+      "distractors": {"b": "M3", "c": "M3"}
+    },
+    {
+      "id": "q4",
+      "answer": "Save the fact outside the model, such as in a student record, and load it into the context at the start of the next session.",
+      "accepted": [
+        "Write it to a note or database and read it back into the context next time.",
+        "Store the training status in a file or record and include it in the next session's context."
+      ],
+      "rationale": "Full credit needs both: save it in storage outside the model, and put it back into the context later. Saying only 'save it' is partial. Saying the model will remember it, or that a bigger window would keep it, is wrong and shows M3."
+    },
+    {
+      "id": "q5",
+      "answer": "The chunk lost its surroundings, so it does not say which machine it is about; add the machine name and section title (context) to each chunk before indexing.",
+      "accepted": [
+        "The chunk has no context about which machine it belongs to; include the machine name and section in each chunk.",
+        "Chunks lose their context, so prepend a short description of the machine and manual to each chunk."
+      ],
+      "rationale": "Full credit names the problem (the chunk does not say which machine or document it came from) and a fix (add machine and section information to each chunk, or equivalent such as filtering by machine). Naming only the problem is partial."
+    }
+  ]
+}

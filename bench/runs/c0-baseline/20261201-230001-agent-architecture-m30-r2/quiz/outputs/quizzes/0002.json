@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In one sentence, what is the difference between a workflow and an agent in who decides the order of the steps?"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your assistant's code runs the same sequence for every question: first it calls search_manuals, then it makes one model call that writes an answer from the pages found, then it checks the answer for a safety warning. The model never chooses a step. What is this system?",
+      "options": [
+        {"id": "a", "text": "An agent, because it calls a tool and also uses a language model"},
+        {"id": "b", "text": "An agent, because it carries out several steps one after another"},
+        {"id": "c", "text": "A workflow, because the code fixes the order of the steps in advance"},
+        {"id": "d", "text": "A workflow, because it never calls a language model at any step"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every booking request needs the same steps: check the calendar for the slot, book it if it is free, then send a confirmation. Which design is the better choice for this part of the assistant?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow, because the steps and their order are known in advance"},
+        {"id": "b", "text": "An agent, because a model that picks each step is always more accurate"},
+        {"id": "c", "text": "An agent, because booking is important enough that it needs judgment"},
+        {"id": "d", "text": "Either one, because both designs cost the same, so pick the quicker build"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A student writes: \"I want to make a phone stand for my desk. What should I use, and how do I get started?\" The steps depend on what the assistant finds along the way, so nobody can list them ahead of time. Which design suits this request?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow with a long list of steps for every possible project"},
+        {"id": "b", "text": "A fixed workflow, because fixed code is cheaper and so always better"},
+        {"id": "c", "text": "Neither design, because only a person can handle an open-ended request"},
+        {"id": "d", "text": "An agent, because the model can choose each next step as results come in"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Your sponsor's budget is counted in model calls, and you assume every call costs the same. A fixed workflow for answering manual questions always makes 2 model calls per request. An agent doing the same job averages 5 model calls per request. Over 200 requests, how many more model calls does the agent make than the workflow?",
+      "unit": "model calls"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Besides the flexibility to handle requests nobody planned for, name one thing you pay when you choose an agent instead of a fixed workflow for a task whose steps you already know."
+    }
+  ]
+}
