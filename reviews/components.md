@@ -51,6 +51,6 @@ An example of a finished entry:
 - Kind: skill
 - Step added: c1-skills
 - Purpose: TODO
-- With and without: reviews/c1-skills.md, Round 8 (without) and Round 9 (with)
+- With and without: reviews/c1-skills.md, Round 8 (without) and the c1-skills full run reviewed in its Major review (with)
 - Review: TODO
 - Kept in final: TODO
