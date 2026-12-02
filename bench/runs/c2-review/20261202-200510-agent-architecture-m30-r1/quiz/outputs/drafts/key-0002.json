@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "In an agent the model owns the control flow: it chooses the next action from what has come back and decides when to stop. In a, b and d the code fixes the sequence (or the set of possible sequences) in advance, even though the model is called inside it. Review: lessons on workflows versus agents: who owns the control flow."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "What separates a workflow from an agent is who owns the control flow, not whether a tool or several model calls are involved. Here the order is written in the code, so it is a workflow. Using a tool does not make a system an agent (a), a fixed series of calls is not a loop in which the model chooses (c), and producing text does not mean controlling the flow (d). Review: workflows versus agents: who owns the control flow."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "When the steps, their order and the branch are known ahead of time, a fixed workflow is the better choice: the model has nothing to steer. An agent (a) pays for flexibility this task does not need, and nothing says agents are more accurate on routine steps (c). Asking the model to decide an order that is already known (b) adds a model call and hands it control for no gain. Review: when to choose a fixed workflow."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "An agent pays off when the number and order of steps depend on what comes back, as with a vague question whose searches depend on what each one returns. The tasks in b, c and d have known, fixed steps, so code can drive them as a workflow. Review: when an agent is justified."
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "This is a routing workflow: the code defines every path and what runs on it, and the model only chooses between prepared options. A model's output feeding a branch does not give it the control flow; it would own it only if it chose the steps itself and when to stop (a, d). The control flow is not shared (b). Review: workflows versus agents: who owns the control flow."
+    },
+    {
+      "id": "q6",
+      "answer": "The steps never change, so a fixed workflow is cheaper and more predictable.",
+      "accepted": [
+        "The steps are known in advance, so a workflow is more predictable and uses fewer model calls.",
+        "The steps are fixed, so a workflow is cheaper and more reliable.",
+        "Flexibility is not needed when the steps never change, and an agent costs more and is less predictable.",
+        "A fixed workflow is cheaper and more predictable because the steps are always the same."
+      ],
+      "rationale": "Full credit needs the condition (the steps are known and do not change, so flexibility buys nothing) and at least one benefit of a workflow: predictable or reliable, or cheaper (fewer model calls). Only saying it is simpler, or only that agents cost more, with no link to the steps being fixed, is partial. Saying that agents cannot use tools or cannot make bookings is wrong. Review: when to choose a fixed workflow."
+    }
+  ]
+}

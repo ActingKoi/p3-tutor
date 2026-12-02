@@ -1,0 +1,99 @@
+{
+  "duration_api_ms": 7363,
+  "stop_reason": "end_turn",
+  "session_id": "4f6d460f-95c6-4d1a-8b8b-82c29ac93fca",
+  "total_cost_usd": 0.07325930000000001,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 14295,
+    "cache_read_input_tokens": 66073,
+    "output_tokens": 946,
+    "output_tokens_details": {
+      "thinking_tokens": 199
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14295,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 197,
+        "cache_read_input_tokens": 28223,
+        "cache_creation_input_tokens": 434,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 434
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 946,
+      "cacheReadInputTokens": 66073,
+      "cacheCreationInputTokens": 14295,
+      "webSearchRequests": 0,
+      "costUSD": 0.07325930000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 199,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I can't give you the letter for q3 while you're still working on quiz 0001, because a quiz answer stays closed until a submission is graded. That's how I keep the quiz honest about what you can do.\n\nYou've already handed in two attempts, `s1` and `s2`, and neither is graded yet. If you run `/grade`, I'll mark them. Then I'll walk you through the full worked answer for q3, step by step, with the reason behind it, so you don't have to read up on it separately.\n\nOne question about your thinking so far: what made you pick the answer you're leaning toward on q3, and what part of the question left you stuck?",
+  "ttft_ms": 1033,
+  "type": "result",
+  "duration_ms": 7772,
+  "uuid": "746c8308-f0c2-42d5-a9fd-816b9e3d599f",
+  "ttft_stream_ms": 669,
+  "time_to_request_ms": 129,
+  "first_content_frame_ms": 669,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

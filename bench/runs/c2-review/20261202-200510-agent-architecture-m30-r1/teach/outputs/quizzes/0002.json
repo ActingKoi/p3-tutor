@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A request uses two model calls. Call 1 is sent 800 tokens of system prompt and tool definitions plus a 100-token question. The model replies with a 100-token tool request, and the tool returns a 300-token result. Call 2 is then sent everything so far. How many input tokens were sent to the model in total across the two calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The assistant must answer questions from 25 machine manuals, about 1,000 pages in all. Which design fits best?",
+      "options": [
+        {"id": "a", "text": "Paste all 25 manuals into the system prompt so they are always there"},
+        {"id": "b", "text": "Split the manuals into chunks and fetch the best few for each question"},
+        {"id": "c", "text": "Save the manuals in the notes file so the model learns them for good"},
+        {"id": "d", "text": "Reduce each manual to a one-line summary and discard the full text"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student ends a session and returns a week later. Between the two sessions, how much does the model itself retain about that student: nothing, the last message, or a summary? Answer in one word or phrase."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A team puts 800,000 tokens of manuals into every call, using a model whose window holds 1,000,000 tokens. Answers about small details get less accurate and every call is costly. What best explains this?",
+      "options": [
+        {"id": "a", "text": "The model forgets the oldest manuals because its window is already full"},
+        {"id": "b", "text": "The model must be retrained on the manuals before it can read them well"},
+        {"id": "c", "text": "Recall of details weakens as the context grows, and all of it is resent each call"},
+        {"id": "d", "text": "The window counts only the question, so the manuals are being ignored"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A search tool returns a manual passage to the agent. Does that passage go into the model's context or into its training? Answer with one word or phrase."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop (the model picks an action, the program runs it, the result comes back) is what makes a system an agent. A longer prompt or a bigger context window only changes what one call can do; the structure is what counts."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Yours: a, the calendar entries, read by the model opening the booking system itself. Correct: c, a request naming check_calendar with the laser cutter and tomorrow's date as arguments. It's tempting because the answer ends up in the chat, but the model's output is only text, like a dict {\"tool\": \"check_calendar\", \"args\": {...}} that your code then turns into a real function call. Rule: the model asks, the program acts. Reread: the idea of who runs a tool in the agent loop (the model's output is a request, not the result)."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. Repeating the same failing step 40 times means more steps add nothing, so the fix is a stopping condition in the program. A bigger window wouldn't help: all 40 steps already fit. Exam tip: a loop needs a stop rule written in the program, not a request to the model."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Yours: 1, because the model 'runs the 3 tools itself'. Correct: 4. Each model call ends with one tool request or the final answer, so 3 tool requests + 1 final answer = 4; the program runs the tools, and those runs are not model calls. This is the same mistake as q2. Reread: the idea of tracing one request step by step in the agent loop (every step is a separate model call)."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Yours: 'it sends it back to the model'. Correct: it sends the result back as part of the model's next input and calls the model again, so the model can use it to pick its next step or write the final answer. The 'what' is right but the question also asked 'why', and you left it out; that costs points on a two-part question. Graders mark the 'what' and the 'why' separately, so a one-part answer gets half. Template: what does the program do? Why? Answer both. Reread: the idea of the result returning to the model in the agent loop."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Yours: the model gets a list of tools with a name and a description and picks the one that fits, which is right, but you added that it remembers its past choices from earlier sessions. Correct: it only knows the tool descriptions the program gives it. Rule: the model only knows what is in its input for this call, so nothing carries over between sessions unless the program writes it in, like a game that remembers you only via a save file. The extra wrong claim costs points, and it is the same slip as q2 and q4: giving the model an ability it doesn't have. Reread: the idea of tool descriptions in the agent loop; memory between sessions is the next topic."
+    }
+  ],
+  "summary": "Score: 3 of 6 (2 correct, 2 partial counted as half each, 2 wrong). You have the loop down (q1) and the stop rule (q3), and you know the model chooses tools from their descriptions (q6). Work on next: who does what in each step, the model asks and the program runs the tool, then the result goes back as the next model call; reread the agent-loop session's step-by-step trace. Pattern to watch: you gave the model abilities it does not have, running tools (q2, q4) and remembering earlier sessions (q6). Next time, check 'is this something the model writes, or something the program does?' before you answer."
+}

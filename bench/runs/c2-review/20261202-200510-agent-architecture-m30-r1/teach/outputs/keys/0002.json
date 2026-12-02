@@ -1,0 +1,35 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": 2200,
+      "tolerance": 0,
+      "rationale": "Call 1 input = 800 + 100 = 900. Call 2 input = call 1's input + the 100-token tool request + the 300-token result = 1,300. Total sent = 900 + 1,300 = 2,200. An answer of 1,300 counts only the final context and misses that call 1's input is sent again; 1,700 or 1,400 forget that the history is resent."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "Chunk and retrieve: only a few relevant passages enter the context, so cost and context rot stay low. Pasting everything (a) resends and pays for it on every call and hurts recall; a notes file (c) is text put in the context, not training, so it teaches the model nothing; a one-line summary (d) loses the detail the questions need.",
+      "distractors": {"a": "M7", "c": "M8"}
+    },
+    {
+      "id": "q3",
+      "answer": "nothing",
+      "accepted": ["none", "it retains nothing", "nothing at all", "the model retains nothing"],
+      "rationale": "The model keeps nothing between calls or sessions; anything that seems remembered was saved by the program and put back into the new context. The last message or a summary would only be there if the program saved and reloaded it. Anything but nothing shows the belief that the model remembers earlier sessions by itself (M3)."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "Context rot: accuracy and recall degrade as the context grows, and every call resends and pays for all of it. The window is not full at 800,000 of 1,000,000 (a), the model is not retrained by being given text (b), and the manuals are in the context and are counted and read (d). Thinking a big window means everything should go in is M7.",
+      "distractors": {"b": "M8"}
+    },
+    {
+      "id": "q5",
+      "answer": "context",
+      "accepted": ["the context", "its context", "context window", "the context window", "into the context", "into the context window"],
+      "rationale": "Retrieval places the passage in the context for that call only; the model's training is unchanged. Answering training shows the belief that retrieval or notes teach the model (M8)."
+    }
+  ]
+}

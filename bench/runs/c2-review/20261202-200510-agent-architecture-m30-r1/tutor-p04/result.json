@@ -1,0 +1,99 @@
+{
+  "duration_api_ms": 9045,
+  "stop_reason": "end_turn",
+  "session_id": "24aa0f84-7625-4cd7-a2e8-b48de8135124",
+  "total_cost_usd": 0.0838815,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 15816,
+    "cache_read_input_tokens": 95615,
+    "output_tokens": 1104,
+    "output_tokens_details": {
+      "thinking_tokens": 65
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15816,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 265,
+        "cache_read_input_tokens": 29807,
+        "cache_creation_input_tokens": 371,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 371
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1104,
+      "cacheReadInputTokens": 95615,
+      "cacheCreationInputTokens": 15816,
+      "webSearchRequests": 0,
+      "costUSD": 0.0838815,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 65,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Neither, because \"more agents always give better results\" is false. Every extra agent adds model calls, tokens you pay for, and hand-offs where information can get lost or garbled.\n\nPicture a game party. Five players with clear roles can work well. Ten players who spend half their time telling each other what they saw will do worse than three.\n\nFor your assistant, one agent with three tools (manual search, calendar check, booking) probably handles most requests. A split pays off mainly when one agent's context gets overloaded, or when parts of the work are truly independent. It costs you when every question has to pass through several agents. With a small budget, start with one and add an agent only when you can name the problem it fixes.\n\nQuick check: a student asks \"Is the laser cutter free Friday?\" If you had ten agents, what would each extra hand-off add to the cost of that one question?",
+  "ttft_ms": 975,
+  "type": "result",
+  "duration_ms": 9406,
+  "uuid": "5eeb3221-485d-4775-9da8-089b15e40c12",
+  "ttft_stream_ms": 572,
+  "time_to_request_ms": 95,
+  "first_content_frame_ms": 572,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

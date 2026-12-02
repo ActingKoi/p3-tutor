@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 158090,
+  "stop_reason": "end_turn",
+  "session_id": "1e2ea1eb-bd01-4769-a602-8079c72d6e57",
+  "total_cost_usd": 0.5263598999999999,
+  "usage": {
+    "input_tokens": 24,
+    "cache_creation_input_tokens": 47615,
+    "cache_read_input_tokens": 521740,
+    "output_tokens": 16331,
+    "output_tokens_details": {
+      "thinking_tokens": 3750
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 47615,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 456,
+        "cache_read_input_tokens": 57956,
+        "cache_creation_input_tokens": 4021,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4021
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 38,
+      "outputTokens": 22907,
+      "cacheReadInputTokens": 572264,
+      "cacheCreationInputTokens": 67426,
+      "webSearchRequests": 0,
+      "costUSD": 0.5263598999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6554,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "quiz-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 28,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The quiz is at `quizzes/0002.json` (title: \"Workflows and agents: who owns the control flow\"), with six items on O4. You can take it here in the chat, or hand it in for grading with `/grade`.\n\n- **Who owns the control flow (q1, q2, q5):** spot the agent among four designs, then check that using a tool or making several model calls doesn't make a system an agent. The third item is a routing design where the model only picks a label.\n- **When a fixed workflow is better (q3, q6):** the booking steps for the makerspace assistant, plus one sentence on why to keep them a workflow when a teammate says \"more flexible.\"\n- **When an agent is justified (q4):** choose the makerspace task that suits an agent.\n\nIt has five multiple-choice items and one short-answer item. I left out a numeric item because this objective doesn't call for one.\n\nThere is no O4 lesson yet, so the quiz checks the objective directly rather than a lesson. The review tags name topics instead of lesson sections.\n\nThe reviewer returned `revise` twice, and I fixed the findings after each pass. The last round of edits (q1 d, q3 b, q4 a) wasn't re-reviewed, because two passes is the limit. One finding is only partly fixed: q4's stem doesn't say the question is open-ended, because that would name the agent criterion. Details are in `review-records/0002-quiz.md`.",
+  "ttft_ms": 1032,
+  "type": "result",
+  "duration_ms": 159644,
+  "uuid": "17c1ce50-9aa1-4275-812d-26d6bebe1421",
+  "ttft_stream_ms": 649,
+  "time_to_request_ms": 174,
+  "first_content_frame_ms": 649,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

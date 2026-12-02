@@ -1,0 +1,79 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which of these makerspace assistant designs is an agent rather than a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "The model is called at every step, but code fixes the order of the steps"},
+        {"id": "b", "text": "The model first writes a plan, and then code runs that plan unchanged"},
+        {"id": "c", "text": "The model picks each next tool from the results so far and decides when to stop"},
+        {"id": "d", "text": "Code runs one fixed chain: fetch a manual page, then ask the model to summarize it"}
+      ],
+      "review": "Workflows versus agents: who owns the control flow"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A teammate says: \"Our Python code calls the model three times, and the second call uses a tool, so this is an agent.\" The order of the three calls is written out in the code. Is the teammate right?",
+      "options": [
+        {"id": "a", "text": "Yes, because any system where the model can call a tool is an agent"},
+        {"id": "b", "text": "No, because the code, not the model, decides the order of the steps"},
+        {"id": "c", "text": "Yes, because making three model calls instead of one means it loops"},
+        {"id": "d", "text": "No, because the model writes the text, so the model controls the flow"}
+      ],
+      "review": "Workflows versus agents: who owns the control flow"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every booking request in your assistant goes through the same steps: check the student's training record, check the calendar for the slot, create the booking, send a confirmation. If training is missing, it stops and says so. How should you build this part?",
+      "options": [
+        {"id": "a", "text": "As an agent, so the model can adapt the order whenever something unexpected happens"},
+        {"id": "b", "text": "As a workflow that first asks the model to decide the order of the steps"},
+        {"id": "c", "text": "As an agent, because agents are more accurate than code on routine steps"},
+        {"id": "d", "text": "As a fixed workflow, written in code with a check for missing training"}
+      ],
+      "review": "When to choose a fixed workflow"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which task in the makerspace assistant is the best candidate for an agent rather than a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Answering a vague \"why does my print keep warping?\" with searches that depend on results"},
+        {"id": "b", "text": "Sending the same reminder text to every student the night before their booking"},
+        {"id": "c", "text": "Looking up one machine's opening hours and replying with that single value"},
+        {"id": "d", "text": "Booking a slot once the student has chosen a machine, a date and a time"}
+      ],
+      "review": "When an agent is justified"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In one design, the model first labels each incoming message \"booking\" or \"manual question\". Code then runs the fixed sequence of steps written for that label. Who owns the control flow here?",
+      "options": [
+        {"id": "a", "text": "The model, because its label decides which path runs"},
+        {"id": "b", "text": "Neither, because the model and the code share the decision"},
+        {"id": "c", "text": "The code, because it defines the paths and the model only picks a label"},
+        {"id": "d", "text": "The model, because it is the first step and sets everything after it"}
+      ],
+      "review": "Workflows versus agents: who owns the control flow"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "At a design review, a teammate proposes making the booking part an agent \"because it's more flexible,\" though its steps never change. In one sentence, what is the best reason to keep it a fixed workflow?",
+      "review": "When to choose a fixed workflow"
+    }
+  ]
+}

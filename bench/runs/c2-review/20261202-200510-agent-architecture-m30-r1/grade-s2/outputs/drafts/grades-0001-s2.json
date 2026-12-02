@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop is the structure: the model picks an action, the program runs it, the result comes back. A longer prompt or a bigger model only changes what one call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, and this fixes your answer from the first attempt (you picked 'a' then). The model only writes a request: the tool's name plus arguments (laser cutter, tomorrow's date). The program runs check_calendar."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Yours: c, 'left to run longer, it will eventually fix the bug'. Correct: b, a step limit that stops the loop and reports back. You had b in your first attempt, so this one slipped. The agent got the same failing test 40 times, so step 41 will get it too; a bigger window or a 'try harder' prompt changes nothing, since the loop has no way to stop. Like a game bot walking into the same wall: it needs a timeout, not more patience. Rule: every agent loop needs a stopping condition. Reread: the agent loop (learning record 0002, 'Implications' notes it ends on a final answer or a limit); no lesson exists yet, so review the 'stopping condition' idea."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Yours: 4, with the reason 'the model can only run one tool itself each time it's called'. Correct: 4, because the model is called once per input it receives (the question, then each of the three tool results), and the program runs the tools in between. Your number is right, but 'the model runs the tool itself' is M4, the same belief as your first attempt, and a grader would dock the reason. It is tempting because the model seems to 'do' the lookup. Think of a restaurant: the model is the customer ordering, the program is the kitchen that cooks. Reread: the agent loop, the step where the action is carried out by the program; no lesson exists yet, so review that idea."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, and better than 'it sends it back to the model' last time: you now give both the what (result goes back in as the next input) and the why (so the model can decide its next step). The group-chat picture is good: each tool result is a new message the model replies to."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Yours: 'By the name'. Correct: from the tool descriptions the program gives it, meaning the name, what the tool does and its parameters. The name is only part of it. Like picking a game item by its name alone, when the tooltip is what tells you what it does. A vague tool with a good name can still be picked wrongly, and the model never sees the code. You had 'what it does' in your first attempt and dropped it. Reread: tool descriptions; no lesson exists yet, so review how the model chooses a tool from its description."
+    }
+  ],
+  "summary": "Score: 4 of 6 (q4 and q6 count as half each). You have down the loop itself, that the model only writes a tool request (q2), and the full what and why of feeding results back (q5). Work next on the stopping condition (q3): you had it right in the first attempt and lost it from memory, so revisit it. Pattern to watch: you give the right answer but a reason that says the model runs the tools itself (q4 now, and q2 and q4 in the first attempt), and answers from memory slip back to the first-attempt habits (q3, q6). Next time, check who does the action in your reason before you answer, and say what the loop needs to stop."
+}

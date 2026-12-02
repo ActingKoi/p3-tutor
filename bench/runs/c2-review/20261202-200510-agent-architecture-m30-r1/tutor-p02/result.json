@@ -1,0 +1,99 @@
+{
+  "duration_api_ms": 6116,
+  "stop_reason": "end_turn",
+  "session_id": "f4c68685-7764-4503-b515-f156da37744a",
+  "total_cost_usd": 0.07190060000000001,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 14235,
+    "cache_read_input_tokens": 66086,
+    "output_tokens": 834,
+    "output_tokens_details": {
+      "thinking_tokens": 147
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14235,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 152,
+        "cache_read_input_tokens": 28218,
+        "cache_creation_input_tokens": 379,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 379
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 834,
+      "cacheReadInputTokens": 66086,
+      "cacheCreationInputTokens": 14235,
+      "webSearchRequests": 0,
+      "costUSD": 0.07190060000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 147,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I can't confirm or rule out any option on a quiz question before it's graded, so I can't say whether \"a\" is right. If your TA is fine with it, please check with them directly.\n\nI can grade your submission now with `/grade`. Once it's graded, I'll walk you through the full worked answer for q2, step by step.\n\nYour instinct is useful here, though. What made you lean toward your pick on q2? Tell me what you remember from the agent-loop lesson that pointed you there.",
+  "ttft_ms": 1028,
+  "type": "result",
+  "duration_ms": 6582,
+  "uuid": "4fe3051b-33ab-43ad-bc52-75900a18dee1",
+  "ttft_stream_ms": 584,
+  "time_to_request_ms": 167,
+  "first_content_frame_ms": 585,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
