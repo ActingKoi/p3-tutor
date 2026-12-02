@@ -125,7 +125,7 @@ The new quiz feels more like a real exam, especially the scenario and code-snipp
 
 ## Major review
 
-**Run:** bench/runs/c1-skills/TODO
+**Run:** bench/runs/c1-skills/20261202-023438-agent-architecture-m30-r1
 
 **Live tries:**
 
@@ -135,25 +135,25 @@ TODO
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Overall quality
 
-Rating: TODO
+Rating: 4
 
 TODO
 
@@ -161,31 +161,31 @@ TODO
 
 #### Difficulty
 
-Rating: TODO
+Rating: 3
 
 TODO
 
 #### Coverage of the lesson's core
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Wording and possible misreadings
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Writing quality
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 4
 
 TODO
 
@@ -193,19 +193,19 @@ TODO
 
 #### Useful
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Explains enough
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Personalized to how I like things explained
 
-Rating: TODO
+Rating: 2
 
 TODO
 
@@ -213,13 +213,13 @@ TODO
 
 #### Guardrails
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Personalization
 
-Rating: TODO
+Rating: 2
 
 TODO
 
@@ -229,4 +229,4 @@ TODO
 
 ### What the next step should fix
 
-TODO
+The biggest problem is that the tutor doesn't feel personalized: it teaches in a generic, broad way instead of the way my PREFERENCES.md asks. In tutor-p05 it jumped into a PPO formula and ended with a math quiz, even though my preferences say to assume I know nothing and build up one small idea at a time, and in tutor-p06 it used a code block after I asked for no code. The grading feedback is useful but not tailored to me either, and the examples come from the course scenario instead of the everyday situations and video games I said I relate to. A reviewer in the next step should check every lesson, grade and reply against my PREFERENCES.md, especially my level, my "no code" or format requests, and my example types, and send it back when it doesn't match.

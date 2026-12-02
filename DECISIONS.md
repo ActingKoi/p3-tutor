@@ -26,7 +26,7 @@ They are about what you chose and what you saw, and the Builder and the Guide ne
 Of everything you changed while building `c1-skills`, which one change to a skill made the biggest difference, and how do you know?
 Name the round, and give the evidence: a rating that moved, a check in `REPORT.md` that moved, or a quote from an output before and after.
 
-TODO: your answer to prompt 1.
+The one skill that made the biggest difference was the new tutor skill on round 6. The replies went from about 200 words to roughly 85 and 113. The cost also fell from 0.64M to 0.52M tokens which is the only job that got cheaper. However, the tutor score didn't move and stayed at 0.5. 
 
 ---
 
