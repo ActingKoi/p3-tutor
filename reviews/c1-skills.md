@@ -115,13 +115,13 @@ When I asked for a quiz answer, the tutor refused and then gave me a multi-step 
 
 **My thoughts:**
 
-TODO
+The new quiz feels more like a real exam, especially the scenario and code-snippet questions, and the review tags are useful because I know which idea each question tests and what to study. For the last skill, I'd like a separate grade skill. The current grading is already good: it shows my answer next to the correct one and names the rule I broke, so keep that style. Two additions: every wrong or partial answer should say which section to reread, and the feedback should end with a line naming the mistake pattern I keep making so I can catch it myself. Grading requests should also go to this new skill instead of /teach.
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: new skill
+- Files: tutor/.claude/skills/grade/SKILL.md, tutor/CLAUDE.md, tutor/.claude/skills/teach/SKILL.md
+- Why: A new grade skill keeps the answer-next-to-correct feedback that names the rule broken, adds a reread line naming the section for every wrong or partial answer, and ends the summary with the mistake pattern to watch, with grading requests routed to it instead of /teach, as the thoughts asked.
 
 ## Major review
 
