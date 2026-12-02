@@ -67,6 +67,20 @@ The quizzes at the end are good. It would be nice to have the questions differen
 - Files: tutor/.claude/skills/teach/SKILL.md, tutor/.claude/skills/teach/references/LESSONS.md, tutor/.claude/skills/teach/references/lesson-template.html
 - Why: The final check now has three versions that rotate per visit with shuffled options, and shows why each answer is right or wrong after scoring, so a learner cannot pass by memorizing answers and sees the reasoning, as the thoughts asked.
 
+### Round 5
+
+**Run:** bench/runs/_live/20261202-011310-agent-architecture-m30-r1, a teach-only run
+
+**My thoughts:**
+
+The different versions is a good addition. Animations or different phases of the examples would be nice to add too. Also for studying for an exam, having a way to download all the questions at the end or having a study mode would be nice. 
+
+**What changed:**
+
+- Kind: modified skill
+- Files: tutor/.claude/skills/teach/SKILL.md, tutor/.claude/skills/teach/references/LESSONS.md, tutor/.claude/skills/teach/references/lesson-template.html
+- Why: The worked example, and any figure of a process, now plays out in animated phases with Back, Next and Play and a caption per phase, answering the wish for animations and different phases of the examples; the study mode is left for a later round.
+
 ## Major review
 
 **Run:** bench/runs/c1-skills/TODO

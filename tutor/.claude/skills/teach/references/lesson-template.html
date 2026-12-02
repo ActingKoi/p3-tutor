@@ -108,6 +108,24 @@
     .analogy-map dt { font-weight: 600; }
     .analogy-map dd { margin: 0; }
     .analogy-map dt.breaks { color: var(--warn); }
+    .js .stepper [data-step] { opacity: 0; transition: opacity 0.5s ease; }
+    .js .stepper [data-step].shown { opacity: 0.45; }
+    .js .stepper [data-step].current { opacity: 1; }
+    .js .stepper .step-captions li { display: none; }
+    .js .stepper .step-captions li.current { display: list-item; }
+    .stepper .step-captions { margin: 0.75rem 0 0; font-size: 0.95rem; }
+    .step-controls { display: none; gap: 0.5rem; align-items: center; margin-top: 0.75rem; }
+    .js .step-controls { display: flex; }
+    .step-controls button { font: inherit; font-size: 0.9rem; color: inherit; background: transparent; border: 1px solid var(--rule); border-radius: 6px; padding: 0.35rem 0.8rem; cursor: pointer; }
+    .step-controls button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .step-controls button:disabled { opacity: 0.4; cursor: default; }
+    .step-count { font-size: 0.85rem; color: var(--muted); min-width: 6rem; text-align: center; }
+    @media (prefers-reduced-motion: reduce) { .js .stepper [data-step] { transition: none; } }
+    @media print {
+      .js .stepper [data-step] { opacity: 1; }
+      .js .stepper .step-captions li { display: list-item; }
+      .js .step-controls { display: none; }
+    }
     .final-form { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.5rem 0; }
     .final-form .label { color: var(--accent); }
     .final-item { margin: 1rem 0 1.5rem; }
@@ -314,9 +332,43 @@
   <!-- Worked example step by step, then a similar task with the steps faded, solution on demand. -->
   <section id="practice">
     <h2>Worked example and practice <span class="section-time">{{N}} min</span></h2>
+    <!-- The worked example plays out in phases: a stepper figure whose SVG parts appear one phase at a time
+         (data-step on each <g>), with a caption per phase. Back, Next and Play move through it; each new phase
+         fades in and is highlighted while the earlier ones stay, so the picture builds up the way the process does.
+         Without scripts, or in print, every phase shows at once. The numbered steps under it give the reasons. -->
     <div class="box worked">
       <span class="label">Worked example</span>
       <p>{{THE PROBLEM}}</p>
+      <figure class="stepper" data-stepper>
+        <svg viewBox="0 0 640 220" role="img" aria-labelledby="step1-title">
+          <title id="step1-title">{{WHAT THE WHOLE PROCESS SHOWS}}</title>
+          <g data-step="1" stroke="currentColor" stroke-width="2" fill="none">
+            <rect x="20" y="70" width="160" height="70" rx="8" style="fill: var(--ok-soft)"/>
+            <text x="100" y="112" fill="currentColor" stroke="none" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">{{PHASE 1}}</text>
+          </g>
+          <g data-step="2" stroke="currentColor" stroke-width="2" fill="none">
+            <line x1="180" y1="105" x2="236" y2="105"/>
+            <rect x="240" y="70" width="160" height="70" rx="8" style="fill: var(--accent-soft)"/>
+            <text x="320" y="112" fill="currentColor" stroke="none" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">{{PHASE 2}}</text>
+          </g>
+          <g data-step="3" stroke="currentColor" stroke-width="2" fill="none">
+            <line x1="400" y1="105" x2="456" y2="105"/>
+            <rect x="460" y="70" width="160" height="70" rx="8" style="fill: var(--warn-soft)"/>
+            <text x="540" y="112" fill="currentColor" stroke="none" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">{{PHASE 3}}</text>
+          </g>
+        </svg>
+        <ol class="step-captions">
+          <li>{{WHAT HAPPENS IN PHASE 1, AND WHAT TO NOTICE}}</li>
+          <li>{{WHAT HAPPENS IN PHASE 2, AND WHAT CHANGED}}</li>
+          <li>{{WHAT HAPPENS IN PHASE 3, AND THE RESULT}}</li>
+        </ol>
+        <div class="step-controls">
+          <button type="button" data-step-back>Back</button>
+          <span class="step-count" aria-live="polite"></span>
+          <button type="button" data-step-next>Next</button>
+          <button type="button" data-step-play>Play</button>
+        </div>
+      </figure>
       <ol>
         <li>{{STEP, WITH THE REASON FOR IT}}</li>
         <li>{{STEP, WITH THE REASON FOR IT}}</li>
@@ -405,6 +457,50 @@
 
 </main>
 <script>
+  // Scripts run: let the CSS hide stepper phases and show their controls (without scripts every phase shows).
+  document.documentElement.classList.add("js");
+
+  // Steppers: a worked example that builds up one phase at a time. Earlier phases stay dimmed, the
+  // current one is highlighted and its caption shown. Play advances every few seconds until the end.
+  document.querySelectorAll("[data-stepper]").forEach(function (fig) {
+    var steps = fig.querySelectorAll("[data-step]");
+    var captions = fig.querySelectorAll(".step-captions li");
+    var count = fig.querySelector(".step-count");
+    var back = fig.querySelector("[data-step-back]");
+    var next = fig.querySelector("[data-step-next]");
+    var play = fig.querySelector("[data-step-play]");
+    var total = Math.max(captions.length, steps.length ? Math.max.apply(null, Array.prototype.map.call(steps, function (s) {
+      return parseInt(s.getAttribute("data-step"), 10) || 1;
+    })) : 0);
+    var current = 1, timer = null;
+    function render() {
+      steps.forEach(function (s) {
+        var n = parseInt(s.getAttribute("data-step"), 10) || 1;
+        s.classList.toggle("shown", n < current);
+        s.classList.toggle("current", n === current);
+      });
+      captions.forEach(function (c, i) { c.classList.toggle("current", i + 1 === current); });
+      if (count) { count.textContent = "Phase " + current + " of " + total; }
+      if (back) { back.disabled = current <= 1; }
+      if (next) { next.disabled = current >= total; }
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; if (play) { play.textContent = "Play"; } } }
+    if (back) { back.addEventListener("click", function () { stop(); if (current > 1) { current--; render(); } }); }
+    if (next) { next.addEventListener("click", function () { stop(); if (current < total) { current++; render(); } }); }
+    if (play) {
+      play.addEventListener("click", function () {
+        if (timer) { stop(); return; }
+        if (current >= total) { current = 1; render(); }
+        play.textContent = "Pause";
+        timer = setInterval(function () {
+          if (current >= total) { stop(); return; }
+          current++; render();
+        }, 2500);
+      });
+    }
+    render();
+  });
+
   // Practice checks: mark the chosen option and explain it at once.
   // A wrong option with data-gap also opens that gap's repair block, so the learner re-reads
   // exactly the piece they missed and then retries it.

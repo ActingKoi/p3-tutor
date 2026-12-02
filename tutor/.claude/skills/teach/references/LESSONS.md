@@ -103,6 +103,16 @@ Keep the template's look and change the content, not the system.
 - Draw a figure wherever a picture shows the idea better than words: a mechanism, a process, a comparison, a quantity that changes.
   Most lessons need two to four, besides the analogy pictures below.
 
+### Examples in phases
+
+A process is easier to follow when it plays out step by step than when the finished picture appears all at once.
+Draw the worked example, and any other figure of a process that changes over time (a loop, a request and its reply, a trace), as the template's stepper.
+
+- Split the picture into three to six phases, each an SVG `<g data-step="N">` holding only what that phase adds; the earlier phases stay on screen, dimmed, so the picture builds up the way the process does.
+- Give each phase a caption in `.step-captions`, one `<li>` per phase in order: what happens in this phase and what to notice or what changed.
+- The learner moves with Back and Next, or presses Play to watch it animate; without scripts or in print, every phase and caption shows at once, so the figure still works on paper.
+- Keep the numbered steps with their reasons under the stepper: the stepper shows what happens, the steps say why.
+
 ### Analogy pictures
 
 Plain box-and-arrow diagrams show structure but do not make an idea stick.
@@ -152,5 +162,6 @@ Check the lesson once against this list, and fix anything that fails:
 - The practice questions are not the quiz items, and the lesson gives away no quiz answer.
 - Every section ends with two checks, every wrong option's `data-gap` names a repair block that exists, and every repair ends with a retry question.
 - The final check has three versions with the same number of items on the same sections, every option has a `data-why`, every item's `data-section` names a section that exists, and no item repeats another version's item, a section check, a retry or a quiz item.
+- The worked example is a stepper with three to six phases, each `data-step` group matched by a caption in order.
 - Every main idea has an analogy picture with the terms labeled on it and an `.analogy-map` that ends with where the analogy breaks down.
 - The lesson opens with the win and closes with the primary source and the reminder to ask you questions.
