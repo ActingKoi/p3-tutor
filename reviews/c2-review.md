@@ -13,31 +13,45 @@ Keep every heading as it is, because `p3 check` reads them, and add a round by c
 
 ### Round 1
 
-**Run:** TODO
+**Run:** bench/runs/c1-skills/20261202-023438-agent-architecture-m30-r1, the c1-skills full run
 
 **My thoughts:**
 
-TODO
+My c1-skills review said the lesson felt generic and not personalized, so the first reviewer should be on the lesson. It should check the draft against my PREFERENCES.md: assume I know nothing, build up one small idea at a time, and tie each idea back to the problem the lesson is solving. The examples should be simple analogies from everyday situations or video games, and every fact has to be correct, since the c1-skills lesson said "two timings" and then listed three. When it finds a problem it should send the lesson back to be fixed, at most two times so it doesn't cost too much.
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: new subagent
+- Files: tutor/.claude/agents/lesson-reviewer.md, tutor/.claude/skills/teach/SKILL.md
+- Why: A lesson-reviewer subagent now checks each draft lesson against PREFERENCES.md in four separate checks (knows-nothing build-up, tied to the problem, simple everyday or video-game analogies that are correct, and facts), and teach revises the draft and has it reviewed again at most twice before writing the final lesson, as the thoughts asked.
 
 ### Round 2
 
-**Run:** TODO
+**Run:** bench/runs/_live/20261202-152842-agent-architecture-m30-r1, a teach-only run
 
 **My thoughts:**
 
-TODO
+The reviewed lesson is less generic: the video game examples make it feel personalized to me. The extra cost is worth it, especially because the reviewer fixed facts that were wrong. Next I want a quiz reviewer. My c1-skills review gave quiz difficulty a 3, which is what I want, since the quiz shouldn't be too hard if I understood the lesson, so the reviewer should keep that level rather than make it harder. It should check that every question has one clear answer that can't be misread, that the options are the same length so none gives the answer away (q4 in an earlier quiz didn't), and that the quiz covers the lesson's main ideas and matches the learning goal. After that I want a grade reviewer, because grading should be personalized and give specific help based on what I missed.
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: new subagent
+- Files: tutor/.claude/agents/quiz-reviewer.md, tutor/.claude/skills/quiz/SKILL.md
+- Why: A quiz-reviewer subagent now takes each draft quiz from the stems alone and checks it in five separate checks (keeping the difficulty fair rather than harder, coverage of the lesson's main ideas, one clear answer per item, options of equal length, alignment with the goal), and the quiz skill revises the drafts and has them reviewed again at most twice before writing the final quiz and key, as the thoughts asked; the grade reviewer is left for Round 3.
+
+### Round 3
+
+**Run:** bench/runs/_live/20261202-194924-agent-architecture-m30-r1, a quiz-only run
+
+**My thoughts:**
+
+The quiz reviewer caught real problems: options of uneven length (q1, q3), review tags that gave away the answers, and a key that contradicted itself, so the extra cost was worth it. The last reviewer I want is on grading. My c1-skills review rated feedback personalization a 2, so the grade reviewer should check that every piece of feedback is written for me and my PREFERENCES.md, and gives specific help based on exactly what I missed, like the corrected version next to mine, the one rule I broke, and a short example I relate to, instead of a general explanation. It should also check that every verdict is fair and matches the key, and send the grades back to be fixed, at most two times.
+
+**What changed:**
+
+- Kind: new subagent
+- Files: tutor/.claude/agents/grade-reviewer.md, tutor/.claude/skills/grade/SKILL.md
+- Why: A grade-reviewer subagent now checks each draft of the grades in four separate checks (verdicts fair and matching the key, specific help on exactly what was missed with the corrected version and the one rule broken, enough explanation, and feedback personalized to PREFERENCES.md with an example I relate to), and the grade skill revises the draft and has it reviewed again at most twice before writing the final grades, as the thoughts asked.
 
 ## Major review
 

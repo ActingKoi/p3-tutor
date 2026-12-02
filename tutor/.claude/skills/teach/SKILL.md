@@ -114,13 +114,19 @@ Read `references/LESSONS.md` and `references/lesson-template.html`, then the tit
 2. **Find the knowledge:** search the web for high-trust sources on exactly this objective, read the best two or three, and choose the single best one as the lesson's primary source.
    Add the sources to `RESOURCES.md` in the format in `references/RESOURCES-FORMAT.md`.
 3. **Plan to the minutes:** split the lesson into sections with a word budget for each, as `references/LESSONS.md` explains, so the whole lesson fits the requested length.
-4. **Write the lesson** to `lessons/NNNN-<slug>.html`, following `FORMATS.md` and the template: beautiful and self-contained, with figures, worked examples and citations, and built as read, check, repair (`references/LESSONS.md`): each section is a short reading, then two checks, and each wrong answer opens a short re-read on the exact gap it reveals, with a retry question.
+4. **Draft the lesson** to `drafts/NNNN-<slug>.html`, never to `lessons/` (the lesson is written there once, in step 6), following `FORMATS.md` and the template: beautiful and self-contained, with figures, worked examples and citations, and built as read, check, repair (`references/LESSONS.md`): each section is a short reading, then two checks, and each wrong answer opens a short re-read on the exact gap it reveals, with a retry question.
    Give each main idea an illustrated analogy from the learner's world, with the technical terms labeled on the picture (`references/LESSONS.md`, "Analogy pictures").
    Draw the worked example, and any figure of a process, as a stepper that plays out in phases with a caption for each (`references/LESSONS.md`, "Examples in phases").
    End with the final check (`references/LESSONS.md`, "The final check"): three versions with different questions on every section, one shown per visit in rotation with shuffled options, a why for every answer and a reread link for each miss after scoring, and the next version when the score is under 80%.
-5. **Write a short quiz and its key** on the lesson's objective, in the same pass: four or five items, as `references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions.
-6. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, and `NOTES.md` for anything you learned about the learner.
-7. **Finish** with a short message: the lesson's path and what it covers, that a quiz is ready when they are, and a reminder that they can ask you anything about it.
+5. **Review loop, at most two passes:** hand the draft to the `lesson-reviewer` subagent and wait for its report before going on.
+   Its task message names the draft's path and the objective, and asks it to run its four checks (level and build-up, tied to the problem, examples, facts).
+   Fix every finding in the draft; if the report's verdict was `revise`, have the reviewer check the revised draft again, and stop after the second review even if findings remain.
+   A `ready` verdict ends the loop early.
+6. **Write the final lesson once** to `lessons/NNNN-<slug>.html`, with the Write tool, from the reviewed draft (do not copy it with a shell command, which the bench denies), and keep the draft where it is.
+   Then write `review-records/NNNN-lesson.md`: for each pass, the reviewer's verdict and findings, what you changed for each finding, and any finding you left unfixed with the reason.
+7. **Write a short quiz and its key** on the lesson's objective, in the same pass: four or five items, as `references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions.
+8. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, and `NOTES.md` for anything you learned about the learner.
+9. **Finish** with a short message: the lesson's path and what it covers, that a quiz is ready when they are, and a reminder that they can ask you anything about it.
    Never put a quiz answer in the message.
 
 ## Quiz

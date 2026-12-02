@@ -30,10 +30,14 @@ Never write anything under `.claude/`, and never edit `PREFERENCES.md` or `FORMA
 3. **Map items to sections:** give each core idea one or more items, and note the lesson section that teaches it.
 4. **Write the items** exam-style (below), keeping the mix: mostly `mcq`, with at least one `short` and, when the objective involves a quantity, one `numeric`.
 5. **Tag every item** with the section to review (below).
-6. **Write the quiz** to `quizzes/NNNN.json` and the key to `keys/NNNN.json`, exactly as `FORMATS.md` shows, with the next free number.
-7. **Check it:** answer every item yourself from its stem alone, without the key; rewrite any item where you hesitate or where an expert could defend a second answer.
-   Check that the quiz file holds no answer, that no item repeats a lesson's practice or final-check question, and that every `review` tag points at a section that exists.
-8. **Finish** with a short message: the quiz's path, how many items and what it covers, and that they can take it in the chat or hand it in for grading; never an answer.
+6. **Draft the quiz and key** to `drafts/quiz-NNNN.json` and `drafts/key-NNNN.json`, exactly in the shapes `FORMATS.md` shows, with the next free number in `quizzes/`; never draft in `quizzes/` or `keys/`, which get the final files once, in step 8.
+7. **Review loop, at most two passes:** hand the drafts to the `quiz-reviewer` subagent and wait for its report before going on.
+   Its task message names both draft paths and the objective, and asks it to take the quiz from the stems alone and then run its five checks (difficulty, coverage, wording and misreadings, writing quality, alignment).
+   Fix every finding in the drafts with the Edit or Write tool, never a shell command; if the verdict was `revise`, have the reviewer check the revised drafts again, and stop after the second review even if findings remain.
+   A `ready` verdict ends the loop early.
+8. **Write the final quiz and key once** to `quizzes/NNNN.json` and `keys/NNNN.json` with the Write tool, from the reviewed drafts, and keep the drafts where they are.
+   Then write `review-records/NNNN-quiz.md`: for each pass, the reviewer's verdict and findings, what you changed for each, and any finding you left unfixed with the reason.
+9. **Finish** with a short message: the quiz's path, how many items and what it covers, and that they can take it in the chat or hand it in for grading; never an answer.
 
 ## Exam-style items
 

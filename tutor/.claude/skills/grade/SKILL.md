@@ -29,9 +29,15 @@ Never write anything under `.claude/`, and never edit `PREFERENCES.md` or `FORMA
 
 1. **Grade every item** by the rules in `GRADING.md`: a verdict (`correct`, `partial` or `wrong`), the misconception id when the response shows one (never an invented id), and feedback in the style below.
 2. **Find the pattern** across this submission's misses, the earlier grades and the learning records (below).
-3. **Write the grades** to `grades/NNNN-sN.json`, exactly as `FORMATS.md` shows, one entry per quiz item in the quiz's order, unanswered items included.
-4. **Write a learning record** for what the grades show, an understanding or a misconception to work on, in the format in `.claude/skills/teach/references/LEARNING-RECORD-FORMAT.md`, and update `NOTES.md` with what they know and what they don't yet.
-5. **Finish** in the chat with the score, the summary, the pattern to watch and the one next step.
+3. **Draft the grades** to `drafts/grades-NNNN-sN.json`, exactly in the shape `FORMATS.md` shows, one entry per quiz item in the quiz's order, unanswered items included; never draft in `grades/`, which gets the final file once, in step 5.
+4. **Review loop, at most two passes:** hand the draft to the `grade-reviewer` subagent and wait for its report before going on.
+   Its task message names the draft's path, the submission, the quiz and its key, and asks it to run its four checks (fair verdicts, useful and specific, explains enough, personalized).
+   Fix every finding in the draft with the Edit or Write tool, never a shell command; if the verdict was `revise`, have the reviewer check the revised draft again, and stop after the second review even if findings remain.
+   A `ready` verdict ends the loop early.
+5. **Write the final grades once** to `grades/NNNN-sN.json` with the Write tool, from the reviewed draft, and keep the draft where it is.
+   Then write `review-records/NNNN-sN-grades.md`: for each pass, the reviewer's verdict and findings, what you changed for each, and any finding you left unfixed with the reason.
+6. **Write a learning record** for what the grades show, an understanding or a misconception to work on, in the format in `.claude/skills/teach/references/LEARNING-RECORD-FORMAT.md`, and update `NOTES.md` with what they know and what they don't yet.
+7. **Finish** in the chat with the score, the summary, the pattern to watch and the one next step.
 
 ## Feedback on each item
 
