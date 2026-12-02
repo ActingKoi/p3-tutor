@@ -39,12 +39,28 @@ When no length is asked for, use the one `PREFERENCES.md` implies, or 15 minutes
 
 1. **Opening:** the title, the time, the win in one sentence ("By the end of this lesson you can ..."), and one or two sentences tying it to the mission.
 2. **Warm-up:** one or two recall questions on earlier material from the learning records, for spacing, with the answers revealed on demand.
-3. **Sections, one idea each,** in a steady rhythm: explain only the knowledge the skill needs, in plain words; show a concrete example, drawn from the examples `PREFERENCES.md` says the learner relates to; then check with a practice question that gives immediate feedback.
+3. **Sections, one idea each, as read, check, repair:** a short reading that explains only the knowledge the skill needs, in plain words, with a concrete example drawn from the examples `PREFERENCES.md` says the learner relates to; then two checks on that idea with immediate feedback; then the repairs, as described under "Read, check, repair" below.
+   The lesson should feel like a conversation in steps, not a chapter with questions at the end.
 4. **Misconceptions where they bite:** name the common wrong ideas about this objective (from `NOTES.md`, the learning records, the keys' distractors and your sources), say why each is tempting, and show with an example why it is wrong.
 5. **Worked example, then practice:** a worked example step by step, then a similar task for the learner with the steps faded, and the solution on demand.
 6. **Summary:** the key ideas in three to five lines, and a prompt to explain the main idea in their own words before moving on.
 7. **Go further:** the primary source, the single most high-quality, high-trust resource you found, to read or watch next; two to four other sources you cited; and a community where they can test the skill (see Wisdom below).
 8. **Closing:** a reminder that they can ask you follow-up questions in the chat about anything unclear, and that a short quiz on this lesson is ready when they are.
+
+## Read, check, repair
+
+Every section is a small loop, so the learner finds and fills a gap while the idea is fresh instead of finding it on the quiz.
+
+- **Read:** keep each reading short, one idea, about 250 to 400 words before the first check.
+- **Check:** two questions per section, built as `data-check` blocks in the template.
+  The first checks the idea as taught; the second applies it to a new case.
+- **Diagnose:** design each wrong option around one specific gap, a missing piece or a tempting wrong idea, and name that gap's repair in the button's `data-gap`.
+  Two wrong options that come from the same gap point to the same repair.
+- **Repair:** for each gap, a `<details class="repair">` block after the checks, closed until a wrong answer opens it.
+  It re-teaches only the missing piece in 60 to 120 words, from a new angle (a different example, a picture or an analogy, never the section's words again), and ends with one fresh retry question on the same gap.
+  A learner who answers both checks right never needs to open a repair and reads straight on.
+- Each section usually has two or three repairs.
+  Plan their words on top of the section's budget, since the learner reads only the ones they need.
 
 ## Knowledge and skills
 
@@ -69,7 +85,18 @@ Keep the template's look and change the content, not the system.
 ## Figures and visualizations
 
 - Draw a figure wherever a picture shows the idea better than words: a mechanism, a process, a comparison, a quantity that changes.
-  Most lessons need two to four.
+  Most lessons need two to four, besides the analogy pictures below.
+
+### Analogy pictures
+
+Plain box-and-arrow diagrams show structure but do not make an idea stick.
+Give each main idea one **illustrated analogy**: a small drawn scene from the learner's world (`PREFERENCES.md`, "Examples I relate to", such as an everyday situation or a video game) in which the technical terms are labeled on the parts of the scene they correspond to.
+
+- Pick one simple analogy per idea and keep it consistent: if the lesson's model is a chef, it stays a chef in every section, and new terms join the same scene.
+- Draw a scene, not a flowchart: recognizable objects built from simple SVG shapes (a person, a desk, a backpack, a notepad, a game controller), filled with the template's soft colors (`--accent-soft`, `--ok-soft`, `--warn-soft`) and outlined with `currentColor`, so it reads as a picture and works in dark mode.
+- Label each part twice, the everyday name and, in the accent color, the technical term it stands for (for example "notepad" over "context window").
+- Under the picture, put the template's `.analogy-map`: one row per pairing ("the notepad is like the context window: ..."), and a last row that says where the analogy breaks down, so it never teaches a misconception.
+- Place it right after the section's first explanation, before the checks, so the checks can refer to it; a repair can reuse the same scene from a new angle.
 - Draw them as inline SVG: a `viewBox`, the labels as text inside the figure, colors from the template's CSS variables or `currentColor` so they work in dark mode, a `<title>`, and a `<figcaption>` that says what to notice.
 - Keep labels legible on a phone, where a figure shrinks to the screen's width: a `viewBox` about 640 units wide with labels of 18 units or more, or a vertical layout when there are many parts.
 - Use a table for a comparison, and a code block for code.
@@ -107,4 +134,6 @@ Check the lesson once against this list, and fix anything that fails:
 - The length is near the budget, judging by your section plan.
 - Every external link came from this session's search results or fetched pages.
 - The practice questions are not the quiz items, and the lesson gives away no quiz answer.
+- Every section ends with two checks, every wrong option's `data-gap` names a repair block that exists, and every repair ends with a retry question.
+- Every main idea has an analogy picture with the terms labeled on it and an `.analogy-map` that ends with where the analogy breaks down.
 - The lesson opens with the win and closes with the primary source and the reminder to ask you questions.

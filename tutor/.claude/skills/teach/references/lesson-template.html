@@ -102,6 +102,16 @@
     details { margin-top: 0.75rem; }
     summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
     details > :not(summary) { margin: 0.5rem 0 0; }
+    .analogy { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; background: var(--accent-soft); }
+    .analogy svg { background: var(--bg); border-radius: 4px; }
+    .analogy-map { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1rem; margin: 0.75rem 0 0; font-size: 0.95rem; }
+    .analogy-map dt { font-weight: 600; }
+    .analogy-map dd { margin: 0; }
+    .analogy-map dt.breaks { color: var(--warn); }
+    .repair { border-left: 3px solid var(--rule); padding: 0.25rem 0 0.25rem 1rem; margin: 1rem 0; }
+    .repair.needed { border-left-color: var(--warn); }
+    .repair > summary { font-size: 0.95rem; }
+    .repair .check { margin: 1rem 0 0.5rem; }
     .go-further li { margin-bottom: 0.6rem; }
     footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
     @media (max-width: 32rem) {
@@ -170,6 +180,42 @@
 
     <aside class="note">{{A SIDE REMARK THAT WOULD INTERRUPT THE MAIN LINE}}</aside>
 
+    <!-- An analogy picture: a small drawn scene from the learner's world (PREFERENCES.md, "Examples I relate to"),
+         each part labeled with its everyday name and, in the accent color, the technical term it stands for.
+         Simple shapes with soft fills and currentColor outlines; keep the same scene across the lesson.
+         This skeleton shows a person at a desk with a notepad; replace it with the lesson's own scene. -->
+    <figure class="analogy">
+      <svg viewBox="0 0 640 260" role="img" aria-labelledby="an1-title">
+        <title id="an1-title">{{THE SCENE, AND WHAT EACH PART STANDS FOR}}</title>
+        <g stroke="currentColor" stroke-width="2">
+          <!-- desk -->
+          <rect x="140" y="170" width="360" height="16" rx="3" style="fill: var(--accent-soft)"/>
+          <!-- person: head and body -->
+          <circle cx="240" cy="96" r="26" style="fill: var(--ok-soft)"/>
+          <path d="M200 170 q40 -60 80 0 z" style="fill: var(--ok-soft)"/>
+          <!-- notepad on the desk -->
+          <rect x="330" y="120" width="90" height="50" rx="4" style="fill: var(--bg)"/>
+          <line x1="342" y1="136" x2="408" y2="136"/><line x1="342" y1="150" x2="398" y2="150"/>
+          <!-- a shelf of books -->
+          <rect x="520" y="60" width="90" height="110" rx="4" style="fill: var(--warn-soft)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="240" y="40">{{EVERYDAY PART}}</text>
+          <text x="240" y="62" style="fill: var(--accent)">{{TERM}}</text>
+          <text x="375" y="212">{{EVERYDAY PART}}</text>
+          <text x="375" y="234" style="fill: var(--accent)">{{TERM}}</text>
+          <text x="565" y="212">{{EVERYDAY PART}}</text>
+          <text x="565" y="234" style="fill: var(--accent)">{{TERM}}</text>
+        </g>
+      </svg>
+      <figcaption>Picture it like this: {{THE ANALOGY IN ONE SENTENCE}}</figcaption>
+      <dl class="analogy-map">
+        <dt>{{EVERYDAY PART}}</dt><dd>is like the <strong>{{TERM}}</strong>: {{WHY THEY MATCH}}</dd>
+        <dt>{{EVERYDAY PART}}</dt><dd>is like the <strong>{{TERM}}</strong>: {{WHY THEY MATCH}}</dd>
+        <dt class="breaks">Where it breaks</dt><dd>{{WHAT THE ANALOGY GETS WRONG, SO IT TEACHES NO MISCONCEPTION}}</dd>
+      </dl>
+    </figure>
+
     <!-- A figure: inline SVG, text labels inside, colors from CSS variables or currentColor, a title, a caption.
          Give each figure its own ids (fig2-title, arrow2, ...). -->
     <figure>
@@ -202,15 +248,17 @@
       <p>{{THE WRONG IDEA, WHY IT IS TEMPTING, AND THE EXAMPLE THAT SHOWS WHAT IS TRUE}}</p>
     </div>
 
-    <!-- A practice check with immediate feedback. Options: the same number of words, the right one in a varied position.
-         Each button's data-why explains that choice. Never reuse a quiz item here. -->
+    <!-- Read, check, repair: every section ends with two checks on its idea. Options: the same number of words,
+         the right one in a varied position. Each button's data-why explains that choice. Each wrong option names,
+         in data-gap, the repair block for the gap that choice reveals; two wrong options that come from the same
+         gap share one repair. Never reuse a quiz item here. -->
     <div class="check" data-check>
-      <span class="label">Check yourself</span>
-      <p>{{PRACTICE QUESTION}}</p>
+      <span class="label">Check yourself 1 of 2</span>
+      <p>{{PRACTICE QUESTION ON THE SECTION'S IDEA}}</p>
       <ul class="choices">
-        <li><button type="button" data-correct="false" data-why="{{WHY THIS IS TEMPTING BUT WRONG}}">{{OPTION}}</button></li>
+        <li><button type="button" data-correct="false" data-gap="s1-gap-a" data-why="{{WHY THIS IS TEMPTING BUT WRONG}}">{{OPTION}}</button></li>
         <li><button type="button" data-correct="true" data-why="{{WHY THIS IS RIGHT}}">{{OPTION}}</button></li>
-        <li><button type="button" data-correct="false" data-why="{{WHY THIS IS TEMPTING BUT WRONG}}">{{OPTION}}</button></li>
+        <li><button type="button" data-correct="false" data-gap="s1-gap-b" data-why="{{WHY THIS IS TEMPTING BUT WRONG}}">{{OPTION}}</button></li>
       </ul>
       <p class="feedback" aria-live="polite"></p>
       <details>
@@ -218,6 +266,39 @@
         <p>{{THE RIGHT OPTION AND WHY, FOR READERS WITHOUT SCRIPTS OR ON PAPER}}</p>
       </details>
     </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself 2 of 2</span>
+      <p>{{A SECOND QUESTION THAT APPLIES THE IDEA TO A NEW CASE}}</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="{{WHY THIS IS RIGHT}}">{{OPTION}}</button></li>
+        <li><button type="button" data-correct="false" data-gap="s1-gap-b" data-why="{{WHY THIS IS TEMPTING BUT WRONG}}">{{OPTION}}</button></li>
+        <li><button type="button" data-correct="false" data-gap="s1-gap-c" data-why="{{WHY THIS IS TEMPTING BUT WRONG}}">{{OPTION}}</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>{{THE RIGHT OPTION AND WHY, FOR READERS WITHOUT SCRIPTS OR ON PAPER}}</p>
+      </details>
+    </div>
+
+    <!-- Repairs: one short re-read per gap, opened by a wrong answer. Each teaches the missing piece from a new angle
+         (a different example, picture or analogy, not the section's words again), then ends with one fresh retry
+         question on the same gap. Closed until needed, so a learner who got both right reads on. -->
+    <details class="repair" id="s1-gap-a">
+      <summary>Fill the gap: {{THE MISSING PIECE, IN A FEW WORDS}}</summary>
+      <p>{{60 TO 120 WORDS THAT RE-TEACH ONLY THIS PIECE, FROM A NEW ANGLE}}</p>
+      <div class="check" data-check>
+        <span class="label">Try again</span>
+        <p>{{A FRESH QUESTION ON THE SAME GAP}}</p>
+        <ul class="choices">
+          <li><button type="button" data-correct="false" data-why="{{WHY THIS IS TEMPTING BUT WRONG}}">{{OPTION}}</button></li>
+          <li><button type="button" data-correct="true" data-why="{{WHY THIS IS RIGHT}}">{{OPTION}}</button></li>
+        </ul>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+    </details>
+    <!-- ...and one <details class="repair" id="s1-gap-b">, id="s1-gap-c" in the same shape. -->
   </section>
 
   <!-- Worked example step by step, then a similar task with the steps faded, solution on demand. -->
@@ -272,15 +353,24 @@
 </main>
 <script>
   // Practice checks: mark the chosen option and explain it at once.
+  // A wrong option with data-gap also opens that gap's repair block, so the learner re-reads
+  // exactly the piece they missed and then retries it.
   document.querySelectorAll("[data-check]").forEach(function (box) {
-    var buttons = box.querySelectorAll("button[data-correct]");
-    var out = box.querySelector(".feedback");
+    var buttons = box.querySelectorAll(":scope > .choices button[data-correct]");
+    var out = box.querySelector(":scope > .feedback");
     buttons.forEach(function (button) {
       button.addEventListener("click", function () {
         buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
         var right = button.getAttribute("data-correct") === "true";
         button.classList.add(right ? "right" : "wrong");
-        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+        var repair = right ? null : document.getElementById(button.getAttribute("data-gap") || "");
+        var why = button.getAttribute("data-why") || "";
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + why + (repair ? " The short re-read below fills this gap." : ""); }
+        if (repair) {
+          repair.open = true;
+          repair.classList.add("needed");
+          repair.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
       });
     });
   });

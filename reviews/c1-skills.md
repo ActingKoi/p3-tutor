@@ -14,31 +14,30 @@ Keep every heading as it is, because `p3 check` reads them, and add a round by c
 
 ### Round 1
 
-**Run:** TODO
+**Run:** bench/runs/_live/20261201-234730-agent-architecture-m30-r1, a quick run 
 
 **My thoughts:**
 
-TODO
+I like how it gave the purpose of learning this subject at the top. I would like it to be more interactive like for example a reading then a couple questions where depending on how I got them wrong, I would get a reading to reinforce the gap of information I missed. Because right now this reads like a typical online textbook with questions at the end. 
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: modified skill
+- Files: tutor/.claude/skills/teach/SKILL.md, tutor/.claude/skills/teach/references/LESSONS.md, tutor/.claude/skills/teach/references/lesson-template.html
+- Why: Lessons are now built as read, check, repair: each section is a short reading followed by two checks, and each wrong answer opens a short re-read on the exact gap it reveals, with a retry question, instead of reading like a textbook with questions at the end.
 
 ### Round 2
 
-**Run:** TODO
+**Run:** bench/runs/_live/20261202-001022-agent-architecture-m30-r1, a teach-only run
 
 **My thoughts:**
-
-TODO
+I like the follow up questions and text after getting a question wrong. The visuals are boring though and a illustration of a simple analogy with the terms would help learning. Also the website is minimal which is fine but also boring to read through. 
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: modified skill
+- Files: tutor/.claude/skills/teach/SKILL.md, tutor/.claude/skills/teach/references/LESSONS.md, tutor/.claude/skills/teach/references/lesson-template.html
+- Why: Each main idea now gets an illustrated analogy from the learner's world with the technical terms labeled on the picture and a mapping that says where the analogy breaks, answering that the visuals were boring and an illustrated analogy would help.
 
 ## Major review
 
