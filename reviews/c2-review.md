@@ -55,7 +55,7 @@ The quiz reviewer caught real problems: options of uneven length (q1, q3), revie
 
 ## Major review
 
-**Run:** bench/runs/c2-review/TODO
+**Run:** bench/runs/c2-review/20261202-200510-agent-architecture-m30-r1
 
 **Live tries:**
 
@@ -65,25 +65,25 @@ TODO
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Overall quality
 
-Rating: TODO
+Rating: 4
 
 TODO
 
@@ -91,31 +91,31 @@ TODO
 
 #### Difficulty
 
-Rating: TODO
+Rating: 3
 
 TODO
 
 #### Coverage of the lesson's core
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Wording and possible misreadings
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Writing quality
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
 TODO
 
@@ -123,19 +123,19 @@ TODO
 
 #### Useful
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Explains enough
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Personalized to how I like things explained
 
-Rating: TODO
+Rating: 4
 
 TODO
 
@@ -145,4 +145,4 @@ TODO
 
 ### What the next step should fix
 
-TODO
+The problems from my c1-skills review are gone: the lesson, quiz and feedback are personalized now, with video game examples and feedback tied to the mistakes I actually made. The biggest problem is cost with no measured quality gain: total tokens went from 2.09M to 4.32M and the lesson alone from 1.09M to 2.22M, while every scorer check (facts 1.00, key agreement 1.00, verdict agreement 1.00) was already at its best in c1-skills. The next step splits the teach job, so it should bring the lesson's cost down, or at least not raise it again, and show a gain I can see, rather than adding more passes on top of the review loop.
