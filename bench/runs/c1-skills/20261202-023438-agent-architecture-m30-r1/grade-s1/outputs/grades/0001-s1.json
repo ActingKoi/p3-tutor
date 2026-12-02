@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop (model picks an action, the program runs it, the result comes back) is the structure that makes an agent. A longer prompt or a bigger model only changes what a single call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Yours: a (the model reads the calendar itself). Correct: c, a request naming check_calendar with the laser cutter and tomorrow's date as arguments. The model only writes text; it cannot open the booking system. The program reads that request, runs the tool and sends the result back. Rule: the model asks, the program acts. Reread: the section on how a tool call works (the model outputs a structured request; the program runs the tool). No lesson file exists for this quiz, so review that idea in your agent-loop notes (learning record 0002)."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. All 40 steps already fit in context, so a bigger window or a stronger prompt can't break the repeat. A step limit that stops the loop and reports back is the safeguard. Every agent program needs a stopping condition."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Yours: 1 (the model runs the 3 tools itself). Correct: 4. Each model call ends in one tool request or the final answer: 3 tool requests plus 1 final answer = 4. The program runs the three tools, and each result goes back in as the input to the next call. Exam tip: count the model's outputs, not the tools. Reread: the section on the loop and model calls per step. No lesson file exists, so review learning record 0002."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Yours: \"it sends it back to the model\". Correct: it sends the result back as part of the model's next input and calls the model again, so the model can use it to pick its next step or write the final answer. You have the what. The why is missing, and the question asked for both, so graders would take points off. Reread: the loop section on feeding results back. No lesson file exists, so review learning record 0002."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Yours: the model gets a list of tools with names and descriptions and picks the one that fits, which is right. Then you added that it remembers its picks from earlier sessions, which is wrong. Memory across sessions is not automatic. Each call only knows what the program puts in its input, and the model picks from the descriptions in front of it. Don't add claims the question didn't ask for, because a wrong extra can cost the point. Reread: the section on tool descriptions. No lesson file exists, so review that idea."
+    }
+  ],
+  "summary": "Score: 3 of 6 (q1 and q3 correct, q5 and q6 half each). You have the loop and the need for a stopping condition down, and you know the model picks tools from their descriptions. Work on who does what: the model writes a request, and the program runs the tool and sends the result back (reread learning record 0002 and the tool-call idea). Pattern to watch: on q2 and q4 you had the model running the tools itself (M4), and on q6 you added memory that doesn't exist (M3). Next time, before you answer, ask 'what is the model's output here, and what does the program do?'"
+}

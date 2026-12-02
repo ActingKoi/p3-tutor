@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop is what makes it an agent: the model picks an action, the program runs it, the result comes back. A longer prompt or a bigger model only changes what one call can do, not the structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The model only outputs a structured request (tool name plus arguments). The program around it runs check_calendar. Hold onto this split; it is the fix for the next item too."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Yours: c, no change, it will eventually fix the bug. Correct: b, a step limit that stops the loop and reports back. The agent is getting the same failing result 40 times, so more steps add nothing. Rule: every agent loop needs a stopping condition, because the model will not always stop itself. Reread: the stopping condition part of the agent loop (the 'a way to stop' idea in learning record 0002)."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Yours: 4, with the reason 'the model runs check_calendar, then search_manuals...'. Correct: 4, but the reason is that the model is called once per input it receives (the question plus three tool results). The program runs the tools and the model only requests them. The number is right, but an exam grader would dock the reasoning. Rule: count model calls as 3 tool requests + 1 final answer. Reread: how the program runs the tool and calls the model again (the tool-calling part of the agent loop)."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, and both halves are there: the result goes back in as the next input, and the model uses it to decide what to do next. The group-chat reply analogy fits. To be fully exam-safe, say that the program is what sends it and calls the model again."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Yours: 'By the name'. Correct: from the tool descriptions the program gives it (name, what it does, parameters), choosing the one that fits. The name helps, but it is only part of the description, and a name alone can mislead (a tool called 'check' could mean anything). Rule: the model picks tools from the full description, so write good ones. Reread: tool descriptions in the tool-calling part of the agent loop. Your first attempt had this right, so make sure it sticks."
+    }
+  ],
+  "summary": "Score: 4 of 6 (q1, q2 and q5 correct; q4 and q6 partial; q3 wrong). You have the loop, the model-outputs-a-request idea and why results go back to the model. Work on the stopping condition (q3): an agent needs a step limit because repeating with the same failure never fixes itself. Reread the 'a way to stop' part of the agent loop. Compared with your first attempt (q2 and q4 showed M4, q3 was right), q2 is now fixed, but q3 slipped and q4 still shows M4 in its reasoning. Pattern to watch: you get the right answer while your reasoning still says the model runs the tools itself (M4), the same as in your first attempt at this quiz. Next time, before you answer, ask 'who runs the tool: the model or the program?'"
+}

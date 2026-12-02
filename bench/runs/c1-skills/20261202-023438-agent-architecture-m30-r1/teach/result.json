@@ -1,0 +1,130 @@
+{
+  "duration_api_ms": 342211,
+  "stop_reason": "end_turn",
+  "session_id": "260c743d-2115-42b1-9964-e5d6069913cb",
+  "total_cost_usd": 0.9945942750000002,
+  "usage": {
+    "input_tokens": 26,
+    "cache_creation_input_tokens": 102915,
+    "cache_read_input_tokens": 825155,
+    "output_tokens": 45641,
+    "output_tokens_details": {
+      "thinking_tokens": 8615
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 102915,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 754,
+        "cache_read_input_tokens": 112000,
+        "cache_creation_input_tokens": 5277,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5277
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 26,
+      "outputTokens": 45641,
+      "cacheReadInputTokens": 825155,
+      "cacheCreationInputTokens": 102915,
+      "webSearchRequests": 0,
+      "costUSD": 0.9506375000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 8615,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 41121,
+      "outputTokens": 9243,
+      "cacheReadInputTokens": 28030,
+      "cacheCreationInputTokens": 39543,
+      "webSearchRequests": 3,
+      "costUSD": 0.043956775000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3323,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "PowerShell",
+      "tool_use_id": "toolu_01Dv6REZbmoTui3WRQhMQL7T",
+      "tool_input": {
+        "command": "$h = Get-Content -Raw -Encoding UTF8 'lessons\\0001-context-and-memory.html'; $h = [regex]::Replace($h,'(?s)<(script|style)\\b.*?</\\1>',' '); $h = [regex]::Replace($h,'<[^>]+>',' '); ([regex]::Matches($h,'\\S+')).Count"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_018Z7SgGToWq6Xjp7FosuWxe",
+      "tool_input": {
+        "command": "python3 - <<'E'\nimport re\nh=open('lessons/0001-context-and-memory.html',encoding='utf8').read()\nh=re.sub(r'(?s)<(script|style)\\b.*?</\\1>',' ',h)\nh=re.sub(r'(?s)<title>.*?</title>',' ',h)\nh=re.sub(r'<[^>]+>',' ',h)\nprint(len(h.split()))\nE"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 28,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The O3 lesson is written, with a quiz, a cheat sheet and updated notes. I didn't open the lesson in a browser or run its scripts. I couldn't run a word counter either; by my own tally it is about 5,500 words, inside the 2,700–6,750 range that fits a 30-minute lesson.\n\n**Lesson:** `lessons/0001-context-and-memory.html` covers four ideas, each with two checks and short re-reads for wrong answers:\n- **The context window:** what counts toward it, plus cost and \"context rot\", where recall of details drops as the context grows.\n- **Between steps and between sessions:** the model keeps nothing between calls, so the program resends the whole transcript. A new session starts empty unless a note was saved.\n- **Retrieval:** sending a few short, labeled chunks of the manual instead of the whole manual. It covers up-front, just-in-time and hybrid retrieval, and uses `search_manuals` as one more tool in the loop.\n- **Notes as memory:** saving small, stable facts, loading them at session start, and looking up anything that changes, like the calendar or training status. It also covers compaction for a long session.\n\nIt follows the lesson format: a recall warm-up, video-game analogy pictures (backpack, library, save file), a five-phase stepper following one Priya booking, and a \"your turn\" exercise. The final check has three rotating versions. Sources are Anthropic's context-engineering essay, its memory-tool docs, its context-management post and the Messages API docs.\n\n**Quiz:** quiz 0002 has five items. Its answer key is in `keys/0002.json`, and I haven't shown any answers here.\n\n**Also written:**\n- `cheatsheets/context-and-memory.html`, a one-page table of where each kind of fact should live.\n- `RESOURCES.md`, listing the sources above.\n- `NOTES.md`, updated with the misconception ids used in the key.\n\nYou can ask me anything about the lesson in the chat, and the quiz is ready whenever you are. Quizzes 0001 (two submissions) and 0002 are still ungraded.\n\nOne open question: I found no good community for agent builders to point you to, so `RESOURCES.md` lists that as a gap. Do you have a course forum or a makerspace group where you'd want to test this?",
+  "ttft_ms": 794,
+  "type": "result",
+  "duration_ms": 323995,
+  "uuid": "a629b472-624e-4365-8067-db062ca04164",
+  "ttft_stream_ms": 754,
+  "time_to_request_ms": 315,
+  "first_content_frame_ms": 755,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

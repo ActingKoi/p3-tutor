@@ -1,0 +1,43 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The difference is who owns the control flow: in a workflow the code fixes the steps and their order (A), in an agent the model chooses the next step and when to stop (B). Using a model (a), using a tool (b) or counting steps (d) does not decide it. Review: Workflows versus agents: who decides the next step."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "When the steps are the same every time, code can run them in order: it is cheaper, more predictable and easier to test, and nothing needs the model to decide. A model is still called to write the answer, so (d) gives the wrong reason, and an agent is not needed for manual questions (a) or guaranteed to find better pages (c). Review: When a fixed workflow is the better choice."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "An agent earns its extra cost when the steps cannot be listed in advance because each depends on what the last one returned, as in planning across several machines. The other three have known, repeatable steps, so a fixed workflow fits them. Review: When an agent is worth its cost: unpredictable steps."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "An agent calls the model at each step, with a growing context, and the number of steps is not known in advance, so cost varies and needs a limit; a workflow has a fixed, known number of calls. Agents do not cost less by skipping steps (d), and the cost of a workflow is not higher for running its fixed steps (b). Review: The cost and predictability trade-off between workflows and agents."
+    },
+    {
+      "id": "q5",
+      "answer": "The steps are known and the same every time, so code can run them in order, which is cheaper, more predictable and easier to test than letting a model decide.",
+      "accepted": [
+        "The booking steps never change, so a fixed workflow is more reliable and costs less than an agent.",
+        "It needs no decisions by the model, so fixed code is more predictable and cheaper, and avoids the agent making a wrong choice."
+      ],
+      "rationale": "Full credit: one valid reason tied to the steps being fixed and known in advance, such as lower cost, predictability, reliability or ease of testing. A reason that only says 'it is simpler' without tying it to the fixed steps is partial; claiming that an agent cannot call these tools is wrong. Review: When a fixed workflow is the better choice."
+    },
+    {
+      "id": "q6",
+      "answer": "No: the model only returns a label, and the code still decides what happens next, so the code owns the control flow and it is a workflow.",
+      "accepted": [
+        "No, the control flow is owned by the code, which runs a fixed path for each label; the model's output is just one input to it.",
+        "The teammate is wrong; the path is fixed in code, and the model only classifies the message."
+      ],
+      "rationale": "Full credit: says the teammate is wrong and that the code, not the model, owns the control flow, because the possible paths are fixed in advance and the model only supplies a label. Saying 'no' without the reason about who decides the path is partial; saying yes is wrong. Review: Workflows versus agents: who decides the next step."
+    }
+  ]
+}

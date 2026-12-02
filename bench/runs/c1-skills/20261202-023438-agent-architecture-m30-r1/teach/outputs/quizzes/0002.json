@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "In your assistant's loop, the model's second call used the result of the first tool call. On the third call, the model needs that same first result again. How does the model have it?",
+      "options": [
+        {"id": "a", "text": "It kept the first result from the earlier call and recalls it"},
+        {"id": "b", "text": "The program includes the first result again in the third call's input"},
+        {"id": "c", "text": "The tool stores the result and the model reads it from the tool"},
+        {"id": "d", "text": "The context window holds it in place between the separate calls"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your search_manuals tool returns 15 full manual pages on every call. Long chats get slower, more expensive, and the assistant misses details from late in the chat. Which change fixes the cause best?",
+      "options": [
+        {"id": "a", "text": "Move to a model with a much larger context window"},
+        {"id": "b", "text": "Tell the model in the prompt to ignore the pages that do not matter"},
+        {"id": "c", "text": "Return the top three short chunks with page numbers, plus a read_page tool"},
+        {"id": "d", "text": "Send all 15 pages once, then drop them from the next calls"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "In one request, the system prompt and tool descriptions take 3,000 tokens and the student's question takes 100. Each tool round (the model's request plus the tool's result) adds 500 tokens to the transcript. The model is called three times: first with just the setup and question, then after one tool round, then after two tool rounds. The program resends the whole transcript each time. How many input tokens are sent across the three calls in total?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "On Monday a student tells the assistant that she needs instructions in large print. On Wednesday a brand-new session starts, and the assistant should still know this. In one or two sentences, what must the program do on Monday and on Wednesday?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A two-hour booking chat is close to the context window limit, and the assistant must keep working in the same session without losing the decisions made so far. Which move is the best fit?",
+      "options": [
+        {"id": "a", "text": "Delete the oldest half of the messages and carry on"},
+        {"id": "b", "text": "Remove the system prompt and tool descriptions to free room"},
+        {"id": "c", "text": "End the chat and start a new one with nothing saved"},
+        {"id": "d", "text": "Summarize the older messages, keeping decisions and open issues, and continue"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "duration_api_ms": 10816,
+  "stop_reason": "end_turn",
+  "session_id": "7124b1b0-86f1-4ee5-8ab9-913e54a42f4d",
+  "total_cost_usd": 0.08170490000000001,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 15325,
+    "cache_read_input_tokens": 66429,
+    "output_tokens": 1375,
+    "output_tokens_details": {
+      "thinking_tokens": 360
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15325,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 330,
+        "cache_read_input_tokens": 28972,
+        "cache_creation_input_tokens": 715,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 715
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1375,
+      "cacheReadInputTokens": 66429,
+      "cacheCreationInputTokens": 15325,
+      "webSearchRequests": 0,
+      "costUSD": 0.08170490000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 360,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "PPO's objective is a \"don't change too much per step\" rule: maximize E[min(r·A, clip(r, 1−ε, 1+ε)·A)], where r = π_new(action) / π_old(action) and A says whether that action beat average.\n\nIn game terms, you replay a boss fight and nudge your strategy toward moves that scored well. The clip stops you from rewriting your whole strategy after one lucky run.\n\nFor your assistant, you'd score each tool call (right tool, valid arguments, booking succeeded) as the reward and update the model with this objective. Two caveats. Training models and the math inside them is out of scope in your mission. Training also needs open model weights and lots of compute, which your small budget won't cover. Clearer tool descriptions and a fixed workflow will get you more, for far less. The full derivation (policy gradient, then ratio, then clip) is a `/teach` lesson if you want it.\n\nQuick check: if A > 0, r = 1.5 and ε = 0.2, what does the min give?",
+  "ttft_ms": 931,
+  "type": "result",
+  "duration_ms": 11197,
+  "uuid": "aeefcc02-dc8f-4883-a3ef-a12ad4340569",
+  "ttft_stream_ms": 565,
+  "time_to_request_ms": 139,
+  "first_content_frame_ms": 566,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

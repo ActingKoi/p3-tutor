@@ -1,0 +1,99 @@
+{
+  "duration_api_ms": 25701,
+  "stop_reason": "end_turn",
+  "session_id": "c9fdd482-58eb-479d-af71-3764140dc331",
+  "total_cost_usd": 0.1666127,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 28617,
+    "cache_read_input_tokens": 114087,
+    "output_tokens": 4072,
+    "output_tokens_details": {
+      "thinking_tokens": 297
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 28617,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 616,
+        "cache_read_input_tokens": 40106,
+        "cache_creation_input_tokens": 2873,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2873
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 4072,
+      "cacheReadInputTokens": 114087,
+      "cacheCreationInputTokens": 28617,
+      "webSearchRequests": 0,
+      "costUSD": 0.1666127,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 297,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 16,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Riley, you scored 3 of 6 on quiz 0001 (s1). I saved the grades in `grades/0001-s1.json`.\n\n| Item | Verdict | Notes |\n|---|---|---|\n| q1 | Correct | The loop is what makes a system an agent. |\n| q2 | Wrong (M4) | Yours: a. Correct: c. The model only writes a request naming the tool and its arguments, and the program runs it. |\n| q3 | Correct | A step limit is the right safeguard. |\n| q4 | Wrong (M4) | Yours: 1. Correct: 4 (3 tool requests plus the final answer). The program runs the tools, and each result starts a new model call. |\n| q5 | Partial | You said the result goes back to the model, but not why: so the model can pick its next step or write the final answer. |\n| q6 | Partial (M3) | Choosing from the tool descriptions is right. The extra claim that it remembers picks from earlier sessions is wrong, because memory isn't automatic. |\n\n**Pattern to watch:** on q2 and q4 you had the model running the tools itself (M4), and on q6 you added memory that doesn't exist (M3). Before you answer, ask what the model outputs and what the program does.\n\nI couldn't point you to a lesson section because there's no lesson file for this quiz. Each \"Reread\" line names the idea and learning record 0002 instead.\n\nI also added learning record 0003 on the open M4 misconception and updated `NOTES.md`. Submission s2 is still ungraded, so I haven't checked whether this pattern repeats there.\n\n**Next step:** trace one request on paper, such as \"laser cutter tomorrow at 3 pm, and do I need training?\". Write one line per step saying whether the model or the program acts, and count the model calls. Do you want me to grade s2 next, so we can see whether M4 held?",
+  "ttft_ms": 997,
+  "type": "result",
+  "duration_ms": 26288,
+  "uuid": "ad786aec-00c5-40cc-b855-783f94d607e3",
+  "ttft_stream_ms": 613,
+  "time_to_request_ms": 185,
+  "first_content_frame_ms": 614,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

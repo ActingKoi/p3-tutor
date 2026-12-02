@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model keeps nothing between calls; the program holds the transcript and resends it, including earlier tool results, on every call. Options a and d assume the model or its window holds things between calls (M9); option c has the model reading from the tool, which it cannot do on its own.",
+      "distractors": {"a": "M9", "d": "M9", "c": "M4"}
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "The cause is oversized tool results: every token is resent and billed on each later call, and a crowded context makes details harder to find. Returning a few short, labeled chunks with a way to ask for more fixes that at the source. A larger window (a) only allows more of the same (M7); an instruction to ignore pages (b) leaves the tokens in the input; sending the pages once and dropping them (d) is not how a stateless resend works and would lose what the model needs.",
+      "distractors": {"a": "M7", "b": "M7"}
+    },
+    {
+      "id": "q3",
+      "answer": 10800,
+      "tolerance": 0,
+      "rationale": "Call 1 carries 3,000 + 100 = 3,100 tokens. Call 2 adds one round: 3,600. Call 3 adds a second round: 4,100. The total is 3,100 + 3,600 + 4,100 = 10,800. An answer of 4,100 counts only the last call, and 9,300 counts 3 x 3,100, as if nothing were added; both show not seeing that the whole transcript is resent each time (M9)."
+    },
+    {
+      "id": "q4",
+      "answer": "On Monday it saves the fact (a note) to storage; on Wednesday it loads that note into the new session's context.",
+      "accepted": [
+        "Save the fact to a note or file on Monday, then load that note into the input at the start of Wednesday's session.",
+        "Store it in saved memory on Monday and read it back into the context on Wednesday."
+      ],
+      "rationale": "Full credit needs both halves: save outside the session on Monday and load it back into the context on Wednesday. Saying only that it saves, or only that it loads, is partial. Saying that the model or the context window simply remembers, or that the model learns from the chat, shows M3."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "Compaction summarizes the old transcript, keeping decisions and open problems, and continues from the summary. Deleting the oldest half (a) loses decisions made there, removing the system prompt and tools (b) breaks the assistant, and starting fresh with nothing saved (c) loses everything and assumes memory carries over (M3).",
+      "distractors": {"c": "M3"}
+    }
+  ]
+}

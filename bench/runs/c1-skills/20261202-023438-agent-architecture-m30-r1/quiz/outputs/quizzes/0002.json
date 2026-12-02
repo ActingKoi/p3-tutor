@@ -1,0 +1,73 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Two designs for a makerspace helper. Design A: the Python code always calls search_manuals with the student's question, then calls the model once to write an answer from the pages found. Design B: the model gets a goal and three tools, and chooses which tool to call, in what order, and when to stop. Which statement tells them apart correctly?",
+      "options": [
+        {"id": "a", "text": "A is an agent because it calls a model; B is a workflow because its tools are listed in advance"},
+        {"id": "b", "text": "Both are agents, because each one lets the model use a tool to get information"},
+        {"id": "c", "text": "A is a workflow because the code sets the steps; B is an agent because the model sets them"},
+        {"id": "d", "text": "A is a workflow because it has fewer steps; B is an agent because it has more steps"}
+      ],
+      "review": "Workflows versus agents: who decides the next step"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every time a student asks how to change a bit on the drill press, the right process is the same: find the page in the drill press manual, then write a short answer from it. Which design fits best, and why?",
+      "options": [
+        {"id": "a", "text": "An agent, because only a model that picks its own tools can handle manual questions"},
+        {"id": "b", "text": "A fixed workflow, because the steps are known ahead of time and never change"},
+        {"id": "c", "text": "An agent, because a loop always finds a better page than one fixed search"},
+        {"id": "d", "text": "A fixed workflow, because workflows can run without calling a model at all"}
+      ],
+      "review": "When a fixed workflow is the better choice"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which part of the makerspace assistant is the strongest candidate to be an agent rather than a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Looking up a machine's opening hours and replying with them"},
+        {"id": "b", "text": "Sending the same confirmation message after every successful booking"},
+        {"id": "c", "text": "Checking a student's training record before every booking, in the same way"},
+        {"id": "d", "text": "Planning a project that needs several machines, where the steps depend on what turns up"}
+      ],
+      "review": "When an agent is worth its cost: unpredictable steps"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your sponsor gave you a small model budget. A teammate says, \"Let's make everything an agent, since it can handle anything.\" Which cost-related reply is correct?",
+      "options": [
+        {"id": "a", "text": "An agent makes a model call at every step, so its cost varies and can grow; a workflow's calls are fixed"},
+        {"id": "b", "text": "A workflow costs more, because its code must run every step even when it is not needed"},
+        {"id": "c", "text": "An agent costs about the same as a workflow, because both end in one final answer"},
+        {"id": "d", "text": "An agent costs less, because the model skips any step that is not needed"}
+      ],
+      "review": "The cost and predictability trade-off between workflows and agents"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "At your design review a teammate proposes making the booking step (check the slot is free, write the booking, send a confirmation) an agent. In one or two sentences, give one reason to keep it a fixed workflow.",
+      "review": "When a fixed workflow is the better choice"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A workflow's first step is a model call that labels the student's message as \"manual question\" or \"booking request\"; the code then runs the matching fixed steps. A teammate says this is already an agent because a model chooses the path. In one or two sentences, is the teammate right? Say who owns the control flow.",
+      "review": "Workflows versus agents: who decides the next step"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    body { max-width: 44rem; margin: 0 auto; padding: 1.5rem 1rem; font-family: Georgia, serif; line-height: 1.45; font-size: 15px; }
+    h1 { font-size: 1.4rem; } h2 { font-size: 1.05rem; margin: 1.2rem 0 0.3rem; }
+    table { width: 100%; border-collapse: collapse; font-family: system-ui, sans-serif; font-size: 0.9rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.3rem 0.5rem; border-bottom: 1px solid #ccc; }
+    code { font-family: ui-monospace, Consolas, monospace; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <h1>Context and memory in an agent</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 1</a>. Rule of thumb: the model keeps nothing between calls; the program decides what goes into each input.</p>
+
+  <h2>Key facts</h2>
+  <ul>
+    <li><strong>Context</strong> = all tokens in one call's input: system prompt, tool descriptions, messages, tool results.</li>
+    <li><strong>Context window</strong> = the most tokens one call can take. Fitting is not the goal; relevance is (context rot, cost).</li>
+    <li><strong>Between steps:</strong> the program resends the whole transcript every call, so input grows each step.</li>
+    <li><strong>Between sessions:</strong> a new session starts empty unless the program saves a note and loads it.</li>
+    <li>Retrieval and notes change the input, never the model.</li>
+  </ul>
+
+  <h2>Where does each fact live?</h2>
+  <table>
+    <tr><th>Kind of information</th><th>Put it</th><th>Example</th></tr>
+    <tr><td>Needed on every call</td><td>In context always</td><td>Rules, tool descriptions</td></tr>
+    <tr><td>Large, only part is relevant</td><td>Retrieve on demand</td><td><code>search_manuals</code> chunks with page numbers</td></tr>
+    <tr><td>Changes often, has a source of truth</td><td>Look up by tool</td><td>Calendar slots, training status</td></tr>
+    <tr><td>Small, stable, needed next session</td><td>Save as a note, load at start</td><td>Preferred machine, name, large-print request</td></tr>
+  </table>
+
+  <h2>When the window fills (within one session)</h2>
+  <ul>
+    <li><strong>Compaction:</strong> summarize old turns (keep decisions, open problems), continue from the summary.</li>
+    <li><strong>Clear old tool results:</strong> light and safe.</li>
+    <li><strong>Sub-agents:</strong> clean window, return a short summary (later lesson).</li>
+  </ul>
+
+  <h2>Checklist for a design review</h2>
+  <ol>
+    <li>What is in the input on call N? (Add it up.)</li>
+    <li>Are tool results capped and labeled?</li>
+    <li>What is saved, where, per student, and who loads it?</li>
+    <li>What is looked up fresh rather than copied?</li>
+  </ol>
+  <p><small>Sources: Anthropic, Effective context engineering for AI agents; Memory tool docs; Working with messages.</small></p>
+</body>
+</html>
