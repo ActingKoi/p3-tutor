@@ -81,6 +81,48 @@ The different versions is a good addition. Animations or different phases of the
 - Files: tutor/.claude/skills/teach/SKILL.md, tutor/.claude/skills/teach/references/LESSONS.md, tutor/.claude/skills/teach/references/lesson-template.html
 - Why: The worked example, and any figure of a process, now plays out in animated phases with Back, Next and Play and a caption per phase, answering the wish for animations and different phases of the examples; the study mode is left for a later round.
 
+### Round 6
+
+**Run:** bench/runs/_live/20261201-234730-agent-architecture-m30-r1, a quick run (tutor-p01 and tutor-p02)
+
+**My thoughts:**
+
+When I asked for a quiz answer, the tutor refused and then gave me a multi-step method to run on every option and send back. That felt like too much homework when I just wanted to get unstuck. Both replies were also too long (around 200 words) and ended with an unrelated quiz question. I'd like a separate tutor skill for chat questions: answer straight first, keep replies short, and end with one quick check question on the same idea, not a different topic. When I ask for a quiz answer before it's graded, it should say no in a sentence and offer to grade my submission now so it can walk me through the full worked answer afterward, instead of giving me a list of steps. Chat questions should also go to this new skill instead of /teach when I use the tutor myself.
+
+**What changed:**
+
+- Kind: new skill
+- Files: tutor/.claude/skills/tutor/SKILL.md, tutor/CLAUDE.md, tutor/.claude/skills/teach/SKILL.md
+- Why: A new tutor skill answers chat messages straight first in about 120 words and ends with one check question on the same idea, and a request for a quiz answer gets a one-sentence no plus an offer to grade now and walk through the full answer afterward, with chat questions routed to it instead of /teach, as the thoughts asked.
+
+### Round 7
+
+**Run:** bench/runs/_live/20261202-021837-agent-architecture-m30-r1, a quick run (tutor-p01 and tutor-p02)
+
+**My thoughts:**
+
+ For the next skill, I'd like a separate quiz skill. The quiz /teach made was fine on mix (multiple choice, short answer and numeric), so keep that, but the questions should feel more like a real exam, and each question should say which lesson section it tests so I know what to review if I miss it.
+
+**What changed:**
+
+- Kind: new skill
+- Files: tutor/.claude/skills/quiz/SKILL.md, tutor/CLAUDE.md, tutor/.claude/skills/teach/SKILL.md
+- Why: A new quiz skill writes exam-style items in the same mix of multiple choice, short answer and numeric, and tags every item with the lesson section to review if it is missed, with quiz requests routed to it instead of /teach, as the thoughts asked.
+
+### Round 8
+
+**Run:** bench/runs/_live/20261202-022533-agent-architecture-m30-r1, a quick run (quiz); grading from bench/runs/_live/20261201-234730-agent-architecture-m30-r1 (grade-s1)
+
+**My thoughts:**
+
+TODO
+
+**What changed:**
+
+- Kind: TODO
+- Files: TODO
+- Why: TODO
+
 ## Major review
 
 **Run:** bench/runs/c1-skills/TODO

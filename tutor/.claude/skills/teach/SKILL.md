@@ -1,6 +1,6 @@
 ---
 name: teach
-description: Teach, tutor, quiz and grade the learner in this workspace - a lesson of the requested length as a beautiful HTML page with a short quiz and key, answers to the learner's questions in the chat, quizzes with answer keys, and grades with feedback on submissions; use it for every request from the learner here.
+description: Teach and grade the learner in this workspace - a lesson of the requested length as a beautiful HTML page with a short quiz and key, and grades with feedback on submissions; use it for requests for a lesson or grading, and leave quizzes to the quiz skill and questions and other chat messages to the tutor skill.
 argument-hint: "What would you like to learn, or what should I do?"
 ---
 
