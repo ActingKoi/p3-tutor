@@ -67,13 +67,16 @@ Every section is a small loop, so the learner finds and fills a gap while the id
 
 After the worked example, the lesson ends with a check on whether the whole lesson stuck, built from the template's `#final-check` section.
 
-- **Check A:** five to eight multiple-choice items, one or two per section, each in a `.final-item` whose `data-section` is the id of the section it tests.
+- **Three versions:** write the check three times (`data-version` 1, 2 and 3), each with five to eight multiple-choice items, one or two per section, each in a `.final-item` whose `data-section` is the id of the section it tests.
+  The versions cover the same sections with the same number of items, and ask different questions, not rewordings of each other, so the learner cannot pass by remembering answers.
   Ask for recall and application, not recognition of the section's wording.
-- **Scoring:** the learner answers every item, then scores the form; the page shows the score and a reread link to the section behind every miss.
-- **Check B:** under 80%, the page opens a second form with the same number of items on the same sections, asking different questions, not rewordings of check A, so a retake tests understanding rather than memory of the answers.
-- Both forms are new questions: never a section check, a repair's retry, or an item from the quiz file.
+- **Rotation:** the page shows one version per visit, a different one each time, and shuffles every item's options, so neither the answers nor their positions can be memorized.
+- **Why, not just whether:** every option has a `data-why`, shown after scoring: why the right answer is right, and why each wrong one is tempting but wrong, so the learner understands the answer rather than only seeing a score.
+- **Scoring:** the learner answers every item, then scores the version; the page shows the score, the why for each item, and a reread link to the section behind every miss.
+  Under 80%, it opens the next version.
+- Every version's items are new questions: never a section check, a repair's retry, or an item from the quiz file.
   The bench's quiz is still a separate file, and the final check gives away none of its answers.
-- Plan the words of both forms into the lesson's budget; check B counts, since a learner who needs it reads it.
+- Plan the words of all three versions into the lesson's budget, and keep each why to one or two sentences so the lesson stays within its length.
 
 ## Knowledge and skills
 
@@ -148,6 +151,6 @@ Check the lesson once against this list, and fix anything that fails:
 - Every external link came from this session's search results or fetched pages.
 - The practice questions are not the quiz items, and the lesson gives away no quiz answer.
 - Every section ends with two checks, every wrong option's `data-gap` names a repair block that exists, and every repair ends with a retry question.
-- The final check has check A and check B with the same number of items, every item's `data-section` names a section that exists, and no item repeats a section check, a retry or a quiz item.
+- The final check has three versions with the same number of items on the same sections, every option has a `data-why`, every item's `data-section` names a section that exists, and no item repeats another version's item, a section check, a retry or a quiz item.
 - Every main idea has an analogy picture with the terms labeled on it and an `.analogy-map` that ends with where the analogy breaks down.
 - The lesson opens with the win and closes with the primary source and the reminder to ask you questions.

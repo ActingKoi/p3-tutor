@@ -333,41 +333,45 @@
     </div>
   </section>
 
-  <!-- Final check: did the whole lesson stick? Form A has one or two items per section, each tagged with the
-       section it tests (data-section is that section's id). Scoring lists a reread link for every miss, and a score
-       under the pass mark (data-pass, a share) opens Form B: different questions on the same sections.
-       Its items are new: not the section checks, not the repairs' retries, and not the quiz file's items. -->
+  <!-- Final check: did the whole lesson stick? Three versions (data-version 1, 2, 3) with the same number of items
+       on the same sections and different questions in each. The page shows one version per visit, rotating, and
+       shuffles every item's options, so a learner cannot pass by remembering answers or positions.
+       Each item names the section it tests (data-section is that section's id); every option has a data-why,
+       shown after scoring, that says why it is right or why it is tempting but wrong. Scoring lists a reread link
+       for every miss, and a score under the pass mark (data-pass, a share) opens the next version.
+       All items are new: not the section checks, not the repairs' retries, and not the quiz file's items. -->
   <section id="final-check">
     <h2>Final check <span class="section-time">{{N}} min</span></h2>
-    <p>Answer every question, then score it. Each miss tells you which section to reread. Under 80%, reread those sections and take the second check, which asks different questions.</p>
+    <p>Answer every question, then score it. You'll see why each answer is right or wrong, and which section to reread for each miss. Under 80%, reread those sections and take another version, which asks different questions. Each visit starts on a different version.</p>
 
-    <div class="final-form" id="form-a" data-final data-pass="0.8" data-next="form-b">
-      <span class="label">Check A</span>
+    <div class="final-form" data-final data-version="1" data-pass="0.8" hidden>
+      <span class="label">Final check, version 1 of 3</span>
       <div class="final-item" data-section="s1">
-        <p>{{1. A QUESTION ON SECTION 1'S IDEA}}</p>
+        <p>{{A QUESTION ON SECTION 1'S IDEA}}</p>
         <ul class="choices">
-          <li><button type="button" data-correct="false">{{OPTION}}</button></li>
-          <li><button type="button" data-correct="true">{{OPTION}}</button></li>
-          <li><button type="button" data-correct="false">{{OPTION}}</button></li>
+          <li><button type="button" data-correct="false" data-why="{{WHY THIS IS TEMPTING BUT WRONG}}">{{OPTION}}</button></li>
+          <li><button type="button" data-correct="true" data-why="{{WHY THIS IS RIGHT}}">{{OPTION}}</button></li>
+          <li><button type="button" data-correct="false" data-why="{{WHY THIS IS TEMPTING BUT WRONG}}">{{OPTION}}</button></li>
         </ul>
+        <p class="feedback" aria-live="polite"></p>
       </div>
       <!-- ...one or two .final-item per section, five to eight in all. -->
-      <button type="button" class="score-final">Score check A</button>
+      <button type="button" class="score-final">Score my answers</button>
       <div class="final-result" aria-live="polite"></div>
     </div>
 
-    <div class="final-form" id="form-b" data-final data-pass="0.8" hidden>
-      <span class="label">Check B: different questions, same sections</span>
-      <div class="final-item" data-section="s1">
-        <p>{{1. A NEW QUESTION ON SECTION 1'S IDEA, NOT A REWORDING OF CHECK A}}</p>
-        <ul class="choices">
-          <li><button type="button" data-correct="true">{{OPTION}}</button></li>
-          <li><button type="button" data-correct="false">{{OPTION}}</button></li>
-          <li><button type="button" data-correct="false">{{OPTION}}</button></li>
-        </ul>
-      </div>
-      <!-- ...the same number of items as check A, covering the same sections. -->
-      <button type="button" class="score-final">Score check B</button>
+    <!-- Versions 2 and 3: the same shape, the same number of items on the same sections, and new questions,
+         not rewordings of another version. -->
+    <div class="final-form" data-final data-version="2" data-pass="0.8" hidden>
+      <span class="label">Final check, version 2 of 3</span>
+      <!-- ...items... -->
+      <button type="button" class="score-final">Score my answers</button>
+      <div class="final-result" aria-live="polite"></div>
+    </div>
+    <div class="final-form" data-final data-version="3" data-pass="0.8" hidden>
+      <span class="label">Final check, version 3 of 3</span>
+      <!-- ...items... -->
+      <button type="button" class="score-final">Score my answers</button>
       <div class="final-result" aria-live="polite"></div>
     </div>
   </section>
@@ -424,71 +428,125 @@
     });
   });
 
-  // Final check: the learner picks one option per item, then scores the whole form.
-  // Each miss names the section to reread, and a score under data-pass opens the next form.
-  document.querySelectorAll("[data-final]").forEach(function (form) {
-    var items = form.querySelectorAll(".final-item");
-    var result = form.querySelector(".final-result");
-    items.forEach(function (item) {
-      var buttons = item.querySelectorAll("button[data-correct]");
-      buttons.forEach(function (button) {
-        button.addEventListener("click", function () {
-          buttons.forEach(function (b) { b.classList.remove("picked", "right", "wrong"); });
-          button.classList.add("picked");
-        });
-      });
-    });
-    form.querySelector(".score-final").addEventListener("click", function () {
-      var right = 0, unanswered = 0, reread = {};
+  // Final check: three versions on the same sections. One is shown per visit, rotating through them
+  // (remembered in localStorage when the browser allows it), and every item's options are shuffled,
+  // so a retake tests understanding rather than memory of answers or positions.
+  (function () {
+    var forms = Array.prototype.slice.call(document.querySelectorAll("[data-final]"));
+    if (!forms.length) { return; }
+    var key = "final-check-version:" + location.pathname;
+    var start = 0;
+    try {
+      var last = parseInt(localStorage.getItem(key), 10);
+      start = isNaN(last) ? Math.floor(Math.random() * forms.length) : (last + 1) % forms.length;
+      localStorage.setItem(key, String(start));
+    } catch (e) {
+      start = Math.floor(Math.random() * forms.length);
+    }
+    var taken = 0;
+
+    function shuffle(list) {
+      var kids = Array.prototype.slice.call(list.children);
+      for (var i = kids.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = kids[i]; kids[i] = kids[j]; kids[j] = tmp;
+      }
+      kids.forEach(function (k) { list.appendChild(k); });
+    }
+
+    function show(index) {
+      var form = forms[index];
+      form.hidden = false;
+      taken++;
+      return form;
+    }
+
+    forms.forEach(function (form, index) {
+      var items = form.querySelectorAll(".final-item");
+      var result = form.querySelector(".final-result");
+      var scored = false;
       items.forEach(function (item) {
-        var picked = item.querySelector("button.picked");
-        if (!picked) { unanswered++; return; }
-        var ok = picked.getAttribute("data-correct") === "true";
-        picked.classList.add(ok ? "right" : "wrong");
-        if (ok) { right++; return; }
-        var id = item.getAttribute("data-section");
-        var heading = document.querySelector("#" + id + " h2");
-        reread[id] = heading ? heading.firstChild.textContent.trim() : id;
-      });
-      result.textContent = "";
-      if (unanswered) {
-        result.textContent = "Answer all " + items.length + " questions first (" + unanswered + " left).";
-        return;
-      }
-      var share = right / items.length;
-      var p = document.createElement("p");
-      p.textContent = "You got " + right + " of " + items.length + " (" + Math.round(share * 100) + "%).";
-      result.appendChild(p);
-      var ids = Object.keys(reread);
-      if (ids.length) {
-        var intro = document.createElement("p");
-        intro.textContent = "Reread these sections:";
-        var list = document.createElement("ul");
-        ids.forEach(function (id) {
-          var li = document.createElement("li");
-          var a = document.createElement("a");
-          a.href = "#" + id;
-          a.textContent = reread[id];
-          li.appendChild(a);
-          list.appendChild(li);
+        var list = item.querySelector(".choices");
+        if (list) { shuffle(list); }
+        var buttons = item.querySelectorAll("button[data-correct]");
+        buttons.forEach(function (button) {
+          button.addEventListener("click", function () {
+            if (scored) { return; }
+            buttons.forEach(function (b) { b.classList.remove("picked"); });
+            button.classList.add("picked");
+          });
         });
-        result.appendChild(intro);
-        result.appendChild(list);
-      }
-      var pass = parseFloat(form.getAttribute("data-pass") || "0.8");
-      var next = document.getElementById(form.getAttribute("data-next") || "");
-      var note = document.createElement("p");
-      if (share >= pass) {
-        note.textContent = "That's a pass: the lesson stuck. The quiz is ready when you are.";
-      } else if (next) {
-        note.textContent = "Under " + Math.round(pass * 100) + "%: reread the sections above, then take the second check below.";
-        next.hidden = false;
-      } else {
-        note.textContent = "Still under " + Math.round(pass * 100) + "%: reread those sections, and ask me in the chat about whatever is still unclear.";
-      }
-      result.appendChild(note);
+      });
+
+      form.querySelector(".score-final").addEventListener("click", function () {
+        if (scored) { return; }
+        var unanswered = 0;
+        items.forEach(function (item) { if (!item.querySelector("button.picked")) { unanswered++; } });
+        result.textContent = "";
+        if (unanswered) {
+          result.textContent = "Answer all " + items.length + " questions first (" + unanswered + " left).";
+          return;
+        }
+        scored = true;
+        var right = 0, reread = {};
+        items.forEach(function (item) {
+          var picked = item.querySelector("button.picked");
+          var ok = picked.getAttribute("data-correct") === "true";
+          var correct = item.querySelector('button[data-correct="true"]');
+          picked.classList.add(ok ? "right" : "wrong");
+          if (correct) { correct.classList.add("right"); }
+          var feedback = item.querySelector(".feedback");
+          if (feedback) {
+            feedback.textContent = ok
+              ? "Yes. " + (picked.getAttribute("data-why") || "")
+              : "Not quite. " + (picked.getAttribute("data-why") || "") +
+                (correct ? " The right answer: " + (correct.getAttribute("data-why") || "") : "");
+          }
+          if (ok) { right++; return; }
+          var id = item.getAttribute("data-section");
+          var heading = document.querySelector("#" + id + " h2");
+          reread[id] = heading ? heading.firstChild.textContent.trim() : id;
+        });
+
+        var share = right / items.length;
+        var p = document.createElement("p");
+        p.textContent = "You got " + right + " of " + items.length + " (" + Math.round(share * 100) + "%).";
+        result.appendChild(p);
+        var ids = Object.keys(reread);
+        if (ids.length) {
+          var intro = document.createElement("p");
+          intro.textContent = "Reread these sections:";
+          var list = document.createElement("ul");
+          ids.forEach(function (id) {
+            var li = document.createElement("li");
+            var a = document.createElement("a");
+            a.href = "#" + id;
+            a.textContent = reread[id];
+            li.appendChild(a);
+            list.appendChild(li);
+          });
+          result.appendChild(intro);
+          result.appendChild(list);
+        }
+        var pass = parseFloat(form.getAttribute("data-pass") || "0.8");
+        var note = document.createElement("p");
+        if (share >= pass) {
+          note.textContent = "That's a pass: the lesson stuck. The quiz is ready when you are.";
+        } else if (taken < forms.length) {
+          var next = show((index + 1) % forms.length);
+          note.textContent = "Under " + Math.round(pass * 100) + "%: reread the sections above, then take the next version below, which asks different questions.";
+          result.appendChild(note);
+          next.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        } else {
+          note.textContent = "Still under " + Math.round(pass * 100) + "% after every version: reread those sections, and ask me in the chat about whatever is still unclear.";
+        }
+        result.appendChild(note);
+      });
     });
-  });
+
+    show(start);
+  })();
 </script>
 </body>
 </html>

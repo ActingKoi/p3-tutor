@@ -63,9 +63,9 @@ The quizzes at the end are good. It would be nice to have the questions differen
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: modified skill
+- Files: tutor/.claude/skills/teach/SKILL.md, tutor/.claude/skills/teach/references/LESSONS.md, tutor/.claude/skills/teach/references/lesson-template.html
+- Why: The final check now has three versions that rotate per visit with shuffled options, and shows why each answer is right or wrong after scoring, so a learner cannot pass by memorizing answers and sees the reasoning, as the thoughts asked.
 
 ## Major review
 
