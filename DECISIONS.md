@@ -36,7 +36,9 @@ In `c2-review` you put reviewers on teach, quiz and grade.
 Which loop earned its cost and which did not?
 For each of the two, give what it cost in tokens against `c1-skills` and one thing its reviewer caught, or say that it caught nothing.
 
-TODO: your answer to prompt 2.
+The lesson loop earned its expensive cost of 1.13M extra tokens because it fixed facts which were wrong in the quick run and terms that were used before being defined.
+
+The grade loop got 0.58M tokens more expensive and didn't catch any wrong verdicts so it was not worth the extra cost just for that minimal improvement.
 
 ---
 
