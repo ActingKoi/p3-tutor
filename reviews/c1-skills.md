@@ -39,6 +39,34 @@ I like the follow up questions and text after getting a question wrong. The visu
 - Files: tutor/.claude/skills/teach/SKILL.md, tutor/.claude/skills/teach/references/LESSONS.md, tutor/.claude/skills/teach/references/lesson-template.html
 - Why: Each main idea now gets an illustrated analogy from the learner's world with the technical terms labeled on the picture and a mapping that says where the analogy breaks, answering that the visuals were boring and an illustrated analogy would help.
 
+### Round 3
+
+**Run:** bench/runs/_live/20261202-002538-agent-architecture-m30-r1, a teach-only run
+
+**My thoughts:**
+
+The images are better and now they reinforce whats taught. Perhaps a quiz at the end that tests if I retained all the information. Any question I get wrong I get told to reread the section that questions tests on and then I can do a second quiz that has different question to make sure it sticks if I dont get say 80% on the first one. 
+
+**What changed:**
+
+- Kind: modified skill
+- Files: tutor/.claude/skills/teach/SKILL.md, tutor/.claude/skills/teach/references/LESSONS.md, tutor/.claude/skills/teach/references/lesson-template.html
+- Why: Each lesson now ends with a final check on every section that links each miss to the section to reread and, under 80%, opens a second check with different questions, as the thoughts asked for a retention quiz with a retake.
+
+### Round 4
+
+**Run:** bench/runs/_live/20261202-003756-agent-architecture-m30-r1, a teach-only run
+
+**My thoughts:**
+
+The quizzes at the end are good. It would be nice to have the questions different each time maybe rotating from 3 versions so that the user doesn't just memorize the answers but understands why their answer is correct. 
+
+**What changed:**
+
+- Kind: TODO
+- Files: TODO
+- Why: TODO
+
 ## Major review
 
 **Run:** bench/runs/c1-skills/TODO

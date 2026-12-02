@@ -43,9 +43,10 @@ When no length is asked for, use the one `PREFERENCES.md` implies, or 15 minutes
    The lesson should feel like a conversation in steps, not a chapter with questions at the end.
 4. **Misconceptions where they bite:** name the common wrong ideas about this objective (from `NOTES.md`, the learning records, the keys' distractors and your sources), say why each is tempting, and show with an example why it is wrong.
 5. **Worked example, then practice:** a worked example step by step, then a similar task for the learner with the steps faded, and the solution on demand.
-6. **Summary:** the key ideas in three to five lines, and a prompt to explain the main idea in their own words before moving on.
-7. **Go further:** the primary source, the single most high-quality, high-trust resource you found, to read or watch next; two to four other sources you cited; and a community where they can test the skill (see Wisdom below).
-8. **Closing:** a reminder that they can ask you follow-up questions in the chat about anything unclear, and that a short quiz on this lesson is ready when they are.
+6. **Final check:** a retention check on the whole lesson, in two forms, as described under "The final check" below.
+7. **Summary:** the key ideas in three to five lines, and a prompt to explain the main idea in their own words before moving on.
+8. **Go further:** the primary source, the single most high-quality, high-trust resource you found, to read or watch next; two to four other sources you cited; and a community where they can test the skill (see Wisdom below).
+9. **Closing:** a reminder that they can ask you follow-up questions in the chat about anything unclear, and that a short quiz on this lesson is ready when they are.
 
 ## Read, check, repair
 
@@ -61,6 +62,18 @@ Every section is a small loop, so the learner finds and fills a gap while the id
   A learner who answers both checks right never needs to open a repair and reads straight on.
 - Each section usually has two or three repairs.
   Plan their words on top of the section's budget, since the learner reads only the ones they need.
+
+## The final check
+
+After the worked example, the lesson ends with a check on whether the whole lesson stuck, built from the template's `#final-check` section.
+
+- **Check A:** five to eight multiple-choice items, one or two per section, each in a `.final-item` whose `data-section` is the id of the section it tests.
+  Ask for recall and application, not recognition of the section's wording.
+- **Scoring:** the learner answers every item, then scores the form; the page shows the score and a reread link to the section behind every miss.
+- **Check B:** under 80%, the page opens a second form with the same number of items on the same sections, asking different questions, not rewordings of check A, so a retake tests understanding rather than memory of the answers.
+- Both forms are new questions: never a section check, a repair's retry, or an item from the quiz file.
+  The bench's quiz is still a separate file, and the final check gives away none of its answers.
+- Plan the words of both forms into the lesson's budget; check B counts, since a learner who needs it reads it.
 
 ## Knowledge and skills
 
@@ -135,5 +148,6 @@ Check the lesson once against this list, and fix anything that fails:
 - Every external link came from this session's search results or fetched pages.
 - The practice questions are not the quiz items, and the lesson gives away no quiz answer.
 - Every section ends with two checks, every wrong option's `data-gap` names a repair block that exists, and every repair ends with a retry question.
+- The final check has check A and check B with the same number of items, every item's `data-section` names a section that exists, and no item repeats a section check, a retry or a quiz item.
 - Every main idea has an analogy picture with the terms labeled on it and an `.analogy-map` that ends with where the analogy breaks down.
 - The lesson opens with the win and closes with the primary source and the reminder to ask you questions.
