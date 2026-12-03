@@ -41,7 +41,7 @@ The researcher did its job: the writer made no web searches itself, and the fact
 
 ## Major review
 
-**Run:** bench/runs/c3-split/TODO
+**Run:** bench/runs/c3-split/20261203-022749-agent-architecture-m30-r1
 
 **Live tries:**
 
@@ -51,25 +51,25 @@ TODO
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Overall quality
 
-Rating: TODO
+Rating: 4
 
 TODO
 
@@ -79,4 +79,4 @@ TODO
 
 ### What the next step should fix
 
-TODO
+The lesson problems from my c2-review are mostly fixed: both full runs got all six facts with no misconceptions, and the planner's "Leave out" list kept prices and side topics out. What's left is that the lesson is still too dense for 30 minutes, with optional asides and extra analogies (length ratios 1.07 and 1.23), and it costs more tokens than c2-review (3.20M against 2.22M), though about the same in dollars because the researcher and planner run on Haiku. The next step should shorten the lesson to fit 30 minutes by moving the extra content into a future lesson instead of squeezing it in, and it should keep the answer keys out of the main conversation with the guard hook without losing the lesson quality or raising the cost again.
