@@ -81,3 +81,21 @@ An example of a finished entry:
 - With and without: reviews/c2-review.md, Round 3 (without) and Round 4 (with)
 - Review: TODO
 - Kept in final: TODO
+
+### researcher
+
+- Kind: subagent
+- Step added: c3-split
+- Purpose: TODO
+- With and without: reviews/c3-split.md, Round 1 (without) and Round 2 (with)
+- Review: TODO
+- Kept in final: TODO
+
+### planner
+
+- Kind: subagent
+- Step added: c3-split
+- Purpose: TODO
+- With and without: reviews/c3-split.md, Round 2 (without) and the c3-split full run reviewed in its Major review (with)
+- Review: TODO
+- Kept in final: TODO

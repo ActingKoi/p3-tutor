@@ -12,31 +12,32 @@ Keep every heading as it is, because `p3 check` reads them, and add a round by c
 
 ### Round 1
 
-**Run:** TODO
+**Run:** bench/runs/c2-review/20261202-200510-agent-architecture-m30-r1, the c2-review full run
 
 **My thoughts:**
 
-TODO
+My c2-review review said the biggest problem was cost with no measured quality gain: the lesson alone went from 1.09M to 2.22M tokens. The first subagent I want is a researcher: it should do the web searching and reading for the lesson's objective and hand back a short fact sheet, with each fact tied to its source, so the main writer doesn't carry pages of web text in its context. It can run on a cheaper model since it only gathers and checks facts. The facts must stay correct, since that was the main thing the lesson reviewer caught, and the lesson should cost less, or at least no more, than in c2-review.
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: new subagent
+- Files: tutor/.claude/agents/researcher.md, tutor/.claude/skills/teach/SKILL.md, tutor/.claude/skills/teach/references/LESSONS.md
+- Why: A researcher subagent on the cheaper Haiku model now does the lesson's web searching and reading and hands back a short fact sheet in drafts/ with every fact tied to its source and exact counts kept, and teach writes the lesson from that sheet without searching itself, so the writer no longer carries web pages in its context, as the thoughts asked.
 
 ### Round 2
 
-**Run:** TODO
+**Run:** bench/runs/_live/20261202-205513-agent-architecture-m30-r1, a teach-only run
+
 
 **My thoughts:**
 
-TODO
+The researcher did its job: the writer made no web searches itself, and the facts stayed at 1.00. But the lesson didn't get cheaper. It cost 4.64M tokens against 2.22M in the c2-review full run, the fact sheet was 1,022 words when it should have been 300 to 600, and the judge said the lesson is "a bit dense for 30 minutes" with detail I don't need, like pricing and memory tool commands. The next subagent I want is a planner. Before any writing, it should split the lesson into short sections, each with one idea and a word budget, and cut anything the objective doesn't need. That way the sections are less dense and the lesson holds my attention. The writer should follow the plan instead of padding, so there's less to fix during review.
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: new subagent
+- Files: tutor/.claude/agents/planner.md, tutor/.claude/skills/teach/SKILL.md, tutor/.claude/skills/teach/references/LESSONS.md
+- Why: A planner subagent on the cheaper Haiku model now reads the researcher's fact sheet and writes a plan to drafts/ before any drafting: short sections of one idea each with a word budget, the facts and analogy part each section uses, the gaps to repair, and a "Leave out" list of facts the objective does not need; teach writes the lesson to that plan without adding to it, so the sections are less dense and hold my attention, as the thoughts asked.
 
 ## Major review
 

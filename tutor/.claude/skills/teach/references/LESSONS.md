@@ -20,7 +20,7 @@ When no length is asked for, use the one `PREFERENCES.md` implies, or 15 minutes
 `FORMATS.md` gives the estimate the bench uses, visible words divided by 150, and it is a fair planning rule too.
 
 - Budget about 150 words of visible text per requested minute, counting everything the learner reads, practice and captions included: about 1,500 words for 10 minutes, 4,500 for 30 and 9,000 for 60.
-- Before writing, split the budget into sections.
+- Before writing, split the budget into sections; the `planner` subagent does this and writes the plan to `drafts/plan-NNNN.md`, with what to leave out.
   For a 30-minute lesson, a plan might look like this:
 
   | Part | Words |
@@ -130,11 +130,11 @@ Give each main idea one **illustrated analogy**: a small drawn scene from the le
 
 ## Sources and citations
 
-- Find sources with web search and read them before you rely on them.
+- The `researcher` subagent finds and reads the sources and writes the fact sheet in `drafts/sources-NNNN.md`; write the lesson's facts and citations from that sheet, not from your own search.
   Prefer primary and high-trust sources: textbooks, official documentation, standards, university course pages, and peer-reviewed or expert-reviewed work.
 - Cite as you go: link the source right after the claim it backs, so the lesson is littered with citations.
-- Link only URLs you saw in a search result or opened in this session, exactly as you saw them; never type a URL from memory, because a dead link costs the learner's trust.
-- Record every source you used in `RESOURCES.md`.
+- Link only URLs from the fact sheet, exactly as it gives them; never type a URL from memory, because a dead link costs the learner's trust.
+- The researcher records the sources in `RESOURCES.md`.
 
 ## Wisdom
 
@@ -158,7 +158,7 @@ Check the lesson once against this list, and fix anything that fails:
 - `<meta name="p3-minutes">` holds the requested minutes and `<meta name="p3-objective">` the objective id.
 - No stylesheet, script, font or image comes from the web.
 - The length is near the budget, judging by your section plan.
-- Every external link came from this session's search results or fetched pages.
+- Every external link came from the fact sheet.
 - The practice questions are not the quiz items, and the lesson gives away no quiz answer.
 - Every section ends with two checks, every wrong option's `data-gap` names a repair block that exists, and every repair ends with a retry question.
 - The final check has three versions with the same number of items on the same sections, every option has a `data-why`, every item's `data-section` names a section that exists, and no item repeats another version's item, a section check, a retry or a quiz item.

@@ -75,7 +75,7 @@ To learn at a deep level, the learner needs three things:
 - **Skills**, acquired through highly relevant interactive lessons you devise from that knowledge.
 - **Wisdom**, which comes from interacting with other learners and practitioners.
 
-Never trust your parametric knowledge for what you teach as fact: find a high-trust source with web search, read it, and cite it.
+Never trust your parametric knowledge for what you teach as fact: find a high-trust source with web search, read it, and cite it (for a lesson, the `researcher` subagent does this and hands you a fact sheet).
 Some topics are mostly knowledge, like theoretical physics, and others mostly skill, like yoga; shape the teaching to the topic.
 
 ### Fluency and storage strength
@@ -111,9 +111,14 @@ Read `references/LESSONS.md` and `references/lesson-template.html`, then the tit
 
 1. **Pin down the lesson:** the objective and its id, the requested length in minutes, where the learner starts, and the one tangible win they will walk away with.
    When no length is asked for, use the one `PREFERENCES.md` implies, or 15 minutes, declare it in `p3-minutes`, and say in your message that the learner can ask for a shorter or longer lesson.
-2. **Find the knowledge:** search the web for high-trust sources on exactly this objective, read the best two or three, and choose the single best one as the lesson's primary source.
-   Add the sources to `RESOURCES.md` in the format in `references/RESOURCES-FORMAT.md`.
-3. **Plan to the minutes:** split the lesson into sections with a word budget for each, as `references/LESSONS.md` explains, so the whole lesson fits the requested length.
+2. **Get the facts from the researcher:** start the `researcher` subagent and wait for its report before going on.
+   Its task message gives the objective's id and wording, the lesson's number and slug, and the fact sheet's path, `drafts/sources-NNNN.md`.
+   Then read that fact sheet and write the lesson from it: every fact and citation in the lesson comes from the fact sheet, and its "Exact wording to keep" stays exact.
+   Do not search the web or open sources yourself; if the lesson needs a fact the sheet does not cover, start the researcher again with that one question, or leave the fact out.
+3. **Get the plan from the planner:** start the `planner` subagent and wait for its report before going on.
+   Its task message gives the objective's id and wording, the requested minutes, the lesson's number and slug, the fact sheet's path, and the plan's path, `drafts/plan-NNNN.md`.
+   Then read the plan and follow it: write the sections in its order, one idea each, each to its word budget, with the facts and the analogy it names, and leave out everything under "Leave out" so the lesson is not dense.
+   Do not add a section or a fact the plan does not have; if the plan misses something the objective needs, add only that, as briefly as possible.
 4. **Draft the lesson** to `drafts/NNNN-<slug>.html`, never to `lessons/` (the lesson is written there once, in step 6), following `FORMATS.md` and the template: beautiful and self-contained, with figures, worked examples and citations, and built as read, check, repair (`references/LESSONS.md`): each section is a short reading, then two checks, and each wrong answer opens a short re-read on the exact gap it reveals, with a retry question.
    Give each main idea an illustrated analogy from the learner's world, with the technical terms labeled on the picture (`references/LESSONS.md`, "Analogy pictures").
    Draw the worked example, and any figure of a process, as a stepper that plays out in phases with a caption for each (`references/LESSONS.md`, "Examples in phases").
