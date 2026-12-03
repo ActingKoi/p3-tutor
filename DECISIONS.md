@@ -66,7 +66,7 @@ TODO: your answer to prompt 4.
 Which component did you remove, and what did you predict would happen to quality and to cost before you ran it?
 Then the result, with the numbers of the ablation's run beside `final`'s, and what one run lets you claim and what it does not.
 
-TODO: your answer to prompt 5.
+I removed the grade reviewer and I predict that the grading will get cheaper without the reviewer because adding costed me about .58M more per run. I imagine the verdict agreement to be the same but the feedback to get worse since its not double checking them.
 
 ---
 

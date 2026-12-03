@@ -1,0 +1,109 @@
+{
+  "duration_api_ms": 151926,
+  "stop_reason": "end_turn",
+  "session_id": "f5ff1dd6-f569-4122-9e13-6d4b0eec2131",
+  "total_cost_usd": 0.48344139999999997,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 43365,
+    "cache_read_input_tokens": 359258,
+    "output_tokens": 15975,
+    "output_tokens_details": {
+      "thinking_tokens": 3992
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 43365,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 450,
+        "cache_read_input_tokens": 54237,
+        "cache_creation_input_tokens": 3490,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3490
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 32,
+      "outputTokens": 22462,
+      "cacheReadInputTokens": 409124,
+      "cacheCreationInputTokens": 61119,
+      "webSearchRequests": 0,
+      "costUSD": 0.48344139999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6860,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_012ZG2EQd3e3w3HW5J3bEgL8",
+      "tool_input": {
+        "file_path": "C:\\Users\\danny\\AppData\\Local\\Temp\\p3-ymp6sbcu\\keys\\0001.json"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "quiz-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 23,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The quiz is at `quizzes/0002.json`, with six items on O4 (workflows versus agents, and when a fixed workflow is the better choice). Its key is `keys/0002.json`. The reviewer still said \"revise\" after the second pass, and I did not re-review my last fixes.\n\n- **Who owns the control flow:** q1 compares two designs for the same three tools, and q2 is a two-word fill-in.\n- **When a fixed workflow is better:** q3 uses the \"Is the laser cutter free tomorrow?\" case, and q6 is a teammate who wants an agent only because students word requests differently.\n- **When an agent is better:** q4 asks which makerspace feature suits an agent.\n- **Cost:** q5 asks why a fixed workflow keeps cost per request low and predictable.\n\nIt is ahead of the lessons, because none teaches O4 yet, so each item's review tag names the idea to go back to instead of a lesson section. It has one `short` item and no `numeric` item. A cost-arithmetic item was dropped after review, since nothing had taught per-call costs.\n\nThe key links no misconception ids, because I couldn't read `keys/0001.json` to find the existing ones. The draft files and `review-records/0002-quiz.md` hold the review history.\n\nYou can take the quiz here in the chat, or hand it in for grading. Do you want to answer it now?",
+  "ttft_ms": 1039,
+  "type": "result",
+  "duration_ms": 155219,
+  "uuid": "262c70f7-b8d5-40a9-960a-3c4408bb941b",
+  "ttft_stream_ms": 656,
+  "time_to_request_ms": 159,
+  "first_content_frame_ms": 656,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

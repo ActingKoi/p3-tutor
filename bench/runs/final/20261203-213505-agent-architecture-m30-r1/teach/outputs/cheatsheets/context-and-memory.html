@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main>
+  <div class="kicker">Cheat sheet &middot; O3</div>
+  <h1>Context and memory in an agent</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 1</a>. Most likely exam content first.</p>
+
+  <table>
+    <tr><th>Move</th><th>When</th><th>How</th></tr>
+    <tr><td>KEEP</td><td>The next step needs it</td><td>Leave it in the <code>messages</code> list</td></tr>
+    <tr><td>SAVE</td><td>The next visit needs it</td><td>The model asks, your program writes a note; load it into the next window</td></tr>
+    <tr><td>RETRIEVE</td><td>Long, only sometimes needed</td><td>Search chunks, put the best few in the window</td></tr>
+    <tr><td>DROP</td><td>Nothing later needs it</td><td>Stop sending it, or swap in a short placeholder</td></tr>
+  </table>
+
+<pre><code>call 1: [ question ]
+call 2: [ question, tool request, tool result ]
+call 3: [ question, request, result, request 2, result 2 ]
+The model is stateless: the program rebuilds this list every call.</code></pre>
+
+  <table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>token</td><td>A small unit of text: a word, part of a word or a character</td></tr>
+    <tr><td>context window</td><td>All the text the model can see on one call, output included</td></tr>
+    <tr><td>stateless</td><td>The model keeps nothing between calls</td></tr>
+    <tr><td>context rot</td><td>Recall of details falls as the window fills</td></tr>
+    <tr><td>notes (memory)</td><td>Text kept outside the window and loaded back in later</td></tr>
+    <tr><td>RAG / retrieval</td><td>Search chunks of documents, pass the best ones in with the question</td></tr>
+  </table>
+
+  <ul>
+    <li>Counts toward the window: system prompt, tool definitions, every message, tool results, the output.</li>
+    <li>Your program, not the model, runs file reads and writes and searches.</li>
+    <li>More chunks or a bigger window is not automatically better: test it.</li>
+  </ul>
+</main>
+</body>
+</html>

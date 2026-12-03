@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop is what makes it an agent: the model picks an action, the program runs it, the result comes back. A longer prompt or a bigger model only changes what one call can do, not the structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The model only writes a request that names check_calendar and gives the arguments (laser cutter, tomorrow's date). The program runs the tool. If you can say who does the running, you have the core of tool calling."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Yours: c, no change, it will eventually fix the bug. Correct: b, a step limit that stops the loop and reports back. A bigger window or longer prompt would not help: all 40 steps already fit, and repeating the same edit gives the same failure. The rule: every agent loop needs a stop, like an NPC stuck in a wall that never gets free with more time, only with a timeout that flags it; drop the belief that it will eventually work. Reread: the stopping condition part of the agent loop (learning-records/0002-the-agent-loop.md; no lesson yet)."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Yours: 'The model can only run one tool itself each time it's called, so it runs check_calendar, then search_manuals, then check_training_record, and the 4th call writes the answer.' Correct: the model only requests one tool per call; the program runs it and sends the result back. Your 4 is right but the reason is wrong, and graders mark a right number with a wrong reason as partial. Fill in: calls = tool requests 3 + final answer 1 = 4; the program, not the model, runs the tools, so the runs are not calls. Small slip: add the unit, 4 model calls. Reread: the part of the agent loop on who runs the tool (learning-records/0002-the-agent-loop.md; no lesson yet)."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, and you gave both halves: the result goes back in as the next input (what), and the model takes its next turn with it in front of it to decide what to do next (why). Your group-chat reply analogy works. Naming both what and why is what gets full credit here."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Yours: 'By the name.' Correct: from the tool descriptions the program gives it: name, what it does and its parameters. A name alone can mislead, like an inventory item called 'Potion' that doesn't say which kind until you read its description. The slip that costs points is giving only the name: add 'and its description'. Reread: there is no lesson section on tool descriptions yet. Next step: write the one-line description for check_calendar, then ask what the model would see and whether it could pick the tool from that line alone."
+    }
+  ],
+  "summary": "Score: 4 of 6 (3 correct + 2 partial, counting a partial as half). You have the loop down: what makes an agent (q1), that the model only requests a tool (q2), and why results go back as the next input (q5); q3 (stopping condition) and q6 (give the description, not just the name) are small follow-ups. Work on next: who runs the tool, the program and not the model (q4, reread learning-records/0002-the-agent-loop.md). Pattern to watch: M4 on q4. Record 0002 left open whether you see that the program runs each tool; you got q2 right but wrote that the model runs the tools in q4, so it is not settled. Next time, before you answer, ask 'who actually runs this, the model or the program?'. s1 was not graded, so there is no earlier submission to compare with."
+}

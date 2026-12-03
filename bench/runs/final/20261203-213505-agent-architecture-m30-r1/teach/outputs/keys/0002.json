@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Each model call is stateless, so the program resends the whole history so far on every call. Picking a, b or d shows the idea that the model or the API remembers earlier steps."
+    },
+    {
+      "id": "q2",
+      "answer": 3200,
+      "tolerance": 0,
+      "rationale": "The third call resends everything before it: 2,000 + 100 (question) + 50 (first request) + 500 (first result) + 50 (second request) + 500 (second result) = 3,200 tokens. An answer of 1,100 counts only the new items; 2,600 forgets the system prompt and definitions."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "The window is rebuilt on every call, so a huge history would be sent, and paid for, on every call, and recall of details falls as the window fills. A bigger window is not memory between visits; notes saved outside the window and loaded when needed are."
+    },
+    {
+      "id": "q4",
+      "answer": "The program searches the manual's chunks for the ones closest to the question and puts only the best-matching few in the window with the question, not the whole manual.",
+      "accepted": [
+        "It finds the matching chunks and puts only those in the window",
+        "Only the relevant chunks go into the context window, not the whole manual",
+        "It searches the manual by similarity and passes the best chunks to the model with the question",
+        "The program retrieves the relevant page or chunk and adds it to the window"
+      ],
+      "rationale": "Retrieval (RAG) splits the manual into chunks, finds those most similar to the question and passes only those into the window. A wrong answer that says the model reads or searches the manual itself, or that the whole manual is loaded, shows the idea that the model can reach the manual without the program."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "Retrieve only the few matching chunks and search again when a later question needs them, so the window stays small. Keeping all of it (a) costs tokens on every call, saving it to notes (b) fills memory with text that can be looked up again, and the model cannot memorize text between calls (c) because each call is stateless."
+    }
+  ]
+}

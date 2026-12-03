@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O3">
+  <title>Context and memory: what your agent sees, keeps and looks up</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 1 &middot; 30 minutes</div>
+    <h1>Context and memory: what your agent sees, keeps and looks up</h1>
+    <p class="lead">By the end of this lesson you can explain what the context window holds, what an agent keeps between steps and between sessions, and when notes or retrieval do the remembering, and you can sort any fact in a makerspace request into KEEP, SAVE, RETRIEVE or DROP.</p>
+    <div class="meta">
+      <span>Objective O3: context and memory in an agent</span>
+      <span>About 30 minutes</span>
+      <span>Builds on the agent loop (learning record 0002)</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>Your assistant must answer from long machine manuals and remember each student's training status between visits, on a small budget. Every one of those choices is a choice about what goes into the model's input. By the end you can defend that choice at your design review.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#s1">The window: what the model can see</a></li>
+      <li><a href="#s2">The model keeps nothing between calls</a></li>
+      <li><a href="#s3">Each step fills the backpack</a></li>
+      <li><a href="#s4">Notes: memory between sessions</a></li>
+      <li><a href="#s5">Retrieval: looking up the right page</a></li>
+      <li><a href="#practice">Worked example and practice</a></li>
+      <li><a href="#final-check">Final check</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">2 min</span></h2>
+    <p>Two quick recalls from earlier, before we build on them. Say your answer to yourself first.</p>
+    <div class="check">
+      <span class="label">Recall 1</span>
+      <p>In the agent loop, the model asks for <code>check_calendar</code>. Who actually runs the calendar lookup: the model or your program?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>Your program. The model only writes a request naming the tool and its arguments. Keep that in mind: everything that comes back from a tool is something your program chooses to hand to the model.</p>
+      </details>
+    </div>
+    <div class="check">
+      <span class="label">Recall 2</span>
+      <p>After the tool runs, what happens to its result, and why?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>The program sends the result back to the model, because the model can only act on text it is given. Today's question is how much text, and what happens to it afterwards.</p>
+      </details>
+    </div>
+    <p>Picture a role-playing game. The hero (the model) stands in a guild hall with a <strong>backpack</strong>. The hero can use only what is in the backpack. We will use this scene all lesson.</p>
+  </section>
+
+  <section id="s1">
+    <h2>The window: what the model can see <span class="section-time">4 min</span></h2>
+    <p>A model reads and writes in small pieces of text called <dfn>tokens</dfn>. A token can be a word, part of a word, a character or a byte (<a href="https://platform.claude.com/docs/en/resources/glossary">Claude glossary</a>). "Laser" might be one token; a long part number might be several.</p>
+    <p>The <dfn>context window</dfn> is the text the model can reference when it generates a response, and that includes the response itself. The docs call it the model's "working memory", not its training data (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Understanding the context window</a>).</p>
+    <p>Everything in a request counts toward the window: the <dfn>system prompt</dfn> (your standing instructions to the model, such as its role and rules), every message including tool results, the <dfn>tool definitions</dfn> (the descriptions of each tool the model may request), and the output the model writes. If the input alone is too long, the request fails with a 400 "prompt is too long" error (same page; you can skip that detail unless you want it).</p>
+
+    <figure class="analogy">
+      <svg viewBox="0 0 640 270" role="img" aria-labelledby="an1-title">
+        <title id="an1-title">A hero with a backpack. The backpack holds four items: rules, a tool list, a question and a tool result. A weight limit applies to the whole backpack.</title>
+        <g stroke="currentColor" stroke-width="2">
+          <circle cx="90" cy="80" r="28" style="fill: var(--ok-soft)"/>
+          <path d="M45 200 q45 -90 90 0 z" style="fill: var(--ok-soft)"/>
+          <rect x="190" y="50" width="240" height="190" rx="14" style="fill: var(--accent-soft)"/>
+          <rect x="206" y="64" width="208" height="30" rx="5" style="fill: var(--bg)"/>
+          <rect x="206" y="100" width="208" height="30" rx="5" style="fill: var(--bg)"/>
+          <rect x="206" y="136" width="208" height="30" rx="5" style="fill: var(--bg)"/>
+          <rect x="206" y="172" width="208" height="30" rx="5" style="fill: var(--warn-soft)"/>
+          <line x1="470" y1="50" x2="470" y2="240"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="90" y="236">hero</text>
+          <text x="90" y="258" style="fill: var(--accent)">model</text>
+          <text x="310" y="84">guild rules</text>
+          <text x="310" y="120">item list</text>
+          <text x="310" y="156">the quest question</text>
+          <text x="310" y="192">loot from a tool</text>
+          <text x="310" y="226" style="fill: var(--accent)">all of it = context window</text>
+          <text x="560" y="130">weight limit</text>
+          <text x="560" y="152" style="fill: var(--accent)">window size</text>
+        </g>
+      </svg>
+      <figcaption>The hero can use only what is in the backpack, and the backpack has a weight limit. Tokens are the weight.</figcaption>
+      <dl class="analogy-map">
+        <dt>backpack</dt><dd>is like the <strong>context window</strong>: all the text the model can see on one call.</dd>
+        <dt>guild rules, item list</dt><dd>are like the <strong>system prompt</strong> and <strong>tool definitions</strong>: they ride along every time.</dd>
+        <dt>loot from a tool</dt><dd>is like a <strong>tool result</strong>: it takes up room until it leaves the pack.</dd>
+        <dt class="breaks">Where it breaks</dt><dd>A backpack holds objects; the window holds tokens, and the model's own answer also uses up room in it.</dd>
+      </dl>
+    </figure>
+
+    <aside class="note">Why you care: model usage is priced per token (the <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">prompt caching docs</a> quote prices as multiples of a base input price), so more tokens in the window means a costlier call. That is the link to your sponsor's budget. Caching can discount a repeated prefix; we leave that for later.</aside>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself 1 of 2</span>
+      <p>Which statement about tokens is correct?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-gap="s1-gap-a" data-why="Words and tokens often line up, but not always: a token can be part of a word or a single character.">A token is always exactly one whole English word</button></li>
+        <li><button type="button" data-correct="false" data-gap="s1-gap-a" data-why="A token is smaller than a sentence; counting sentences would not match what the window measures.">A token is one full sentence of the text a model reads</button></li>
+        <li><button type="button" data-correct="true" data-why="Right: tokens are the small units, such as words, word parts or characters, that the window's size is measured in.">A token is a small unit of text, such as a word or part of one</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The third option. A token is one of the smallest units a model reads and writes, such as a word, part of a word or a character.</p>
+      </details>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself 2 of 2</span>
+      <p>One request has a 40-token student question, 1,500 tokens of system prompt and tool definitions, one 800-token tool result and a 300-token answer. How many tokens does it use in the window?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-gap="s1-gap-b" data-why="That counts only the question. The system prompt, tool definitions and tool result all sit in the window too.">40 tokens</button></li>
+        <li><button type="button" data-correct="false" data-gap="s1-gap-b" data-why="That leaves out the system prompt and tool definitions, which are in every request.">840 tokens</button></li>
+        <li><button type="button" data-correct="false" data-gap="s1-gap-b" data-why="That leaves out the 300-token answer; the window includes the model's own output.">2,340 tokens</button></li>
+        <li><button type="button" data-correct="true" data-why="Right: 40 + 1,500 + 800 + 300 = 2,640. Everything counts, output included.">2,640 tokens</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>2,640 tokens: 40 + 1,500 + 800 + 300. The window holds the system prompt, tool definitions, every message and tool result, and the output.</p>
+      </details>
+    </div>
+
+    <details class="repair" id="s1-gap-a">
+      <summary>Fill the gap: what a token is</summary>
+      <p>Think of the items in the backpack. A common word is often one small item. A rare or long word, like a machine's part number, is split into several small items. A token is one such item: a word, a piece of a word or a single character. So "tokens" and "words" are cousins, not twins.</p>
+      <div class="check" data-check>
+        <span class="label">Try again</span>
+        <p>A long part number such as XJ-4471-B is split into pieces. How many tokens might it be?</p>
+        <ul class="choices">
+          <li><button type="button" data-correct="false" data-why="It is one word-like string, but tokens are not whole words: rare strings usually split into several tokens.">Exactly one token, because it is one part number</button></li>
+          <li><button type="button" data-correct="true" data-why="Right: rare strings break into several tokens.">Several tokens, since rare strings split into pieces</button></li>
+        </ul>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+    </details>
+
+    <details class="repair" id="s1-gap-b">
+      <summary>Fill the gap: the window counts everything</summary>
+      <p>Imagine the backpack's weight limit. The scale does not care which item is "the quest": rules, item list, quest text, loot and the new item the hero is crafting right now all go on the scale together. Same for the window: system prompt, tool definitions, messages, tool results and the answer being written are all weighed. You can only budget well if you count them all.</p>
+      <div class="check" data-check>
+        <span class="label">Try again</span>
+        <p>Your tool definitions grow from 500 to 1,500 tokens. Does that change how full the window is on every call?</p>
+        <ul class="choices">
+          <li><button type="button" data-correct="true" data-why="Right: tool definitions are in every request, so they take room every time.">Yes, they count in each request, so every call has 1,000 fewer tokens of room</button></li>
+          <li><button type="button" data-correct="false" data-why="Only the student's text is not the whole window; definitions count too.">No, only the student's words count toward the window's limit</button></li>
+        </ul>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+    </details>
+  </section>
+
+  <section id="s2">
+    <h2>The model keeps nothing between calls <span class="section-time">3 min</span></h2>
+    <p>Here is the idea that surprises most people. Each model call starts from nothing. In the docs' words, "By default, the Messages API is stateless, so you send the full conversation history with each request" (<a href="https://platform.claude.com/docs/en/build-with-claude/working-with-messages">Using the Messages API</a>). The Messages API is the interface your program calls to send text to the model and get text back.</p>
+    <p><dfn>Stateless</dfn> means the model holds no memory of the last call. When a chat seems to remember your first question, it is because your program sent the first question again. In your Python loop, the "memory" is a list called <code>messages</code> that your code keeps and resends. For your assistant, that means every step of a booking request resends every earlier step, which is one reason a request's cost grows.</p>
+<pre><code>call 1 sends:  [ question ]
+call 2 sends:  [ question, tool request, tool result ]
+call 3 sends:  [ question, tool request, tool result, tool request 2, tool result 2 ]
+               ^ the program rebuilds this list every time. The model keeps nothing.</code></pre>
+    <dl class="analogy-map">
+      <dt>hero with no memory</dt><dd>is like a <strong>stateless call</strong>: nothing is left from the last call.</dd>
+      <dt>party that hands over the pack</dt><dd>is like <strong>your program</strong>: it hands the hero the full pack (the history) on every call.</dd>
+      <dt class="breaks">Where it breaks</dt><dd>A real hero would remember being refilled; the model does not know a call ever happened before.</dd>
+    </dl>
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>"The model remembers the conversation." It is tempting because chat apps feel continuous. But the continuity lives in the program that resends the history. If your program forgets to send an earlier message, the model has no way to know it existed.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself 1 of 2</span>
+      <p>A student asks about the laser cutter, gets an answer, then asks "and what about the drill press?" Your program sends only that second message. What happens?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-gap="s2-gap-a" data-why="The model recalls nothing from the earlier call; it sees only what this request contains.">It answers with the laser cutter still in mind, since it recalls the chat</button></li>
+        <li><button type="button" data-correct="true" data-why="Right: with only the new message, the model cannot know what 'and' refers to.">It cannot tell what 'and' refers to, since the first message is missing</button></li>
+        <li><button type="button" data-correct="false" data-gap="s2-gap-a" data-why="The API does not store your chat for you by default; you send the history yourself.">It answers well, because the API keeps the chat between your calls</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The second option. Each call is stateless, so a request holding only "and what about the drill press?" has no earlier context.</p>
+      </details>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself 2 of 2</span>
+      <p>Your loop has a student question, the model's request for a tool, and the tool's result. What does the program send on the next model call?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-gap="s2-gap-b" data-why="The result alone has no question to answer, so the model would not know what it is for.">Only the tool result, since that is the newest item</button></li>
+        <li><button type="button" data-correct="false" data-gap="s2-gap-b" data-why="Dropping the model's own request leaves a result with no visible request behind it.">The question and the tool result, without the request</button></li>
+        <li><button type="button" data-correct="true" data-why="Right: the program resends the whole list: question, request and result.">The question, the tool request and the tool result</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The third option. The program resends the full history so far, including the model's own request.</p>
+      </details>
+    </div>
+
+    <details class="repair" id="s2-gap-a">
+      <summary>Fill the gap: where "remembering" really happens</summary>
+      <p>Back to the hero. He remembers nothing from one call to the next, so if the game wants him to say "welcome back", the party (your program) must put your earlier chat into the pack first. The model is the hero; your program is the party. Any "memory" is the program re-supplying text.</p>
+      <div class="check" data-check>
+        <span class="label">Try again</span>
+        <p>A chat app seems to remember a student's name from five messages ago. What is the real reason?</p>
+        <ul class="choices">
+          <li><button type="button" data-correct="true" data-why="Right: the program resends the earlier messages, name included.">The app resent the earlier messages, name included, with the new one</button></li>
+          <li><button type="button" data-correct="false" data-why="The model does not update itself during a chat; it stays the same between calls.">The model stored the name inside itself during the chat</button></li>
+        </ul>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+    </details>
+
+    <details class="repair" id="s2-gap-b">
+      <summary>Fill the gap: you resend the whole list, not just the new item</summary>
+      <p>If the party refills the pack with only the newest item, "book it for Friday", the hero cannot act: he does not know what "it" is. The party must refill the whole pack: what was asked, what was tried, what came back. The program does the same each step: full list, every time, in order.</p>
+      <div class="check" data-check>
+        <span class="label">Try again</span>
+        <p>Step 4 of a loop. How many of the earlier messages should be in the list you send?</p>
+        <ul class="choices">
+          <li><button type="button" data-correct="false" data-why="Sending only the newest message gives the model nothing to connect it to.">Just the newest one</button></li>
+          <li><button type="button" data-correct="true" data-why="Right: all of the history the model still needs, in order.">The whole history so far, in order</button></li>
+        </ul>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+    </details>
+  </section>
+
+  <section id="s3">
+    <h2>Each step fills the backpack <span class="section-time">4 min</span></h2>
+    <p>Put the last two sections together. Every loop step appends the model's reply and the tool result to <code>messages</code> and resends the whole list. So the window gets fuller with every step, and so does the bill for each call, since you send more tokens each time.</p>
+    <figure>
+      <svg viewBox="0 0 640 230" role="img" aria-labelledby="fig3-title">
+        <title id="fig3-title">Five bars show the tokens sent on each loop step growing from step 1 to step 5. The numbers are made up for illustration.</title>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <line x1="70" y1="190" x2="620" y2="190"/>
+          <rect x="90" y="150" width="60" height="40" style="fill: var(--ok-soft)"/>
+          <rect x="190" y="130" width="60" height="60" style="fill: var(--ok-soft)"/>
+          <rect x="290" y="100" width="60" height="90" style="fill: var(--accent-soft)"/>
+          <rect x="390" y="65" width="60" height="125" style="fill: var(--accent-soft)"/>
+          <rect x="490" y="25" width="60" height="165" style="fill: var(--warn-soft)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="120" y="214">step 1</text><text x="220" y="214">step 2</text><text x="320" y="214">step 3</text><text x="420" y="214">step 4</text><text x="520" y="214">step 5</text>
+          <text x="120" y="142">1.6k</text><text x="220" y="122">2.4k</text><text x="320" y="92">3.9k</text><text x="420" y="57">5.6k</text><text x="520" y="17">7.8k</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. Tokens sent per step (illustrative numbers). Each step carries everything before it plus something new.</figcaption>
+    </figure>
+    <p>More is not automatically better. The window is not just a limit; it also affects quality. As the number of tokens in the window grows, the model's ability to accurately recall information from it goes down. This is called <dfn>context rot</dfn> (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>). The same article's advice, in plain words: treat the window as a limited resource, and put in only the tokens that help the next step.</p>
+    <dl class="analogy-map">
+      <dt>a stuffed pack</dt><dd>is like a <strong>full context window</strong>: the hero digs for the right item and sometimes misses it, so recall drops.</dd>
+      <dt>a tidy pack</dt><dd>is like a <strong>small, high-signal window</strong>.</dd>
+      <dt class="breaks">Where it breaks</dt><dd>A pack only causes trouble when it is nearly full. For the model, recall can start to fall well before the limit.</dd>
+    </dl>
+    <p>For your design review: cost per request grows with every step, so a lean window protects both quality and the sponsor's budget. Sometimes the right move is to stop sending bulky content, or to swap it for a short placeholder. The next two sections add two more moves.</p>
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>"A bigger window means a smarter assistant." A bigger window raises the limit, but it does not stop recall from dropping as the window fills. Curate what goes in; do not just make room.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself 1 of 2</span>
+      <p>A teammate says: "Let's pick the model with the biggest window, since more context always means better answers." Best reply?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-gap="s3-gap-a" data-why="Recall can fall as tokens pile up, so more context does not always mean better answers.">Agreed: more tokens only ever helps, so fill the window</button></li>
+        <li><button type="button" data-correct="false" data-gap="s3-gap-a" data-why="Window size does matter: it sets the limit. The point is that filling it has costs.">Window size makes no difference to any assistant's results</button></li>
+        <li><button type="button" data-correct="true" data-why="Right: a bigger window raises the limit, but fewer, more useful tokens often work better.">A larger limit helps, but fewer, more useful tokens often work better</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The third option. Recall falls as the window fills (context rot), so aim for the smallest set of high-signal tokens.</p>
+      </details>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself 2 of 2</span>
+      <p>A student asks about Friday on the laser cutter. <code>check_calendar</code> returns a month of bookings for every machine, 200 lines long. What is the best fix?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-gap="s3-gap-b" data-why="Keeping all 200 lines costs tokens on every later step and can bury the one slot that matters.">Keep all 200 lines, just in case the student asks later</button></li>
+        <li><button type="button" data-correct="false" data-gap="s3-gap-b" data-why="The lines still fill the window; telling the model to ignore them does not remove their tokens.">Keep everything and tell the model to ignore irrelevant lines</button></li>
+        <li><button type="button" data-correct="true" data-why="Right: return or keep only the Friday laser cutter slots, so the window holds only what the next step needs.">Return only the Friday laser cutter slots from the tool</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The third option. Filtering the tool's output keeps the window small and focused, which helps both cost and recall.</p>
+      </details>
+    </div>
+
+    <details class="repair" id="s3-gap-a">
+      <summary>Fill the gap: bigger window, same recall problem</summary>
+      <p>A bigger pack lets the hero carry more, but finding the right potion in a packed pack is harder than in a tidy one. A larger window raises how much fits; it does not make the model's recall of everything in it equally sharp. Choose a window big enough, then keep it tidy.</p>
+      <div class="check" data-check>
+        <span class="label">Try again</span>
+        <p>Window size doubles and you fill the extra space with old, unneeded text. Expect the answers to:</p>
+        <ul class="choices">
+          <li><button type="button" data-correct="false" data-why="More text can lower recall; it does not automatically sharpen anything.">Get better, because there is simply more information</button></li>
+          <li><button type="button" data-correct="true" data-why="Right: extra clutter costs tokens and can make accurate recall harder.">Cost more and risk weaker recall, since clutter was added</button></li>
+        </ul>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+    </details>
+
+    <details class="repair" id="s3-gap-b">
+      <summary>Fill the gap: keep what the next step needs</summary>
+      <p>Ask of each item in the pack: will the hero reach for this on the next move? A map for the current dungeon: yes. The 200 lines of next month's other bookings: no, and they ride along on every later step, adding tokens each time. Keep what the next step uses; the rest can be left out, or looked up again when needed.</p>
+      <div class="check" data-check>
+        <span class="label">Try again</span>
+        <p>A tool result was useful at step 2 only. By step 8, what should you do with it?</p>
+        <ul class="choices">
+          <li><button type="button" data-correct="true" data-why="Right: if the next steps do not need it, leave it out, or fetch it again if it is ever needed.">Stop carrying it if later steps do not need it</button></li>
+          <li><button type="button" data-correct="false" data-why="Keeping it costs tokens on every call, and the clutter can lower recall.">Keep it forever, since removing things is risky</button></li>
+        </ul>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+    </details>
+  </section>
+
+  <section id="s4">
+    <h2>Notes: memory between sessions <span class="section-time">4 min</span></h2>
+    <p>When a session ends, the window is gone. The next visit starts with an empty backpack, and the model has not learned anything from the last visit. So how can the assistant know a student passed laser training last week?</p>
+    <p>The answer is <dfn>notes</dfn>, what Anthropic's article calls structured note-taking, or agentic memory: the agent "regularly writes notes persisted to memory outside of the context window," and "These notes get pulled back into the context window at later times" (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering</a>). The notes live outside the window. Your program writes them out, and loads the right ones into the next window.</p>
+
+    <figure class="analogy">
+      <svg viewBox="0 0 640 260" role="img" aria-labelledby="an4-title">
+        <title id="an4-title">A hero's backpack on the left is emptied when a quest ends. A quest journal on the right, outside the backpack, keeps notes and is loaded back in at the next quest.</title>
+        <g stroke="currentColor" stroke-width="2">
+          <rect x="30" y="50" width="200" height="150" rx="14" style="fill: var(--accent-soft)"/>
+          <rect x="46" y="66" width="168" height="30" rx="5" style="fill: var(--bg)"/>
+          <rect x="46" y="104" width="168" height="30" rx="5" style="fill: var(--bg)"/>
+          <rect x="400" y="60" width="200" height="130" rx="6" style="fill: var(--ok-soft)"/>
+          <line x1="420" y1="95" x2="580" y2="95"/><line x1="420" y1="125" x2="570" y2="125"/><line x1="420" y1="155" x2="540" y2="155"/>
+          <line x1="236" y1="110" x2="394" y2="110"/>
+          <line x1="394" y1="140" x2="236" y2="140"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="130" y="228">backpack (emptied at quest end)</text>
+          <text x="130" y="250" style="fill: var(--accent)">context window</text>
+          <text x="500" y="228">quest journal in the save file</text>
+          <text x="500" y="250" style="fill: var(--accent)">notes, memory file</text>
+          <text x="315" y="102">save</text>
+          <text x="315" y="166">load</text>
+        </g>
+      </svg>
+      <figcaption>The backpack empties between quests. The journal does not, because it sits outside the backpack.</figcaption>
+      <dl class="analogy-map">
+        <dt>quest journal</dt><dd>is like the <strong>memory file</strong>: notes kept outside the window.</dd>
+        <dt>save</dt><dd>is like the program <strong>writing a note</strong> when something worth keeping happens.</dd>
+        <dt>load</dt><dd>is like the program <strong>reading the note back</strong> into the new window next visit.</dd>
+        <dt class="breaks">Where it breaks</dt><dd>A game hero can flip through his journal himself. The model cannot touch any file; your program does every read and write.</dd>
+      </dl>
+    </figure>
+
+    <p>Anthropic's memory tool shows the pattern. Claude asks to read or write files under <code>/memories</code>, and your application runs each file operation. Your <dfn>handler</dfn> is the code that receives each request and does it. The <code>/memories</code> path "is a prefix that your handler maps onto real storage, such as a per-user directory or keys in a database" (<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Memory tool</a>). Same shape as any tool: the model asks, your program acts.</p>
+    <aside class="note">Where your team stores a student's training status (a file, a table) is your design choice. The sources do not prescribe one. What matters is that code writes it and code loads it.</aside>
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>"Memory is the context window." The window is what the model sees <em>now</em>, and it resets. Memory sits outside the window and only helps once your program pulls part of it back in.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself 1 of 2</span>
+      <p>A student passes laser training today. Where should "passed laser training" live so the assistant knows it at next week's visit?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-gap="s4-gap-a" data-why="The window is gone when the session ends, so a note kept only there is lost.">In the context window, which carries over to the next visit</button></li>
+        <li><button type="button" data-correct="true" data-why="Right: a record outside the window, written by your code and loaded into the next window.">In a record your program writes, then loads at the next visit</button></li>
+        <li><button type="button" data-correct="false" data-gap="s4-gap-a" data-why="The model does not learn from chats; its training does not change between calls.">In the model itself, which learns it from the chat</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The second option. Notes live outside the window; your program writes them and loads them next time.</p>
+      </details>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself 2 of 2</span>
+      <p>The model asks to write <code>/memories/student-4471.md</code> with the memory tool. Who actually creates that file?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-gap="s4-gap-b" data-why="The model only writes the request; it cannot touch any storage.">The model writes the file directly into its own storage</button></li>
+        <li><button type="button" data-correct="false" data-gap="s4-gap-b" data-why="Nothing is stored for you automatically; storage is whatever your handler maps the path to.">Anthropic's servers create it for you automatically</button></li>
+        <li><button type="button" data-correct="true" data-why="Right: your application's handler runs the file operation and maps the path to real storage.">Your application's code, which maps the path to storage</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The third option. The model asks; your handler performs the file operation.</p>
+      </details>
+    </div>
+
+    <details class="repair" id="s4-gap-a">
+      <summary>Fill the gap: the window resets, notes do not</summary>
+      <p>When the quest ends, the party stops handing over that pack, so it is gone; the journal stays in the save file. Putting the training status only in the backpack loses it. And the model does not "learn" from chats either: its training is fixed, so what you want remembered must be written to the journal.</p>
+      <div class="check" data-check>
+        <span class="label">Try again</span>
+        <p>The session ends. What happens to the text in the window?</p>
+        <ul class="choices">
+          <li><button type="button" data-correct="true" data-why="Right: it is gone unless your program saved something to outside storage.">It is gone unless the program saved something outside it</button></li>
+          <li><button type="button" data-correct="false" data-why="Nothing carries over by itself; the next session starts with a fresh window.">It stays and is reused as the next visit's window</button></li>
+        </ul>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+    </details>
+
+    <details class="repair" id="s4-gap-b">
+      <summary>Fill the gap: your program does the file work</summary>
+      <p>Same as the calendar tool from the agent loop. The model wrote "check_calendar(laser, Friday)" and your program ran it. With memory it writes "create /memories/student-4471.md" and your program opens or writes the file. A model that only produces text cannot reach a disk; the program is the hands.</p>
+      <div class="check" data-check>
+        <span class="label">Try again</span>
+        <p>Which part of the memory tool runs on your side?</p>
+        <ul class="choices">
+          <li><button type="button" data-correct="false" data-why="The model's output is only text asking for an operation.">The model's text output that names the file</button></li>
+          <li><button type="button" data-correct="true" data-why="Right: your handler performs each read or write.">The handler that reads or writes the real storage</button></li>
+        </ul>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+    </details>
+  </section>
+
+  <section id="s5">
+    <h2>Retrieval: looking up the right page <span class="section-time">4 min</span></h2>
+    <p>Machine manuals are long. Loading a whole manual into the window would fill the pack (section 3) on every call. Instead the program looks up the relevant part when it is needed. This is <dfn>retrieval</dfn>. In retrieval-augmented generation, or <dfn>RAG</dfn>, the model is augmented with an external knowledge base or set of documents, and the relevant information is retrieved at runtime and passed into the window with the question (<a href="https://platform.claude.com/docs/en/resources/glossary">Claude glossary</a>).</p>
+    <p>To make a manual searchable, it is split into <dfn>chunks</dfn>, usually no more than a few hundred tokens each, and each chunk is stored so it can be searched by similarity to the question (<a href="https://www.anthropic.com/engineering/contextual-retrieval">Contextual Retrieval</a>). In plain words: the search scores each chunk on how close its meaning is to the student's question, and the best-scoring chunks win.</p>
+    <p>The best-matching chunks go into the window, and the rest of the manual stays on the shelf. More chunks is not always better: each one costs tokens, and the article notes that more chunks can distract the model, so the right number is something you test.</p>
+    <p>In your assistant this is the <code>search_manuals</code> tool from the agent loop: the model asks for a search, and your program runs it and returns the chunks as a tool result. Either way, the librarian is your program.</p>
+
+    <figure class="analogy">
+      <svg viewBox="0 0 640 270" role="img" aria-labelledby="an5-title">
+        <title id="an5-title">A librarian takes one page from a shelf of manuals and hands it to the hero's backpack. The hero does not carry the whole shelf.</title>
+        <g stroke="currentColor" stroke-width="2">
+          <rect x="20" y="40" width="150" height="150" rx="6" style="fill: var(--warn-soft)"/>
+          <line x1="20" y1="90" x2="170" y2="90"/><line x1="20" y1="140" x2="170" y2="140"/>
+          <circle cx="260" cy="90" r="22" style="fill: var(--ok-soft)"/>
+          <path d="M225 190 q35 -70 70 0 z" style="fill: var(--ok-soft)"/>
+          <rect x="320" y="100" width="60" height="40" rx="3" style="fill: var(--bg)"/>
+          <rect x="470" y="50" width="150" height="150" rx="14" style="fill: var(--accent-soft)"/>
+          <rect x="486" y="66" width="118" height="30" rx="5" style="fill: var(--bg)"/>
+          <rect x="486" y="104" width="118" height="30" rx="5" style="fill: var(--bg)"/>
+          <line x1="385" y1="120" x2="465" y2="120"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="95" y="218">shelf of manuals</text>
+          <text x="95" y="240" style="fill: var(--accent)">knowledge base</text>
+          <text x="260" y="22">librarian</text>
+          <text x="260" y="42" style="fill: var(--accent)">retrieval</text>
+          <text x="350" y="166">one page</text>
+          <text x="350" y="188" style="fill: var(--accent)">chunk</text>
+          <text x="545" y="228">backpack</text>
+          <text x="545" y="250" style="fill: var(--accent)">context window</text>
+        </g>
+      </svg>
+      <figcaption>The shelf can be huge. Only the page that matches the question travels to the backpack.</figcaption>
+      <dl class="analogy-map">
+        <dt>librarian</dt><dd>is like <strong>retrieval</strong>: your program finds the best-matching chunks.</dd>
+        <dt>one page</dt><dd>is like a <strong>chunk</strong>: a short passage, a few hundred tokens at most.</dd>
+        <dt>shelf</dt><dd>is like the <strong>knowledge base</strong>: all the manuals, kept outside the window.</dd>
+        <dt class="breaks">Where it breaks</dt><dd>A real librarian understands the question. Similarity search only finds text that looks like it, so it can miss the right page.</dd>
+      </dl>
+    </figure>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>"The model searches the manual itself." The model only writes text. Your program runs the search, whether it starts that search or the model requests it through a tool, and passes the chunks in.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself 1 of 2</span>
+      <p>The laser cutter manual is 300 pages. A student asks about acrylic settings. What does a RAG design do?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-gap="s5-gap-a" data-why="The model cannot reach the manual on its own; it sees only what is in the window.">The model opens the manual itself and reads the right page</button></li>
+        <li><button type="button" data-correct="false" data-gap="s5-gap-b" data-why="A 300-page manual would fill the window on every call and can lower recall.">The program pastes all 300 pages in with the question</button></li>
+        <li><button type="button" data-correct="true" data-why="Right: the program finds a few matching chunks and passes them in with the question.">The program finds matching chunks and passes only those in</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The third option. Retrieval finds the few chunks that match the question and passes only those into the window.</p>
+      </details>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself 2 of 2</span>
+      <p>To be safe, you retrieve 40 chunks per question instead of 5, and never test other numbers. What is the best description of this choice?</p><!-- 40 vs 5 is a made-up contrast; the point is untested guessing -->
+
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-gap="s5-gap-c" data-why="More chunks can help up to a point, but they add tokens and can distract the model, so better is not guaranteed.">Safe, since more chunks only ever give the model more to use</button></li>
+        <li><button type="button" data-correct="true" data-why="Right: extra chunks add tokens to pay for and can distract the model, so test the number rather than guess.">An untested guess: extra chunks add tokens and can distract it</button></li>
+        <li><button type="button" data-correct="false" data-gap="s5-gap-c" data-why="Unused chunks still count as tokens in the window and still cost.">No effect, since the model ignores chunks it does not need</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The second option. Every chunk adds tokens, and the source warns that too many can distract the model.</p>
+      </details>
+    </div>
+
+    <details class="repair" id="s5-gap-a">
+      <summary>Fill the gap: the program runs the search</summary>
+      <p>Back to the game: the hero cannot walk into the library; he is in the guild hall. The librarian (your program) searches the shelf and hands over a page. In your loop, that is <code>search_manuals</code>: the model writes the request, your code searches, and the results come back as a tool result. The model never touches the manual.</p>
+      <div class="check" data-check>
+        <span class="label">Try again</span>
+        <p>In your assistant, which part actually searches the manual text?</p>
+        <ul class="choices">
+          <li><button type="button" data-correct="true" data-why="Right: your code runs the search, and the model gets the results as text.">Your program's search code</button></li>
+          <li><button type="button" data-correct="false" data-why="The model only outputs text; it has no access to the files.">The model, by reading the files</button></li>
+        </ul>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+    </details>
+
+    <details class="repair" id="s5-gap-b">
+      <summary>Fill the gap: why not paste the whole manual</summary>
+      <p>Carry the whole shelf into the dungeon and the pack is full before the first fight. A 300-page manual costs tokens on every call, and recall of any single fact in a crowded window is worse (section 3). Retrieval sends a few hundred tokens per chunk instead of the whole book.</p>
+      <div class="check" data-check>
+        <span class="label">Try again</span>
+        <p>Why is retrieval cheaper than pasting the whole manual?</p>
+        <ul class="choices">
+          <li><button type="button" data-correct="false" data-why="Retrieval does not make the model cheaper per token; it sends fewer tokens.">The model charges less per token for retrieved text</button></li>
+          <li><button type="button" data-correct="true" data-why="Right: fewer tokens go in on each call.">Far fewer tokens go into each call</button></li>
+        </ul>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+    </details>
+
+    <details class="repair" id="s5-gap-c">
+      <summary>Fill the gap: more chunks is not always better</summary>
+      <p>Ask the librarian for one page and you may get the answer. Ask for forty pages and the hero must sift them, with several only loosely related. A few more pages may help, but each extra chunk adds tokens and can distract the model. Test your own number against real questions instead of guessing.</p>
+      <div class="check" data-check>
+        <span class="label">Try again</span>
+        <p>Answers miss the right page. What is a sensible first step?</p>
+        <ul class="choices">
+          <li><button type="button" data-correct="true" data-why="Right: check whether the right chunk is being found, and raise the count modestly if needed.">Check the right chunk is found, then raise the count a little</button></li>
+          <li><button type="button" data-correct="false" data-why="Jumping to the largest number adds cost and can distract the model.">Switch to passing in as many chunks as possible</button></li>
+        </ul>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+    </details>
+  </section>
+
+  <section id="practice">
+    <h2>Worked example and practice <span class="section-time">5 min</span></h2>
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>A student writes: "I just finished my laser training. Is the laser cutter free Friday at 2, and what settings for 3 mm acrylic?" Watch the backpack, the journal and the shelf (the details are made up).</p>
+      <figure class="stepper" data-stepper>
+        <svg viewBox="0 0 640 390" role="img" aria-labelledby="step1-title">
+          <title id="step1-title">One student request traced through the backpack (context window), a calendar tool, a manual shelf and a memory file, across two visits.</title>
+          <g data-step="1" stroke="currentColor" stroke-width="2" fill="none">
+            <rect x="20" y="20" width="280" height="205" rx="14" style="fill: var(--accent-soft)"/>
+            <rect x="34" y="34" width="252" height="30" rx="5" style="fill: var(--bg)"/>
+            <rect x="34" y="70" width="252" height="30" rx="5" style="fill: var(--bg)"/>
+            <text x="160" y="55" fill="currentColor" stroke="none" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">system prompt + tools</text>
+            <text x="160" y="91" fill="currentColor" stroke="none" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">question: Fri 2pm, acrylic?</text>
+            <text x="160" y="212" fill="currentColor" stroke="none" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle" style="fill: var(--accent)">context window</text>
+          </g>
+          <g data-step="2" stroke="currentColor" stroke-width="2" fill="none">
+            <rect x="340" y="20" width="280" height="60" rx="8" style="fill: var(--ok-soft)"/>
+            <text x="480" y="56" fill="currentColor" stroke="none" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">check_calendar tool</text>
+            <line x1="340" y1="50" x2="300" y2="50"/>
+            <rect x="34" y="106" width="252" height="30" rx="5" style="fill: var(--warn-soft)"/>
+            <text x="160" y="127" fill="currentColor" stroke="none" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">tool result: Fri 2pm free</text>
+          </g>
+          <g data-step="3" stroke="currentColor" stroke-width="2" fill="none">
+            <rect x="340" y="105" width="280" height="90" rx="8" style="fill: var(--ok-soft)"/>
+            <text x="480" y="145" fill="currentColor" stroke="none" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">manuals (many pages)</text>
+            <text x="480" y="170" fill="currentColor" stroke="none" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle" style="fill: var(--accent)">retrieve 1 chunk</text>
+            <line x1="340" y1="150" x2="300" y2="150"/>
+            <rect x="34" y="142" width="252" height="30" rx="5" style="fill: var(--warn-soft)"/>
+            <text x="160" y="163" fill="currentColor" stroke="none" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">chunk: acrylic page</text>
+          </g>
+          <g data-step="4" stroke="currentColor" stroke-width="2" fill="none">
+            <rect x="34" y="178" width="252" height="30" rx="5" style="fill: var(--bg)"/>
+            <text x="160" y="199" fill="currentColor" stroke="none" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">final answer</text>
+            <rect x="340" y="250" width="280" height="50" rx="6" style="fill: var(--ok-soft)"/>
+            <text x="480" y="281" fill="currentColor" stroke="none" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">memory: laser trained = yes</text>
+            <line x1="300" y1="210" x2="340" y2="262"/>
+          </g>
+          <g data-step="5" stroke="currentColor" stroke-width="2" fill="none">
+            <rect x="20" y="320" width="280" height="50" rx="14" style="fill: var(--accent-soft)"/>
+            <text x="160" y="351" fill="currentColor" stroke="none" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">NEW window: note loaded</text>
+            <line x1="340" y1="290" x2="300" y2="335"/>
+          </g>
+        </svg>
+        <ol class="step-captions">
+          <li>The program builds the window: system prompt, tool definitions and the question. This is everything the model sees on call 1.</li>
+          <li>The model asks for the calendar tool. The program runs it and appends the result. Call 2 resends all of it, so the window grew.</li>
+          <li>The model asks for the manual. The program searches by similarity and appends one chunk, not the whole manual.</li>
+          <li>The model writes the answer and asks to save "laser trained = yes"; the program carries that out, writing to memory outside the window. (In your real design, save it only after a trusted record confirms it.) The visit ends and the window is discarded.</li>
+          <li>Next visit: a fresh, empty window. The program loads the saved note into it, so the assistant knows the student's status.</li>
+        </ol>
+        <div class="step-controls">
+          <button type="button" data-step-back>Back</button>
+          <span class="step-count" aria-live="polite"></span>
+          <button type="button" data-step-next>Next</button>
+          <button type="button" data-step-play>Play</button>
+        </div>
+      </figure>
+      <ol>
+        <li>Build the window from what each call needs. The model has no memory, so the program supplies all of it.</li>
+        <li>Append tool results because the next call can use them. Cost grows with each step. This is KEEP: leave an item in the window because the next step needs it.</li>
+        <li>Retrieve a chunk instead of carrying the manual, because the manual is long and only a page matters.</li>
+        <li>Save the one fact needed at the next visit, because the window will not survive.</li>
+        <li>Load the saved note into the next fresh window, because the model starts from nothing.</li>
+      </ol>
+    </div>
+
+    <div class="check">
+      <span class="label">Your turn: fill in the template</span>
+      <p>For each item, ask three yes/no questions: Needed in the next step? Needed at the next visit? Long, and only sometimes needed? Then choose <strong>KEEP</strong> (leave it in the window), <strong>SAVE</strong> (write it to notes), <strong>RETRIEVE</strong> (look it up when needed) or <strong>DROP</strong> (stop sending it, or swap in a short placeholder). Here is one done for you.</p>
+      <pre><code>Item: tool result "laser cutter free Fri 2pm"
+Next step? yes   Next visit? no   Long, sometimes needed? no
+Decision: KEEP, because the model needs it to write this answer.</code></pre>
+      <pre><code>Item A: "student 4471 finished laser training today"
+Next step? ___   Next visit? ___   Long, sometimes needed? ___
+Decision: ___, because ___.
+
+Item B: the full 400-page 3D-printer manual
+Next step? ___   Next visit? ___   Long, sometimes needed? ___
+Decision: ___, because ___.
+
+Item C: 12 old calendar results, mid-visit, after the student has chosen a slot
+Next step? ___   Next visit? ___   Long, sometimes needed? ___
+Decision: ___, because ___.</code></pre>
+      <details>
+        <summary>Show a solution</summary>
+        <p><strong>A:</strong> next step no, next visit yes, not long. SAVE, because the next visit starts with an empty window; load it then.</p>
+        <p><strong>B:</strong> next step no (not until someone asks), next visit no (it can be looked up again), long and sometimes needed: yes. RETRIEVE, because only a page or two matters per question; load the matching chunks.</p>
+        <p><strong>C:</strong> next step no, next visit no, long. DROP, because nothing later needs them; the program stops sending the bulky content (or swaps in a short placeholder), saving tokens and recall.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="final-check">
+    <h2>Final check <span class="section-time">3 min</span></h2>
+    <p>Answer every question, then score it. You'll see why each answer is right or wrong, and which section to reread for each miss. Under 80%, reread those sections and take another version, which asks different questions. Each visit starts on a different version.</p>
+
+    <div class="final-form" data-final data-version="1" data-pass="0.8" hidden>
+      <span class="label">Final check, version 1 of 3</span>
+      <div class="final-item" data-section="s1">
+        <p>Which of these takes up room in the context window of one call?</p>
+        <ul class="choices">
+          <li><button type="button" data-correct="true" data-why="Tool definitions are text in every request, so they count along with messages, tool results and the output.">The tool definitions sent with the request</button></li>
+          <li><button type="button" data-correct="false" data-why="Training data is not in the window; the window holds only the text of this call.">The text the model was trained on</button></li>
+          <li><button type="button" data-correct="false" data-why="Files on your disk are not in the window unless your program puts their text in.">Every file on your program's disk</button></li>
+        </ul>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+      <div class="final-item" data-section="s2">
+        <p>In your Python loop, where does the conversation live between two model calls?</p>
+        <ul class="choices">
+          <li><button type="button" data-correct="false" data-why="The model keeps nothing between calls.">Inside the model, which updates itself each call</button></li>
+          <li><button type="button" data-correct="true" data-why="The program keeps the messages list and resends it on each call.">In a list your program keeps and resends each call</button></li>
+          <li><button type="button" data-correct="false" data-why="By default the API is stateless, so it does not store your chat.">On the API's servers, saved by default</button></li>
+        </ul>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+      <div class="final-item" data-section="s3">
+        <p>Why does the input of step 10 in a loop usually have more tokens than step 1?</p>
+        <ul class="choices">
+          <li><button type="button" data-correct="false" data-why="The model does not work harder in a way that changes input size.">The model works harder on later steps and reads more</button></li>
+          <li><button type="button" data-correct="false" data-why="Prices do not rise by step number; the input text grows.">Each later step is priced higher by the number of the step</button></li>
+          <li><button type="button" data-correct="true" data-why="Each step resends the earlier history and adds new items to it.">Each step resends the history and adds new items to it</button></li>
+        </ul>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+      <div class="final-item" data-section="s4">
+        <p>Which fact is best saved to notes for next week's visit?</p>
+        <ul class="choices">
+          <li><button type="button" data-correct="false" data-why="A bulky raw result from today is unlikely to be needed next week.">Today's raw 200-line calendar result</button></li>
+          <li><button type="button" data-correct="false" data-why="The full manual already lives on the shelf and can be retrieved.">The full text of the laser cutter manual</button></li>
+          <li><button type="button" data-correct="true" data-why="A short fact the next visit needs and cannot get otherwise.">The student's laser cutter training status</button></li>
+        </ul>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+      <div class="final-item" data-section="s5">
+        <p>In retrieval, what is a chunk?</p>
+        <ul class="choices">
+          <li><button type="button" data-correct="true" data-why="Chunks are short passages, usually no more than a few hundred tokens, that are searched and passed in.">A short passage of a manual that can be searched and passed in</button></li>
+          <li><button type="button" data-correct="false" data-why="A whole manual is the knowledge base, not a chunk.">A whole manual stored as one searchable block</button></li>
+          <li><button type="button" data-correct="false" data-why="A chunk is part of the documents, not part of the model.">A piece of the model's training that it can recall</button></li>
+        </ul>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+      <button type="button" class="score-final">Score my answers</button>
+      <div class="final-result" aria-live="polite"></div>
+    </div>
+
+    <div class="final-form" data-final data-version="2" data-pass="0.8" hidden>
+      <span class="label">Final check, version 2 of 3</span>
+      <div class="final-item" data-section="s1">
+        <p>Which best describes the context window?</p>
+        <ul class="choices">
+          <li><button type="button" data-correct="false" data-why="Training data is separate from the window.">The data the model was trained on</button></li>
+          <li><button type="button" data-correct="false" data-why="The window also holds system prompt, tool results and the output.">Only the student's own messages in a chat</button></li>
+          <li><button type="button" data-correct="true" data-why="It is the text the model can reference when generating, including its own response.">The text the model can reference, including its response</button></li>
+        </ul>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+      <div class="final-item" data-section="s2">
+        <p>A chat seems to remember a student's name from five turns ago. What is the real reason?</p>
+        <ul class="choices">
+          <li><button type="button" data-correct="false" data-why="The model's training is fixed; chats do not change it.">The model learned the name by training during the chat</button></li>
+          <li><button type="button" data-correct="false" data-why="Nothing is stored inside the model between calls.">The model stored the name in a hidden memory slot</button></li>
+          <li><button type="button" data-correct="true" data-why="The earlier messages, name included, are resent in each request.">The program resent the earlier messages with each request</button></li>
+        </ul>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+      <div class="final-item" data-section="s3">
+        <p>A 25-step run gets vaguer near the end, though it never exceeds the window limit. Most likely cause?</p>
+        <ul class="choices">
+          <li><button type="button" data-correct="false" data-why="A crash would give an error, not vaguer answers.">The window limit silently crashed the model</button></li>
+          <li><button type="button" data-correct="true" data-why="Context rot: recall of details falls as the window fills with tokens.">Recall of details falls as the window fills up</button></li>
+          <li><button type="button" data-correct="false" data-why="Tokens are not used up; the window just gets fuller.">Early tokens were used up and cannot be reused</button></li>
+        </ul>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+      <div class="final-item" data-section="s4">
+        <p>In the memory tool, what is the <code>/memories</code> path?</p>
+        <ul class="choices">
+          <li><button type="button" data-correct="false" data-why="It is not a part of the window or the model.">A folder inside the model's own weights</button></li>
+          <li><button type="button" data-correct="false" data-why="Nothing is hosted for you; your handler decides where it goes.">A folder hosted for you and shared by all users</button></li>
+          <li><button type="button" data-correct="true" data-why="It is a prefix your handler maps onto real storage, such as a per-user directory or database keys.">A prefix your handler maps onto real storage</button></li>
+        </ul>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+      <div class="final-item" data-section="s5">
+        <p>When does retrieval happen in RAG?</p>
+        <ul class="choices">
+          <li><button type="button" data-correct="true" data-why="Relevant information is retrieved at runtime and passed in with the query.">At runtime, when the question arrives</button></li>
+          <li><button type="button" data-correct="false" data-why="That describes training, which is out of scope and not what RAG does.">Before the model was trained, during training</button></li>
+          <li><button type="button" data-correct="false" data-why="RAG does not load the whole library; it passes in only relevant parts.">Once, when the whole library is loaded into every call</button></li>
+        </ul>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+      <button type="button" class="score-final">Score my answers</button>
+      <div class="final-result" aria-live="polite"></div>
+    </div>
+
+    <div class="final-form" data-final data-version="3" data-pass="0.8" hidden>
+      <span class="label">Final check, version 3 of 3</span>
+      <div class="final-item" data-section="s1">
+        <p>Why do tool definitions matter for your budget?</p>
+        <ul class="choices">
+          <li><button type="button" data-correct="true" data-why="They are tokens in every request, so long definitions add to every call.">They are in every request, so they add tokens to every call</button></li>
+          <li><button type="button" data-correct="false" data-why="They count toward the window like any other text.">They are free, since the model wrote them itself</button></li>
+          <li><button type="button" data-correct="false" data-why="They count on every call, not just the first.">They count only the first time they are sent</button></li>
+        </ul>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+      <div class="final-item" data-section="s2">
+        <p>Which statement about "stateless" is correct?</p>
+        <ul class="choices">
+          <li><button type="button" data-correct="false" data-why="Stateless means no memory is kept by the model between calls.">The model keeps state but hides it from the program</button></li>
+          <li><button type="button" data-correct="true" data-why="Each request stands alone, so whatever the model needs must be in it.">Each request stands alone, so it must include what the model needs</button></li>
+          <li><button type="button" data-correct="false" data-why="Stateless is about calls, not about whether the model uses tools.">The model cannot be used with tools</button></li>
+        </ul>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+      <div class="final-item" data-section="s3">
+        <p>Design A keeps all 12 tool results through a loop. Design B keeps only those the next step needs. What is the best prediction?</p>
+        <ul class="choices">
+          <li><button type="button" data-correct="false" data-why="More tokens do not guarantee better answers; recall can fall.">A answers better, since it holds more information</button></li>
+          <li><button type="button" data-correct="false" data-why="They differ: A sends more tokens per step.">They cost the same, since the tool calls are the same</button></li>
+          <li><button type="button" data-correct="true" data-why="B sends fewer tokens per step and has less clutter to hurt recall.">B costs less per step and has less clutter to hurt recall</button></li>
+        </ul>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+      <div class="final-item" data-section="s4">
+        <p>A new session starts with an empty window. How does the assistant learn a student's training status?</p>
+        <ul class="choices">
+          <li><button type="button" data-correct="false" data-why="The model keeps nothing from past sessions.">The model recalls it from last session</button></li>
+          <li><button type="button" data-correct="false" data-why="The window does not carry over by itself.">The old window is carried over automatically</button></li>
+          <li><button type="button" data-correct="true" data-why="The program loads the saved record into the new window.">The program loads the saved record into the new window</button></li>
+        </ul>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+      <div class="final-item" data-section="s5">
+        <p>A student asks about 3D-printer filament. Which flow matches retrieval?</p>
+        <ul class="choices">
+          <li><button type="button" data-correct="false" data-why="Loading the whole library fills the window and hurts recall.">Load every manual into the window, then answer</button></li>
+          <li><button type="button" data-correct="false" data-why="Answering from training alone ignores your own manuals.">Answer from training alone with no manual text</button></li>
+          <li><button type="button" data-correct="true" data-why="Search the chunks, put the best matches in the window, then answer from them.">Search chunks, put the best matches in the window, answer</button></li>
+        </ul>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+      <button type="button" class="score-final">Score my answers</button>
+      <div class="final-result" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">1 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>The context window is all the text the model sees on one call, output included. Tokens measure it, and you pay for them.</li>
+        <li>Each call is stateless: your program resends the history, so the window grows each step, and recall can fall as it fills.</li>
+        <li>Between sessions, memory is notes outside the window: your program writes them and loads them into the next window.</li>
+        <li>For long manuals, retrieve a few matching chunks instead of loading the whole book.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> without looking, explain to a teammate how the assistant knows, at next week's visit, that a student passed laser training, and which text in the window it did <em>not</em> need to carry.</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read or watch next:</strong> <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>, Anthropic's account of what to put in the window and why, including the later topics of compaction and sub-agents.</p>
+    <ul>
+      <li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Understanding the context window</a>: what counts toward the window.</li>
+      <li><a href="https://platform.claude.com/docs/en/build-with-claude/working-with-messages">Using the Messages API</a>: why you send the full history each call.</li>
+      <li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Memory tool</a>: how file-based memory is run by your application.</li>
+      <li><a href="https://www.anthropic.com/engineering/contextual-retrieval">Contextual Retrieval</a>: chunking and search for long documents.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> bring your KEEP, SAVE, RETRIEVE and DROP table to your team's design review and ask where they would sort each item differently.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>A short quiz on this lesson is ready (quiz 0002): ask me for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>

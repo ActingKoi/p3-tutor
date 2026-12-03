@@ -1,0 +1,99 @@
+{
+  "duration_api_ms": 10050,
+  "stop_reason": "end_turn",
+  "session_id": "abfb9fa9-115e-4dc2-9d52-b7dc2a360165",
+  "total_cost_usd": 0.0830727,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 15985,
+    "cache_read_input_tokens": 67907,
+    "output_tokens": 1233,
+    "output_tokens_details": {
+      "thinking_tokens": 315
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15985,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 279,
+        "cache_read_input_tokens": 29729,
+        "cache_creation_input_tokens": 618,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 618
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1233,
+      "cacheReadInputTokens": 67907,
+      "cacheCreationInputTokens": 15985,
+      "webSearchRequests": 0,
+      "costUSD": 0.0830727,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 315,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Tool calling means the model never does anything itself: it only writes a request, and your program does the work.\n\nThink of ordering at a restaurant. You (the model) sit at a table and can't enter the kitchen. You write an order slip: \"one burger, no onions.\" The kitchen (your program) reads the slip, cooks, and sends the plate back. You look at the plate and decide what's next, maybe a drink, maybe the bill.\n\nFor the makerspace assistant, the slip reads \"check calendar: laser cutter, Friday.\" Your program looks at the real calendar and returns \"free at 2pm.\" The menu is the list of tools you describe to the model. It can only order what's on the menu.\n\nWhere it breaks down: a customer can see the kitchen, but the model only sees the slips and the plates.\n\nQuick check: in this picture, who actually looks at the calendar, the model or your program?",
+  "ttft_ms": 983,
+  "type": "result",
+  "duration_ms": 10572,
+  "uuid": "5a7efd5f-1096-4724-8ac4-17796eac05b0",
+  "ttft_stream_ms": 598,
+  "time_to_request_ms": 92,
+  "first_content_frame_ms": 599,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

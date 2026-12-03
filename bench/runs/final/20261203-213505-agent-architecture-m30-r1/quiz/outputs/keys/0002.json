@@ -1,0 +1,36 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "What separates an agent from a workflow is who owns the control flow: in A the code fixes the order, in B the model sets it, so only B is an agent. Using a model or tools (a) does not make an agent, and the program runs the tools in both designs (c, d). Review: Workflows versus agents: who owns the control flow."
+    },
+    {
+      "id": "q2",
+      "answer": "code, model",
+      "accepted": ["code then model", "code and model", "the code, the model", "code; model", "code / model", "code, the model", "the code and the model", "program, model", "programmer, model"],
+      "rationale": "In a fixed workflow the programmer's code fixes the order ahead of time; in an agent the model chooses the next action. Reversed words show the control flow owner is mixed up. Review: Workflows versus agents: who owns the control flow."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "When the steps are known before the request arrives, a fixed workflow is the better choice: nothing needs the model to decide them. Natural-language input (c) does not make steps unknown, tool calls are not agent-only (d), and a workflow is not always cheaper (b), only when the steps are known. Review: When to choose a workflow or an agent."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "Troubleshooting a warped print needs an unknown number of lookups chosen from what each result says, so the model must own the control flow. The other three run the same steps every time and belong in fixed code. Review: When to choose a workflow or an agent."
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "The workflow still calls a model (a), and size of model is not the point (b); it makes fewer calls, not more (d), because code, not the model, chooses each step. Review: Costs and trade-offs of workflows and agents."
+    },
+    {
+      "id": "q6",
+      "answer": "c",
+      "rationale": "Varied wording is an input problem the model can handle inside a fixed step; the steps themselves are still known, so the code keeps the control flow. A workflow can call a model at any step (b, d are wrong about this), and varied phrasing does not vary the steps (a). Review: When to choose a workflow or an agent."
+    }
+  ]
+}

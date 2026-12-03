@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your makerspace assistant's loop has finished 6 model calls for one student request, and the program is about to make the 7th call. What does the 7th call contain?",
+      "options": [
+        {"id": "a", "text": "Just the newest tool result, since the model already processed the rest"},
+        {"id": "b", "text": "Nothing new, since the API server stores the earlier steps for you"},
+        {"id": "c", "text": "The whole history so far, since the program must resend it each time"},
+        {"id": "d", "text": "The earlier steps, which the model recalls without being sent again"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "In your assistant, every model call includes 2,000 tokens of system prompt and tool definitions, plus the whole history so far. The student's question is 100 tokens. Each tool request the model writes is 50 tokens and each tool result is 500 tokens. The model makes two tool requests, each with its result, and then writes its final answer on the third call. How many input tokens does the third call send? Do not count the final answer.",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A teammate proposes: \"To remember students between visits, we will make the context window big enough to hold every past conversation with every student.\" What is the main problem with this plan?",
+      "options": [
+        {"id": "a", "text": "A window can hold only one conversation, however large it is made"},
+        {"id": "b", "text": "Every call would pay for all those tokens, and recall of details would weaken"},
+        {"id": "c", "text": "A larger window makes the model forget what it learned in training"},
+        {"id": "d", "text": "There is no problem; a large window is the usual way to remember students"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student asks a question that one page of a 300-page machine manual can answer. In one or two sentences, say what a retrieval design does with the manual, and what ends up in the context window."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The model asks the search_manuals tool for the laser cutter safety rules, and the manual text is 10,000 tokens long. The student will ask five more questions in the same visit. Which handling of that text is best for a small budget?",
+      "options": [
+        {"id": "a", "text": "Keep all 10,000 tokens in the window for every later question this visit"},
+        {"id": "b", "text": "Save the whole manual text to the student's memory file for next visit"},
+        {"id": "c", "text": "Ask the model to memorize the text so later calls need no resending"},
+        {"id": "d", "text": "Return only the best-matching chunks, and search again for later questions"}
+      ]
+    }
+  ]
+}

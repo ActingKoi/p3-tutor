@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop (model picks an action, it is run, the result comes back) is what makes it an agent. A longer prompt or a bigger model only changes what one call can do, not the structure of the system."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Yours: a (the model reads the calendar by opening the booking system itself). Correct: c, a request naming check_calendar with the laser cutter and tomorrow's date as arguments. (a) is wrong because the model has no connection to the booking system: it only outputs text, and the program reads that text and does the work. Like a video game: the player says \"attack the goblin\" and the engine does the damage. Same slip as q4.\nReread: the agent-loop session, the step where the program carries out the model's tool request (no lesson exists for this quiz)."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The agent is repeating itself, so only a stopping condition helps. More context (a) cannot, since all 40 steps already fit. A step limit that hands the problem back to a person is the standard safeguard."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Yours: 1 (the model runs the 3 tools itself in one call). Correct: 4. Trace it, one model call per line:\n1. Call 1 -> asks for check_calendar (program runs it)\n2. Call 2 -> asks for search_manuals (program runs it)\n3. Call 3 -> asks for check_training_record (program runs it)\n4. Call 4 -> final answer\nTool runs are the program's work, not model calls. Fill in: 3 tool requests + ___ final answer = ___ calls. Same slip as q2: you let the model run the tools.\nReread: the agent-loop session, the part on one model call per step (no lesson exists for this quiz)."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Yours: \"it sends it back to the model\". Correct: it sends the result back to the model as part of its next input and calls the model again, so the model can use it to pick its next step or write the final answer. You have the what, but the question also asked why, and graders take the point off when one of two parts is missing, so answer both. The model cannot see the result unless the program puts it in its next input, like handing a player the scoreboard before their next move.\nReread: the agent-loop session, the step where the result returns to the model (no lesson exists for this quiz)."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Right: the model gets a list of tools with names and descriptions and picks the one that fits. Drop the claim that it remembers earlier sessions: the model has no automatic memory, and it picks only from the descriptions it is given this time. Graders take points off for adding a wrong claim to a right answer, so stop when the answer is complete. Like a menu handed over each visit, not a memory of last time.\nReread: the agent-loop session, the part on tool descriptions (no lesson exists for this quiz)."
+    }
+  ],
+  "summary": "Score: 3 of 6, counting each partial as half (2 correct, 2 partial, 2 wrong). You have the core idea of the loop (q1) and the need for a stopping condition (q3), and you know the model picks tools from their descriptions (q6). Work on next: who does what. The model only asks for an action and the program runs it (q2 and q4 both treated the model as running the tools). Record 0002's open question (the program runs the tools, and each step is a separate model call) is still open after this quiz. Redraw your trace of one request yourself, with the model's turn and the program's turn on separate lines, and check it against q2 and q4. What the model remembers between sessions (q6) is a later topic, memory. Pattern to watch: you treated the model as doing things itself (M4 on q2 and q4) and as remembering on its own (M3 on q6). Next time, ask 'is this the model writing text, or the program doing something?' and 'what does the model actually see in this call?' before you answer."
+}

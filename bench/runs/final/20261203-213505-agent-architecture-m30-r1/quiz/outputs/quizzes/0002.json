@@ -1,0 +1,79 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Design A: Python code always calls search_manuals, then check_calendar, then book_machine, in that order, and the model only writes the text at each step. Design B: the model gets the same three tools and a goal, and works until it gives an answer. Which statement is correct?",
+      "options": [
+        {"id": "a", "text": "Both are agents, because each one uses a model and the same three tools"},
+        {"id": "b", "text": "Only B is an agent, because the model, not the code, sets the order"},
+        {"id": "c", "text": "Only A is an agent, because its program runs every tool by itself"},
+        {"id": "d", "text": "Neither is an agent, because the program runs the tools in both"}
+      ],
+      "review": "Workflows versus agents: who owns the control flow"
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Fill in the blanks: in a fixed workflow, the ___ decides which step comes next; in an agent, the ___ decides it. Answer with two words, workflow first.",
+      "review": "Workflows versus agents: who owns the control flow"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your makerspace assistant gets a message like \"Is the laser cutter free tomorrow?\" Every such request needs the same two steps: look up the calendar, then write a reply. Which design fits best?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow, because the steps are known before the request arrives"},
+        {"id": "b", "text": "A fixed workflow, because a workflow is always cheaper than an agent"},
+        {"id": "c", "text": "An agent, because the question is written in open-ended natural language"},
+        {"id": "d", "text": "An agent, because the lookup is a tool call and only agents call tools"}
+      ],
+      "review": "When to choose a workflow or an agent"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which makerspace feature is the best candidate for an agent, rather than a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Emailing each student a reminder 24 hours before their booked slot"},
+        {"id": "b", "text": "Cancelling a booking and freeing the slot when a student presses Cancel"},
+        {"id": "c", "text": "Checking a student's ID against the training list at the lab door"},
+        {"id": "d", "text": "Working out why a student's 3D print warps, from several manuals"}
+      ],
+      "review": "When to choose a workflow or an agent"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Each model call costs money. A task has steps known in advance, and your team must keep the cost per request low and predictable. Why does a fixed workflow suit this better than an agent?",
+      "options": [
+        {"id": "a", "text": "It skips the model entirely, so no model calls are paid for"},
+        {"id": "b", "text": "It uses a cheaper model, since workflows cannot use large models"},
+        {"id": "c", "text": "Code sets the steps, so no extra model call decides each one"},
+        {"id": "d", "text": "It makes more calls, but each call is shorter and so cheaper"}
+      ],
+      "review": "Costs and trade-offs of workflows and agents"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A teammate says booking must be an agent, because students phrase requests in many different ways. Booking always runs the same steps: check the calendar, confirm with the student, write the booking. What is the best reply?",
+      "options": [
+        {"id": "a", "text": "Agreed, since varied wording means the steps themselves will vary too"},
+        {"id": "b", "text": "Agreed, since any system that calls a model should be an agent"},
+        {"id": "c", "text": "Disagree; fix the steps in code and let the model read the wording"},
+        {"id": "d", "text": "Disagree; booking is too risky for a model, so use keyword matching"}
+      ],
+      "review": "When to choose a workflow or an agent"
+    }
+  ]
+}
