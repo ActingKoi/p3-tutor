@@ -23,6 +23,8 @@ Read `FORMATS.md` (the exact shape of a quiz and its key), `PREFERENCES.md`, `MI
 Then read the lessons on the objective in `lessons/` (their section ids and headings), and the earlier quizzes, keys and grades, so you neither repeat an item nor miss a misconception this learner has shown.
 Never write anything under `.claude/`, and never edit `PREFERENCES.md` or `FORMATS.md`.
 
+When you start a subagent, wait for its result before the next step: its report comes back to you on its own, so never schedule a wakeup, sleep or poll while it works, and never end your turn while one is still running.
+
 ## Steps
 
 1. **Pin down the quiz:** the objective and its id, and the number of items asked for (six when the request does not say).

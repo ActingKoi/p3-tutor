@@ -39,6 +39,8 @@ The current directory is the workspace root, and every workspace path below is r
 This skill's guides are in `${CLAUDE_SKILL_DIR}/references/` (in this workspace, `.claude/skills/teach/references/`); below, `references/<file>` means that folder.
 Read the guides from there, and never write anything under `.claude/`.
 
+When you start a subagent, wait for its result before the next step: its report comes back to you on its own, so never schedule a wakeup, sleep or poll while it works, and never end your turn while one is still running.
+
 | Path | What it is | Who writes it |
 |---|---|---|
 | `FORMATS.md` | the contract for every file below that a script reads | no one; follow it exactly |

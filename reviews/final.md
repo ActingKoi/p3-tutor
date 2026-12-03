@@ -17,17 +17,31 @@ Keep every heading as it is, because `p3 check` reads them, and add a round by c
 
 ### Round 1 (optional)
 
-**Run:** TODO
+**Run:** bench/runs/_live/20261203-202851-agent-architecture-m30-r1, a grade-s1-only run with the guard on
 
 **My thoughts:**
 
-TODO
+With the guard on, the trace shows /grade's read of keys/0001.json coming back with my hook's message, while the grade-reviewer's reads of the key went through. Verdict agreement stayed at 1.00, but only because the reviewer checked the verdicts against the key: the main conversation drafted the grades without seeing it. I want grading done by a grader subagent that reads the key and the submission and drafts the grades, keeping the same personalized feedback (my answer next to the correct one, the one rule I broke, a Reread line, and a pattern to watch), and the grade skill should start it, run the grade-reviewer loop on its draft, and write the final grades.
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: new subagent
+- Files: tutor/.claude/agents/grader.md, tutor/.claude/skills/grade/SKILL.md
+- Why: A grader subagent, which the guard allows to read keys/, now reads the submission, quiz and key and drafts the grades with the same personalized feedback (Yours and Correct, the one rule broken, a Reread line on every miss, and the pattern to watch), and fixes the grade-reviewer's findings; the grade skill no longer opens the key, starts the grader, runs the grade-reviewer loop on its draft and writes the final grades once, as the thoughts asked.
+
+### Round 2 (optional)
+
+**Run:** bench/runs/_live/20261203-203614-agent-architecture-m30-r1, a quiz and grade-s1 run
+
+**My thoughts:**
+
+The grader works: verdict agreement stayed at 1.00, the trace shows the grader and grade-reviewer reading the key while the main conversation never touched it, and the quiz scored 1.00 key agreement. But the quiz session took 29.9 minutes instead of about 3, because while it waited for the quiz-reviewer, the main conversation scheduled a wakeup for about 21 minutes and sat idle. I want every skill that starts a subagent (teach, quiz and grade) to wait for the subagent's result and never schedule a wakeup, so the final runs don't stall.
+
+**What changed:**
+
+- Kind: modified skill
+- Files: tutor/.claude/skills/teach/SKILL.md, tutor/.claude/skills/quiz/SKILL.md, tutor/.claude/skills/grade/SKILL.md
+- Why: The teach, quiz and grade skills now each say that after starting a subagent they wait for its result, which comes back on its own, and never schedule a wakeup, sleep or poll, or end the turn while a subagent is running, so a session no longer sits idle for about 21 minutes waiting on a reviewer, as the thoughts asked.
 
 ## Major review
 

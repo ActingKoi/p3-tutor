@@ -48,7 +48,7 @@ The grade loop got 0.58M tokens more expensive and didn't catch any wrong verdic
 Did the lesson get better by your own ratings, and what did the split cost against `c2-review`?
 Say in one sentence whether you would pay that price again.
 
-TODO: your answer to prompt 3.
+The lesson didn't get better by my own ratings: they were already high and stayed exactly the same, 5/4/5/4 in both c2-review and c3-split. Splitting the teach job raised the lesson's tokens by about 44%, from 2.22M to 3.20M. Personally I wouldn't pay that price again because the lessons are just about the same but cost more now.
 
 ---
 
