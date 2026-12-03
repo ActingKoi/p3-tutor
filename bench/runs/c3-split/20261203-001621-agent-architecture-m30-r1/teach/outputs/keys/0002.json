@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The API is stateless, so every call carries the system prompt, tool definitions and the full transcript so far. Option a is the belief that the model remembers earlier steps.",
+      "distractors": {"a": "M3", "c": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 14000,
+      "tolerance": 0,
+      "rationale": "Each call is billed for its own full input: 2,000 + 3,000 + 4,000 + 5,000 = 14,000. An answer of 5,000 counts only the last call."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "Caching changes the price of reading a repeated prompt start, not whether those tokens count toward the window. Option a repeats the belief that cached tokens do not count."
+    },
+    {
+      "id": "q4",
+      "answer": "The program must have saved a note outside the window (for example a memory file) and read it back into the new session's context; the model keeps nothing between sessions on its own.",
+      "accepted": [
+        "load the saved note into the context",
+        "read the stored training record into the window because the model remembers nothing between sessions",
+        "look up the saved record and put it in the prompt; the model has no memory of past sessions"
+      ],
+      "rationale": "A new session starts with an empty window, so the saved training status must be stored by the application and loaded back in. An answer that says the model remembers it shows M3, that the model keeps memory on its own."
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "Retrieval looks up only the few chunks that match the question, keeping tokens and cost low. Pasting the whole manual (a) pays for 300 pages on every call and can hurt recall."
+    }
+  ]
+}

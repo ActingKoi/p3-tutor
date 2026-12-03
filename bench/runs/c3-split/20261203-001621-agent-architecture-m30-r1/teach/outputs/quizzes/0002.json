@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your makerspace assistant is on step 6 of a run. Its program is about to make the next model call. What must that call contain for the model to continue the task correctly?",
+      "options": [
+        {"id": "a", "text": "Only the result of step 5, because the model kept the earlier steps"},
+        {"id": "b", "text": "The system prompt, tool definitions and the whole transcript of steps 1 to 5"},
+        {"id": "c", "text": "Only the student's original question, plus a note saying step 6 begins"},
+        {"id": "d", "text": "A short summary written by the model, with no tool results at all"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Each model call in a run is billed for its full input. A run makes 4 calls, whose inputs are 2,000, 3,000, 4,000 and 5,000 tokens because the transcript grows. How many input tokens are billed in total?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A teammate says: \"Once we turn on prompt caching for our 25,000-token system prompt, it won't take up any of the context window.\" What is wrong with that claim?",
+      "options": [
+        {"id": "a", "text": "Cached tokens are not billed and also do not need to be sent"},
+        {"id": "b", "text": "Caching only works for the model's output, never for the prompt"},
+        {"id": "c", "text": "Cached tokens are cheaper to read but still fill the window"},
+        {"id": "d", "text": "Caching moves the system prompt into long-term memory for good"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student trained on the laser cutter last month and returns today in a brand-new session. In one or two sentences, what must your program do for the assistant to know that, and why can the model not simply remember it?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The laser cutter manual is 300 pages and a typical student question needs about two of them. Which design best keeps cost per request low while still answering from the manual?",
+      "options": [
+        {"id": "a", "text": "Paste the full manual into the system prompt, since the window is big enough"},
+        {"id": "b", "text": "Split the manual into chunks, search them, and add only the top matches"},
+        {"id": "c", "text": "Leave the manual out entirely and trust what the model learned in training"},
+        {"id": "d", "text": "Summarize the manual once into a paragraph and answer all questions from it"}
+      ]
+    }
+  ]
+}

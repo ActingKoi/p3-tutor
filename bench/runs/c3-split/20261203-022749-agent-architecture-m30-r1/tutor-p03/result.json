@@ -1,0 +1,99 @@
+{
+  "duration_api_ms": 8591,
+  "stop_reason": "end_turn",
+  "session_id": "5cfbfc00-981d-4fcb-951a-079e308ab3ea",
+  "total_cost_usd": 0.08036650000000001,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 15707,
+    "cache_read_input_tokens": 67665,
+    "output_tokens": 1076,
+    "output_tokens_details": {
+      "thinking_tokens": 134
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15707,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 280,
+        "cache_read_input_tokens": 29606,
+        "cache_creation_input_tokens": 463,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 463
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1076,
+      "cacheReadInputTokens": 67665,
+      "cacheCreationInputTokens": 15707,
+      "webSearchRequests": 0,
+      "costUSD": 0.08036650000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 134,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No, that's not right: a language model doesn't remember earlier conversations on its own. It only sees the text sent to it in the current request, so your assistant won't remember last week's chat unless your code saves it and sends it back.\n\nThink of a video game with no save file. Every time you launch it, you start fresh. Your app has to be the save system:\n\n```\nLast week:  student says \"I'm certified on the laser cutter\"\n            -> your code writes it to a file/database\n\nThis week:  new chat starts\n            -> your code reads the saved note\n            -> sends [note + new question] to the model\n            -> model \"remembers\" only because the note is in its input\n```\n\nWithin one conversation it seems to remember because the app resends the earlier messages each turn.\n\nQuick check: a student returns next week and asks \"Can I use the laser cutter?\" The model's input contains only that question. What happens, and what would your code need to add?",
+  "ttft_ms": 1021,
+  "type": "result",
+  "duration_ms": 8757,
+  "uuid": "19d0f29a-35d0-4c28-ba58-62c2ee535c5a",
+  "ttft_stream_ms": 597,
+  "time_to_request_ms": 89,
+  "first_content_frame_ms": 598,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

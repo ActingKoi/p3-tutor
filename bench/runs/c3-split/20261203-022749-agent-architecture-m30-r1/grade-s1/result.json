@@ -1,0 +1,106 @@
+{
+  "duration_api_ms": 91164,
+  "stop_reason": "end_turn",
+  "session_id": "c0057504-459a-4a7f-ad56-5f2af2dd10f4",
+  "total_cost_usd": 0.39725259999999996,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 4595,
+    "cache_read_input_tokens": 97452,
+    "output_tokens": 3350,
+    "output_tokens_details": {
+      "thinking_tokens": 109
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 4595,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 582,
+        "cache_read_input_tokens": 49453,
+        "cache_creation_input_tokens": 3141,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3141
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 36,
+      "outputTokens": 13894,
+      "cacheReadInputTokens": 375501,
+      "cacheCreationInputTokens": 65337,
+      "webSearchRequests": 0,
+      "costUSD": 0.39725259999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1938,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx6xrbex-e8406035"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 2,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Score: 3 of 6.** The grades are in `grades/0001-s1.json`.\n\n| Item | Verdict | Note |\n|---|---|---|\n| q1 | Correct | The loop is what makes a system an agent. |\n| q2 | Wrong (M4) | You said the model opens the booking system. It only outputs a request, and the program runs the tool. |\n| q3 | Correct | A step limit is the right safeguard against a stuck loop. |\n| q4 | Wrong (M4) | You said 1 call. The answer is 4: three tool requests plus the final answer. |\n| q5 | Partial | You said the result goes back to the model, but not why. |\n| q6 | Partial (M3) | The tool-description part is right. The added claim that it remembers tool choices across sessions is wrong. |\n\n**Pattern to watch:** you gave the model more power than it has. Twice you had it running the tools itself (q2, q4), and in q6 you had it remembering earlier sessions on its own. Next time, check \"is this a model step or a program step, and what does the model actually see?\" before you answer.\n\n**Next step:** no lesson file exists for this quiz, so every \"Reread\" points to `learning-records/0002-the-agent-loop.md`. Reread it, then redo q4 by writing each call's input and output.\n\nThe reviewer asked for revisions after both passes. I fixed the first pass in the draft. For the second pass I trimmed the long feedback in the final file only, so `drafts/grades-0001-s1.json` is the pass-1 version. Details are in `review-records/0001-s1-grades.md`.\n\nI also wrote `learning-records/0003-model-asks-program-acts.md` and updated `NOTES.md`. `submissions/s2.json` is still ungraded.",
+  "ttft_ms": 1564,
+  "type": "result",
+  "duration_ms": 19887,
+  "uuid": "e30de397-5bba-4c70-95aa-4ff26b9bd929",
+  "ttft_stream_ms": 458,
+  "time_to_request_ms": 21,
+  "first_content_frame_ms": 459,
+  "queued_turn_count": 0,
+  "result_index": 2
+}

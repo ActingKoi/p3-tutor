@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your makerspace assistant has made 4 model calls so far in one run, using the usual loop, and a fifth call is about to be made. What does the program send to the model for that fifth call?",
+      "options": [
+        {"id": "a", "text": "Only the newest tool result, since the model keeps the earlier steps"},
+        {"id": "b", "text": "The whole history so far, plus the newest tool result"},
+        {"id": "c", "text": "Only the student's first question, plus the newest tool result"},
+        {"id": "d", "text": "A summary the model wrote itself after each earlier call"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A run has three model calls. The first call's input is 400 tokens. Each later call's input is the previous call's input plus 100 new tokens of tool output (ignore the model's own replies). How many input tokens are billed across all three calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student passes the safety quiz on Monday. On Wednesday they open a new chat with your assistant, which saves nothing between sessions. Which statement is true on Wednesday?",
+      "options": [
+        {"id": "a", "text": "The assistant knows the result because the model remembers its earlier chats"},
+        {"id": "b", "text": "The assistant knows the result because a larger window holds all past chats"},
+        {"id": "c", "text": "The assistant does not know the result unless the program stored and reloaded it"},
+        {"id": "d", "text": "The assistant knows the result because training taught the model each student"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one or two sentences: when your assistant needs a fact from a 300-page machine manual, what does retrieval do, and why is that better than putting the whole manual in the context at every step?"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A teammate says, \"We pick a model with a huge context window, so our assistant needs no memory design.\" Give one reason, in one or two sentences, why that is wrong."
+    }
+  ]
+}

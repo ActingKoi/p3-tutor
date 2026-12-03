@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop (model picks an action, the program runs it, the result comes back) is what makes it an agent. A longer prompt or a bigger model only changes what a single call can do, not the structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Yours: a (the model opens the booking system). Correct: c (a request naming check_calendar, with the laser cutter and tomorrow's date). Think of a game character shouting \"open the door!\": the shout is the model's output, the game engine (the program) opens it. Rule: the model asks, the program acts; graders mark \"the model runs the tool\" wrong outright. Reread: the loop description in learning-records/0002-the-agent-loop.md (no lesson file exists yet)."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. Forty identical failures mean more steps add nothing, so the fix is a stopping condition in the program. A bigger context window does not help, because all 40 steps already fit."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Yours: 1 (the model runs the 3 tools itself). Correct: 4. Trace: Call 1: question in, check_calendar request out. Program runs it. Call 2: result in, search_manuals request out. Program runs it. Call 3: result in, check_training_record request out. Program runs it. Call 4: result in, final answer out. Rule: one model call per input it receives, and tool runs are the program's. Try a 2-tool request: Call 1 input: ___ -> output: ___. Reread: the loop description in learning-records/0002-the-agent-loop.md."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Yours: \"it sends it back to the model\". Correct: it sends the result back as part of the model's next input and calls the model again, so the model can pick its next step or write the final answer. You gave the what but not the why; the why matters because a model only knows what is in its input, like a game character who can't see the map unless the game shows it. Graders give half credit for half of a two-part question. Reread: the loop description in learning-records/0002-the-agent-loop.md."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Yours: a tool list with names and descriptions, it picks the best fit, plus \"it also remembers which tool it picked in earlier sessions\". Correct: only the first part; the model chooses by reading the descriptions it is given, like picking an ability from a game menu by its label. The second part is wrong: each call starts with only the text the program supplies, so there is no automatic memory, and a wrong added claim costs marks. Reread: the loop description in learning-records/0002-the-agent-loop.md (\"given a goal and a set of tools\"); memory is not covered yet and is next in your mission."
+    }
+  ],
+  "summary": "Score: 3 of 6 (q1 and q3 correct, q5 and q6 half each, q2 and q4 wrong). You have the shape of the loop and you know it needs a stopping condition. Work next on who does what: reread learning-records/0002-the-agent-loop.md (no lesson file exists yet), then redo q4 by writing each call's input and output. Pattern to watch: you twice had the model running the tools itself (q2, q4, M4), and in q6 you believed the model remembers on its own (M3); both give the model more power than it has. Next time, check 'is this a model step or a program step, and what does the model actually see?' before you answer."
+}

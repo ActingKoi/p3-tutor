@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop (model picks an action, it is run, the result comes back) is what makes a system an agent. A longer prompt or a bigger model only changes what one call can do; the structure is the loop."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Yours: a (the model opens the booking system). Correct: c, a request naming check_calendar with the laser cutter and tomorrow's date. (a) is tempting because the final answer does contain calendar data, but the program fetched it. Think of a game: the player types a command, the game engine does the action. Fill in: who writes the request? The model. Who runs it? The program. Reread: no lesson file exists for this quiz, so redo your 'The agent loop' trace (learning record 0002) and mark which step the program does."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The same failure again and again means more steps add nothing, so you need a stopping condition such as a step limit that reports back to a person. A bigger window would not help, since all 40 steps already fit."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Yours: 1 (the model runs the 3 tools itself). Correct: 4. Each model call ends with one tool request or the final answer, so 3 requests + 1 final answer = 4. Exam shortcut: count the inputs the model receives (the question plus 3 results = 4). Reread: your agent-loop trace (learning record 0002); write one 'model call' label at each step where the model is asked something."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Half right. Yours: 'it sends it back to the model'. Correct: it sends the result back as part of the model's next input and calls the model again, so the model can use it to pick its next step or write the final answer. You gave the what but not the why, and the question asked for both; that costs half the points. Reread: the 'result comes back' step of your agent-loop trace (learning record 0002)."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Yours: '...it also remembers on its own which tool it picked for questions like that in earlier sessions'. Correct: it reads the tool descriptions it is given and picks the one that fits; nothing is remembered unless the program saves it and puts it back in the input. Your first half is right; the extra memory claim is wrong and costs points. Reread: nothing yet, because memory is the next topic; for now, remember that the model sees only what the program puts in its input."
+    }
+  ],
+  "summary": "Score: 3 of 6 (q1 and q3 correct, q5 and q6 half each). You have the loop itself, the need for a stopping condition, and that the model picks tools from their descriptions. Work next on who does what: the model only writes requests, the program runs the tools and calls the model again; reread your agent-loop trace (learning record 0002). The q2 and q4 misses confirm the gap flagged after that session: you do not yet see that the program, not the model, runs each tool. Pattern to watch: you had the model running tools itself (M4) twice, in q2 and q4; q6's memory claim (M3) is a separate one-off. Next time, check 'who actually does this, the model or the program?' before you answer."
+}

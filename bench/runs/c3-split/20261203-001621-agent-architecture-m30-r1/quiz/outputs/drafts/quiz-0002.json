@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team sketches four designs for parts of the makerspace assistant. Each one calls a language model. Which design is an agent rather than a workflow?",
+      "options": [
+        {"id": "a", "text": "Python asks the model to summarize a manual page, then asks it to translate the summary"},
+        {"id": "b", "text": "Python asks the model to label a question, then runs the fixed steps for that label"},
+        {"id": "c", "text": "Python gives the model some tools and runs whichever one it requests, until it answers"},
+        {"id": "d", "text": "Python runs one search three times and sends all the results to the model once"}
+      ],
+      "review": "Workflows versus agents: who decides the next step"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every booking request goes through the same four steps: check the calendar, confirm the slot with the student, create the booking, and send a confirmation. Nothing about a request ever changes them. How should the team build this part of the assistant?",
+      "options": [
+        {"id": "a", "text": "As a fixed workflow, because the code can run each step without asking the model"},
+        {"id": "b", "text": "As an agent, because any task that uses tools should be handed to the model"},
+        {"id": "c", "text": "As an agent, because the model can then adjust the steps for each new request"},
+        {"id": "d", "text": "As a fixed workflow, because a workflow is only allowed when no model is called"}
+      ],
+      "review": "Workflows versus agents: choosing between them"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which part of the makerspace assistant is the best candidate to be an agent rather than a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Sending each student a reminder 24 hours before their booking starts"},
+        {"id": "b", "text": "Looking up a student's training status by ID before a booking is made"},
+        {"id": "c", "text": "Converting a booking time from the calendar's format to the student's own"},
+        {"id": "d", "text": "Diagnosing why a print failed, where each check depends on the last result"}
+      ],
+      "review": "Workflows versus agents: choosing between them"
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "The sponsor allows 60 cents per day for booking requests, and every model call costs 2 cents. A fixed workflow uses 2 model calls per request. An agent averages 5 model calls per request, because it chooses its own steps. How many more requests per day can the workflow serve within the allowance than the agent?",
+      "unit": "requests",
+      "review": "Workflows versus agents: choosing between them"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Booking requests come in three types (new, cancel, reschedule), and each type has its own fixed steps. A teammate says only an agent can handle several request types. Give one reason a fixed workflow is still the better choice here.",
+      "review": "Workflows versus agents: choosing between them"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "At the design review, you are asked how to tell whether the booking part of the assistant is a workflow or an agent. In one or two sentences, what do you check?",
+      "review": "Workflows versus agents: who decides the next step"
+    }
+  ]
+}

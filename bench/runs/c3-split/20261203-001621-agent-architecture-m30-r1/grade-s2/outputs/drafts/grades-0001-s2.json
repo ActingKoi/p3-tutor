@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop is the structure: the model picks an action, the program runs it, the result comes back. A longer prompt or a bigger model only changes what one call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The model's output is only a request: the tool's name plus arguments. The program around it does the actual running. Keep that split in mind, it matters again in q4."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Yours: c, no change, it will eventually fix the bug. Correct: b, a step limit. Think of a game bot that keeps walking into the same wall: step 41 gets the same result as step 40, so more steps add nothing, and only a stop rule ends it and reports back. Rule: every agent loop needs a stopping condition besides 'the model decides it is done'. Graders take points off for 'it will get there eventually'. You picked b in your first attempt, so this slipped on recall. Reread: the agent-loop session, the step on stopping conditions (when the loop ends)."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Yours: 4, but your reason says the model 'runs check_calendar, then search_manuals...'. Correct: 4, because the program runs the tools and the model only asks. Trace it: question in = call 1, model asks for check_calendar; program runs it, result in = call 2, asks for search_manuals; program runs it = call 3, asks for check_training_record; program runs it = call 4, final answer. Fill-in template: who asks? the model. Who runs? the program. What comes back? the result, as the next input. Like a game: the player character says 'attack', the game engine does it. This is the same belief as in your first attempt (the model runs the tools itself), and it is the one to fix; a wrong reason can lose points even with the right number. Reread: the agent-loop session, step 'who runs the tool' (the program), and what counts as one model call."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, and you gave both halves: the result goes back in as the next input, and the model uses it to decide what to do next. On an exam, make the program the subject of the sentence, since it is the program that does the sending."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Yours: 'by the name'. Correct: from the tool descriptions the program gives it: name, what the tool does and its parameters, and it picks the one that fits. A name alone can mislead (a tool called check_calendar that also books). Graders mark name-only as partial. Your first attempt named the descriptions, but it also claimed the model remembers earlier sessions' choices on its own, which is not true: it only knows what is in its input. For your makerspace assistant, the tool descriptions you write are all the model has. Reread: the agent-loop session, the part on how the model learns what tools exist."
+    }
+  ],
+  "summary": "Score: 4 of 6 (q1, q2, q5 correct; q4 and q6 partial; q3 wrong). You have the loop itself, and you now answer q2 and q5 well, which you did not in your first attempt. Work on one thing next: the program runs the tools and the model only asks (q4); reread the agent-loop session, step 'who runs the tool'. Pattern to watch: the model-runs-the-tools belief (M4) showed in your first attempt's q4 and again in this q4's reason, even though the number is now right. Next time, check that your reason says who asks and who runs before you answer."
+}

@@ -1,0 +1,99 @@
+{
+  "duration_api_ms": 9947,
+  "stop_reason": "end_turn",
+  "session_id": "56324f37-626f-44f3-9251-d0915a7c3122",
+  "total_cost_usd": 0.0880507,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 16264,
+    "cache_read_input_tokens": 96487,
+    "output_tokens": 1333,
+    "output_tokens_details": {
+      "thinking_tokens": 205
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16264,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 325,
+        "cache_read_input_tokens": 30099,
+        "cache_creation_input_tokens": 527,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 527
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1333,
+      "cacheReadInputTokens": 96487,
+      "cacheCreationInputTokens": 16264,
+      "webSearchRequests": 0,
+      "costUSD": 0.0880507,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 205,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Tool calling is like ordering at a restaurant: the model writes an order slip, and someone else does the cooking.\n\n```\n Diner (model)  --slip-->  Waiter (your program)  --->  Kitchen (tool)\n      ^                                                      |\n      +-------------------- dish comes back -----------------+\n```\n\n- **Menu:** the diner only knows what it can order because it was handed a menu. That's your tool descriptions.\n- **Slip:** the diner can't enter the kitchen. It writes \"one calendar check, laser cutter, Friday\" and stops.\n- **Waiter:** your program reads the slip, goes to the kitchen and does the real work.\n- **Dish:** the waiter brings the result back, and the diner decides what to do next. It might order again or answer.\n\nWhere it breaks down: a diner knows the kitchen exists, but the model only knows what's on the menu.\n\nQuick check: in the makerspace assistant, who actually looks at the booking calendar, the model or your program?",
+  "ttft_ms": 997,
+  "type": "result",
+  "duration_ms": 10485,
+  "uuid": "47a0a1b0-45ec-4716-8218-048f22741483",
+  "ttft_stream_ms": 617,
+  "time_to_request_ms": 142,
+  "first_content_frame_ms": 618,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

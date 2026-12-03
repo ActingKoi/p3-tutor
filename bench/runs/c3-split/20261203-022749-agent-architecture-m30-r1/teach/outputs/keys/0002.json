@@ -1,0 +1,40 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model keeps nothing between calls, so the program resends the full history each time and adds the newest result. Options a and c assume the model remembers earlier steps; option d assumes the model summarizes its own history, which does not happen without compaction."
+    },
+    {
+      "id": "q2",
+      "answer": 1500,
+      "tolerance": 0.5,
+      "rationale": "Inputs are 400, 500 and 600 tokens, because each call resends everything before it. 400 + 500 + 600 = 1,500. An answer of 600 counts only the last window, and 1,200 counts the first input three times."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "Nothing persists between sessions unless the program saves it and loads it into the new context. The model does not remember chats, a bigger window does not hold past sessions, and training cannot contain a fact about a student from Monday."
+    },
+    {
+      "id": "q4",
+      "answer": "The program finds the few best-matching pieces of the manual and adds only those to the context, which is cheaper at every step and avoids the recall loss of a long context.",
+      "accepted": [
+        "It searches the manual and puts only the relevant chunks in the context, so each step is cheaper and recall is better",
+        "It looks up only the relevant pages and adds them to the prompt instead of the whole manual, saving tokens and cost"
+      ],
+      "rationale": "Retrieval looks up a few relevant pieces and puts only those in the context. Putting the whole manual in would bill it at every step and invite context rot. A response saying the model searches the manual itself, with no program step, repeats the lesson's named mix-up."
+    },
+    {
+      "id": "q5",
+      "answer": "A big window only says what fits: it does not persist anything between sessions, recall degrades as the context grows, and every step bills the whole input.",
+      "accepted": [
+        "A bigger window does not carry anything over to the next session, so you still need to save notes",
+        "More context is not better: recall degrades and the input is billed again at every step",
+        "The window is rebuilt each request, so nothing survives a session unless the program stores it"
+      ],
+      "rationale": "Any one of these reasons is enough: no persistence across sessions, context rot, or cost growth from resending. An answer that a big window removes the need to manage context repeats the lesson's named mix-up."
+    }
+  ]
+}

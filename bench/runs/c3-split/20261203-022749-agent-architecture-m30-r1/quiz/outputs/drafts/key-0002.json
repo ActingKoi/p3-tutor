@@ -1,0 +1,48 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The code decides the path: it routes by label and runs steps in an order the developer wrote, even though the model is called inside some steps. That is a workflow. Calling a model (a) or branching (b) does not make a system an agent; an agent is the case where the model chooses the next step. Option d is wrong because here the model does write the replies; a workflow can have the model write text. Review: Workflows versus agents (control flow).",
+      "distractors": {"a": "M7", "b": "M7", "d": "M8"}
+    },
+    {
+      "id": "q2",
+      "answer": "In a workflow the program's code decides, following steps written in advance; in an agent the model decides, step by step, from the results so far.",
+      "accepted": [
+        "Workflow: the code or developer decides the path. Agent: the model decides.",
+        "The code decides in a workflow and the model decides in an agent.",
+        "The program or developer decides in a workflow; the LLM decides in an agent."
+      ],
+      "rationale": "Full credit needs both halves: code (the developer's predefined path) for a workflow and the model for an agent. Only one half is partial; reversing them is wrong. Saying the difference is whether a model or tools are used shows M7. Review: Workflows versus agents (control flow)."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "Job 1's steps and order are known in advance, so fixed code can run them; Job 2's path depends on what each page says, which is where the model must choose the next step. Choosing by the tools used (a) or by how a request starts (c) ignores whether the path is known, and more steps (d) does not make a path unknown. Review: When to choose a fixed workflow.",
+      "distractors": {"a": "M9", "c": "M9", "d": "M9"}
+    },
+    {
+      "id": "q4",
+      "answer": 3,
+      "tolerance": 0,
+      "rationale": "The agent makes one call per tool request (4) plus one for the final answer: 5 calls. The workflow makes 2. The difference is 5 - 2 = 3. Answering 5 gives the agent's total rather than the difference; answering 4 forgets the final-answer call. Review: Cost of an agent's loop."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "When the steps never change, the cheapest reliable design is a fixed workflow: the code runs the steps and the model is called only where language is needed, so the call count is known and small. A larger model (a), a longer prompt (b) or more tools (c) keep the agent loop, so the model still decides every step and the cost stays variable. Review: When to choose a fixed workflow.",
+      "distractors": {"a": "M10", "b": "M10", "c": "M10"}
+    },
+    {
+      "id": "q6",
+      "answer": "No: the developer's code decides every branch in advance, so the code owns the control flow and this is a workflow; it would be an agent only if the model chose the next step.",
+      "accepted": [
+        "No, it is a workflow, because the branches are fixed by the code in advance.",
+        "No, because the developer wrote the path and the model does not choose the next step."
+      ],
+      "rationale": "Full credit: no, plus the reason that the code (the developer's predefined branches) decides what runs next. Branching does not make a system an agent. No without a reason, or with a reason about something else, is partial; yes because it has branches or decisions shows M7. Review: Workflows versus agents (control flow)."
+    }
+  ]
+}

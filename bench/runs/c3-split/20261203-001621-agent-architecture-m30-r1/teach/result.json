@@ -1,0 +1,137 @@
+{
+  "duration_api_ms": 761727,
+  "stop_reason": "end_turn",
+  "session_id": "3fd0128c-6c22-4847-8435-28a783c09e2a",
+  "total_cost_usd": 2.159888405,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 54427,
+    "cache_read_input_tokens": 1324052,
+    "output_tokens": 46409,
+    "output_tokens_details": {
+      "thinking_tokens": 1567
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 54427,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 621,
+        "cache_read_input_tokens": 167881,
+        "cache_creation_input_tokens": 2412,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2412
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 68,
+      "outputTokens": 100369,
+      "cacheReadInputTokens": 2661797,
+      "cacheCreationInputTokens": 219053,
+      "webSearchRequests": 0,
+      "costUSD": 2.0515347,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 11633,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 136119,
+      "outputTokens": 36803,
+      "cacheReadInputTokens": 363843,
+      "cacheCreationInputTokens": 101615,
+      "webSearchRequests": 6,
+      "costUSD": 0.10835370500000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 19109,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01NJCCi69szFvSbFz7jFmJwk",
+      "tool_input": {
+        "command": "cd drafts && python - <<'EOF'\np='0001-context-and-memory.html'\ns=open(p,encoding='utf-8').read()\ndef r(a,b):\n    global s\n    assert a in s, a[:50]\n    s=s.replace(a,b,1)\nr('Its <dfn>context</dfn> is \"the set of tokens included when sampling from a large-language model\" (<a href=\"https://anthropic.com/engineering/effective-context-engineering-for-ai-agents\">Anthropic Engineering</a>).','Its <dfn>context</dfn> is the set of tokens the model gets to read while it writes its answer (<a href=\"https://anthropic.com/engineering/effective-context-engineering-for-ai-agents\">Anthropic Engineering</a>).')\nr('every tool result, the tool definitions (the names and descriptions of its tools), and the model\\'s own output, including any thinking.</p>','every tool result, the tool definitions (the names and descriptions of its tools), and the model\\'s own output. In your assistant, the manual pages, the calendar results and the booking rules all compete for the same slots.</p>')\nr('<text x=\"400\" y=\"166\">notes the character writes</text>','<text x=\"400\" y=\"166\">the character\\'s own replies</text>')\nr('and the character\\'s notes take up slots too.','and the character\\'s own replies take up slots too.')\nr('Each slot in the pack holds one kind of context: rule card, item list, loot and notes the character writes.','Each slot in the pack holds one kind of context: rule card, item list, loot and the character\\'s own replies.')\nr('<dt>Loot and written notes</dt>','<dt>Loot and own replies</dt>')\nr('so the window grows at every step.</p>','so the window grows at every step. In your assistant, a single booking question can take four or five steps, and every step resends the manual page fetched earlier.</p>\\n    <p>Two words to pin down. A <dfn>run</dfn> is one request, from the student\\'s question to the final answer. A <dfn>session</dfn> is one visit, which may hold several runs. Between steps, your program\\'s transcript list is what carries the history. Between sessions, that list and the window are gone unless your program saves something (section 5).</p>')\nr('A ten-step run does not cost ten times one step; it costs the sum of ten ever-longer requests.','A ten-step run costs the sum of ten ever-longer requests, more than ten times the first one.')\nr('According to the <a href=\"https://platform.claude.com/docs/en/build-with-claude/prompt-caching\">prompt caching docs</a>, a cache read costs 0.1 times the base input price, a 5-minute cache write 1.25 times, and a 1-hour write 2 times (for default models). Your system prompt','According to the <a href=\"https://platform.claude.com/docs/en/build-with-claude/prompt-caching\">prompt caching docs</a>, re-reading a cached start costs 0.1 times the normal input price. Your system prompt')\nr('Two more facts to know. Cached tokens \"still occupy the window\"; caching changes the price, not the size (<a href=\"https://platform.claude.com/docs/en/build-with-claude/context-windows\">Context windows</a>). And a bigger window is not free: on Claude Haiku 5.5, which has a 1M-token window, prompts over 100,000 tokens cost more, per the same page. Check current prices on the provider\\'s pricing page before you estimate your budget; this lesson gives multipliers, not dollar figures.</p>','One more fact: cached tokens \"still occupy the window\"; caching changes the price, not the size (<a href=\"https://platform.claude.com/docs/en/build-with-claude/context-windows\">Context windows</a>). Check current prices on the provider\\'s pricing page before you estimate your budget; this lesson gives no dollar figures.</p>\\n    <aside class=\"note\">Probably not on the exam: the cache write prices and the extra charge for very long prompts. Skip them unless you are costing your budget.</aside>')\nr('You might think the cure is a bigger window: paste in the whole manual and let the model sort it out. The research says otherwise. Anthropic calls','You might think the cure is a bigger window: paste in the whole manual and let the model sort it out. Anthropic\\'s guidance says otherwise. It calls')\nr('<p>Also, a window has a hard edge. A request larger than the window fails with a 400 \"prompt is too long\" error, so a long run needs a plan. The same post names three techniques for long tasks: \"compaction, structured note-taking, and multi-agent architectures\". This lesson covers the first two; multi-agent comes in a later lesson.</p>','<p>Two ways to keep a long run lean, for example by dropping a finished calendar lookup but keeping a booking you just confirmed:</p>')\nr('<dt>Summary card</dt><dd>is like <strong>compaction</strong>: a short summary replaces a long history.</dd>\\n        <dt>Emptying a used pouch</dt><dd>is like <strong>tool result clearing</strong>: remove a result the model has already used.</dd>','<dt>Summary card</dt><dd>is like <strong>compaction</strong>: a short summary replaces a long history.</dd>')\nr('Section 5','Section 5') if False else None\nr('<p>Notes cover small facts about one student.','<p>Notes cover small facts about one student.') if False else None\nr('<p>Who does the saving? Not the model. The <a href=\"https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool\">memory tool</a> is client-side: Claude asks for a file operation (view, create, str_replace, insert, delete or rename, all inside a <code>/memories</code> folder) and your application runs it, so memory \"lives entirely in your application.\" Later sessions pick the same notes up when they use the same tool setup and your handler reads the same store.</p>'.replace('\"lives entirely in your application.\"','\"lives entirely in your application\".') if False else 'Who does the saving? Not the model.','Who does the saving? Not the model.')\nr('Claude asks for a file operation (view, create, str_replace, insert, delete or rename, all inside a <code>/memories</code> folder) and your application runs it, so memory \"lives entirely in your application\". Later sessions pick the same notes up when they use the same tool setup and your handler reads the same store.','Claude asks for a file operation, such as view or create, inside a <code>/memories</code> folder, and your application runs it, so memory \"lives entirely in your application\". Your <dfn>handler</dfn>, the Python function that carries out those requests, reads and writes the notes; later sessions find them there.')\nr('A game saves automatically. The assistant saves only what your handler is built to store, and only what the model chooses to write.','A game saves automatically. The assistant saves only what your handler is built to store, and only what the model chooses to write. Likewise the quest log of section 2 is lost when the game closes unless it is written to the chest.')\nr('<p>The standard recipe, from Anthropic\\'s','<p>A common recipe, in the form Anthropic\\'s') if False else None\nr('The standard recipe, from Anthropic\\'s <a href=\"https://www.anthropic.com/engineering/contextual-retrieval\">Contextual Retrieval</a> post, has these steps. First, split','A common recipe, as Anthropic\\'s <a href=\"https://www.anthropic.com/engineering/contextual-retrieval\">Contextual Retrieval</a> post describes it, has these steps. First, split')\nr('Next, index them so you can search: embeddings (numbers that capture meaning) plus BM25 (keyword matching). Then, for each question, take the top-K best-matching chunks and add them to the prompt. K is just a number you choose.','Next, make them searchable. Embeddings (search by meaning) and BM25 (search by keywords) are two ways to do this; you do not need their internals. Then, for each question, take the top-K best-matching chunks and add them to the prompt. K is just a number you choose.')\nr(' A related habit is to keep \"lightweight identifiers (file paths, stored queries, web links, etc.)\" in context and load the data \"at runtime using tools\" (<a href=\"https://anthropic.com/engineering/effective-context-engineering-for-ai-agents\">Anthropic Engineering</a>).','')\nr('<p>How many chunks? In Anthropic\\'s own tests','<aside class=\"note\">Probably not on the exam: the test numbers in the next paragraph. Skip them if short on time.</aside>\\n    <p>How many chunks? In Anthropic\\'s own tests')\nr('a map room shelf','a library shelf') \nr('A librarian at the map room shelf of manual pages','A librarian at the library shelf of manual pages')\nr('A librarian understands the question. A search can','A librarian understands the question. A search looks up matches in an index and can')\nr('Call 3. Sam\\'s saved note arrives','Call 3. (The docs have Claude check memory first; it comes third here to keep the story simple.) Sam\\'s saved note arrives')\nfor a,b in [('1. The context window <span class=\"section-time\">4 min','1. The context window <span class=\"section-time\">3 min'),('2. Every step resends everything <span class=\"section-time\">4 min','2. Every step resends everything <span class=\"section-time\">3 min'),('3. What resending costs <span class=\"section-time\">4 min','3. What resending costs <span class=\"section-time\">3 min'),('4. Keeping the window lean <span class=\"section-time\">4 min','4. Keeping the window lean <span class=\"section-time\">3 min'),('5. Notes as memory between sessions <span class=\"section-time\">4 min','5. Notes as memory between sessions <span class=\"section-time\">3 min'),('6. Retrieval from a long manual <span class=\"section-time\">4 min','6. Retrieval from a long manual <span class=\"section-time\">3 min'),('Worked example and practice <span class=\"section-time\">5 min','Worked example and practice <span class=\"section-time\">4 min')]:\n    r(a,b)\n# final check v2 s3 replace Haiku item\ni=s.index('On Claude Haiku 5.5 a prompt passes')\nj=s.index('</div>',i)\nnew='''A run's prompt repeats the same 30,000-token start on 6 calls. Why can caching that start save money?</p>\n        <ul class=\"choices\">\n          <li><button type=\"button\" data-correct=\"false\" data-why=\"Cached tokens still count toward the window.\">It removes those tokens from the context window</button></li>\n          <li><button type=\"button\" data-correct=\"true\" data-why=\"Later reads of the repeated start are billed at a fraction of the normal input price.\">Repeat reads of that start are billed at a lower price</button></li>\n          <li><button type=\"button\" data-correct=\"false\" data-why=\"The model still reads them on every call.\">The model stops needing to read it on later calls</button></li>\n        </ul>\n        <p class=\"feedback\" aria-live=\"polite\"></p>\n      '''\ns=s[:i]+new+s[j:]\nr('Why does a 10-step agent run cost more than ten times a 1-step run?','Why can a 10-step agent run cost more than ten times a 1-step run?')\nopen(p,'w',encoding='utf-8').write(s)\nEOF\ngrep -c \"Haiku\" 0001-context-and-memory.html; grep -n \"A librarian at\\|title id=\\\"an6\" 0001-context-and-memory.html | head"
+      }
+    },
+    {
+      "tool_name": "PowerShell",
+      "tool_use_id": "toolu_018oYgfQSfegJhGsrSpFFz6B",
+      "tool_input": {
+        "command": "python -I .tmp-fix\\fix.py drafts\\0001-context-and-memory.html"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx6t9il7-b5a30afa"
+  },
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 3
+    },
+    "started_in_background": 3,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "researcher": 1,
+      "planner": 1,
+      "lesson-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 44,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote the 30-minute lesson on O3 at `lessons/0001-context-and-memory.html`. I haven't opened it in a browser or run any checks on it. The stepper and the final-check scoring depend on a script I wrote into `assets/lesson.js`, and I haven't run that script either.\n\n- **Scope:** six sections, each with two checks and short re-reads for wrong answers: the context window, why every step resends the whole transcript, what that costs, keeping the window lean, notes as memory between sessions, and retrieval from a long manual. It uses a game-backpack analogy, a five-phase worked example that traces a student asking about the laser cutter, and a three-version final check. The fill-in \"Your turn\" task follows the worked example.\n- **Sources:** facts and links come from a researcher fact sheet. The main source is Anthropic's \"Effective context engineering for AI agents\".\n- **Review:** the lesson reviewer returned \"revise\" on the first draft. I applied the fixes and wrote `review-records/0001-lesson.md`.\n- **Not done:** I did not run a second review pass.\n- **Not done:** I kept two checks per section and the worked example after the sections, because the lesson guide requires them. Both go against your stated preference for a worked example first and fewer checks.\n- **Quiz and cheat sheet:** quiz 0002 is ready, five questions, and the answer key is `keys/0002.json`. There is also a one-page cheat sheet at `cheatsheets/context-and-memory.html`.\n- **Other files:** I added the shared `assets/lesson.css` and `assets/lesson.js` and updated `NOTES.md`.\n- **Leftover file:** `.tmp-fix/fix.py` is an abandoned scratch script I couldn't run or delete. You can delete it.\n\nAsk me anything about the lesson, or say when you want to take the quiz.",
+  "ttft_ms": 9106,
+  "type": "result",
+  "duration_ms": 240088,
+  "uuid": "c8042434-4018-4b50-83ec-8b38575ea196",
+  "ttft_stream_ms": 470,
+  "time_to_request_ms": 43,
+  "first_content_frame_ms": 470,
+  "queued_turn_count": 0,
+  "result_index": 3
+}

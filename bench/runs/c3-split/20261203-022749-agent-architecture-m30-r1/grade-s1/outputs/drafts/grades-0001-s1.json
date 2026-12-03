@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop (model picks an action, the program runs it, the result comes back) is what makes it an agent. A longer prompt or a bigger model only changes what a single call can do, not the structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Yours: a (the model reads the calendar by opening the booking system). Correct: c (a request naming check_calendar, with the laser cutter and tomorrow's date). Think of a game character shouting \"open the door!\": the shout is the model's output, and the game engine (the program) is what actually opens it. The model only writes text; the program reads the request, runs check_calendar and sends the result back. Rule: the model asks, the program acts. This is the gap learning record 0002 left open, and graders mark \"the model runs or opens the tool\" wrong outright. Reread: the agent-loop idea of who runs a tool call (no lesson file exists yet; see learning-records/0002-the-agent-loop.md)."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. Forty identical failures mean more steps add nothing, so the fix is a stopping condition in the program. A bigger context window does not help, because all 40 steps already fit."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Yours: 1 (the model runs the 3 tools itself and answers). Correct: 4. Same slip as q2. Trace it: Call 1: question in, check_calendar request out. Program runs it. Call 2: result in, search_manuals request out. Program runs it. Call 3: result in, check_training_record request out. Program runs it. Call 4: result in, final answer out. Rule: one model call per input it receives (the question + 3 results = 4); tool runs are the program's, not model calls. Try it yourself: for a 2-tool request, Call 1 input: ___ -> output: ___. Reread: the agent-loop idea of one request traced step by step (see learning-records/0002-the-agent-loop.md)."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Yours: \"it sends it back to the model\". Correct: it sends the result back as part of the model's next input and calls the model again, so the model can use it to pick the next step or write the final answer. You have the what but not the why, and the question asked for both. The why matters because a model only knows what is in its input, like a game character who can't see the map unless the game shows it. Graders give half credit for half of a two-part question. Reread: the agent-loop idea of feeding the result back into the loop (see learning-records/0002-the-agent-loop.md)."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Yours: a tool list with names and descriptions, it picks the best fit, plus \"it also remembers which tool it picked in earlier sessions\". Correct: only the first part; the model chooses from the descriptions it is given (name, purpose, parameters), like picking a skill from a game's ability menu by reading its label. The second part is wrong: each call starts with only the text the program puts in front of the model, so it has no automatic memory of earlier sessions. Rule: the model sees only what the program gives it. A wrong added claim costs marks even when the core is right. Reread: the agent-loop idea of what the model is given each call (memory is the next topic in your mission)."
+    }
+  ],
+  "summary": "Score: 3 of 6 (q1 and q3 correct, q5 and q6 half each, q2 and q4 wrong). You have the shape of the loop and you know it needs a stopping condition. Work next on who does what: reread learning-records/0002-the-agent-loop.md (no lesson file exists yet), then redo q4 by writing each call's input and output. Pattern to watch: you twice had the model running the tools itself (q2, q4, M4), and in q6 you believed the model remembers on its own (M3); both come from giving the model more power than it has. Next time, check 'is this a model step or a program step, and what does the model actually see?' before you answer."
+}

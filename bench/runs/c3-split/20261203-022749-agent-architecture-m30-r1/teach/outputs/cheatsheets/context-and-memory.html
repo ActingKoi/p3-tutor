@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    body { max-width: 44rem; margin: 0 auto; padding: 1.5rem 1rem; font-family: Charter, Georgia, serif; line-height: 1.45; font-size: 16px; background: #fffdf8; color: #1f1d1a; }
+    h1 { font-size: 1.5rem; } h2 { font-size: 1.1rem; margin: 1.3rem 0 0.3rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.3rem 0.5rem; border-bottom: 1px solid #e4dfd4; }
+    code, pre { font-family: ui-monospace, Consolas, monospace; background: #f3efe6; font-size: 0.85em; }
+    pre { padding: 0.6rem; }
+    @media (prefers-color-scheme: dark) { body { background: #171614; color: #e9e5dc; } th, td { border-color: #36332e; } code, pre { background: #23211e; } }
+    @media print { body { background: #fff; color: #000; } }
+  </style>
+</head>
+<body>
+<h1>Context and memory in an agent</h1>
+<p>From <a href="../lessons/0001-context-and-memory.html">lesson 1</a>. Likely exam points first.</p>
+
+<h2>Where each thing lives</h2>
+<table>
+  <tr><th>Thing</th><th>Where</th><th>Lasts</th><th>Who handles it</th></tr>
+  <tr><td>Context window</td><td>the request text: system prompt, messages, tool results, tool definitions, reply</td><td>one model call</td><td>program builds it</td></tr>
+  <tr><td>History list</td><td>program variable</td><td>one run</td><td>program resends it each step</td></tr>
+  <tr><td>Notes / memory</td><td>file or database</td><td>across sessions</td><td>model requests, program saves and loads</td></tr>
+  <tr><td>Manuals</td><td>outside the window</td><td>permanent</td><td>program retrieves a few pieces</td></tr>
+</table>
+
+<h2>Rules</h2>
+<ul>
+  <li>The model keeps nothing between calls ("stateless"): resend the history each step.</li>
+  <li>Input is billed every step: billed input = sum of each step's window.</li>
+  <li>Window = sum of every piece sent plus the reply.</li>
+  <li>Bigger window means more fits, not better recall (context rot).</li>
+  <li>Compaction replaces old turns with a summary; details it omits are gone.</li>
+  <li>Nothing persists between sessions unless the program stores it.</li>
+  <li>Retrieval: the program (not the model alone) runs the search and adds a few best-matching pieces.</li>
+</ul>
+
+<h2>Template: trace one request</h2>
+<pre>step | sent (window before) | model adds | window after
+  1  |   ___                |   ___      |  ___
+  2  | prev window + new    |   ___      |  ___
+billed input = step 1 sent + step 2 sent + ...</pre>
+
+<h2>Mix-ups to avoid</h2>
+<ul>
+  <li>"The model remembers between calls" is wrong.</li>
+  <li>"The window is the training data" is wrong.</li>
+  <li>"Compaction deletes" is wrong: it summarizes.</li>
+  <li>"The model writes memory itself" is wrong: the program runs the save.</li>
+</ul>
+</body>
+</html>

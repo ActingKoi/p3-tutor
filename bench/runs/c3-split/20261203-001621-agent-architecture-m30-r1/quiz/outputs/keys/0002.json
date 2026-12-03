@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "In an agent the model owns the control flow: it chooses which action comes next and the loop continues until it answers. In a, b and d the code fixes the steps in advance; even in b, where the model's label picks a branch, the branches are written by the team. Picking a, b or d shows M7, the belief that using a model at all makes a system an agent. Review: Workflows versus agents: who decides the next step.",
+      "distractors": {"a": "M7", "b": "M7", "d": "M7"}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "When the steps never vary, the code can own the control flow: a fixed workflow is cheaper, more predictable and easier to test, and the model is used only where text is needed. Using tools does not require an agent (b, M8), flexibility has no value when nothing varies (c, M9: more flexible is always better), and a workflow may call a model, so the reason in d is false even though its choice is right (d, M7). Review: Workflows versus agents: choosing between them.",
+      "distractors": {"b": "M8", "c": "M9", "d": "M7"}
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "An agent pays off when the path cannot be written ahead of time because each step depends on what the last one returned, as in diagnosing a failed print. Reminders, training lookups and time conversion are the same steps every time, so a fixed workflow does them more cheaply and reliably. Picking one of those shows M9, the belief that more flexibility is always better. Review: Workflows versus agents: choosing between them.",
+      "distractors": {"a": "M9", "b": "M9", "c": "M9"}
+    },
+    {
+      "id": "q4",
+      "answer": 9,
+      "tolerance": 0,
+      "rationale": "The workflow costs 2 x 2 = 4 cents per request, so 60 / 4 = 15 requests. The agent costs 5 x 2 = 10 cents per request, so 60 / 10 = 6 requests. The difference is 15 - 6 = 9. The extra calls are the price of letting the model choose the steps. Answering 15 or 6 gives one design's total rather than the difference. Review: Workflows versus agents: choosing between them."
+    },
+    {
+      "id": "q5",
+      "answer": "Cheaper and more predictable: the code can route each type to its fixed steps, so no model has to choose the steps.",
+      "accepted": [
+        "cheaper",
+        "more predictable",
+        "more reliable",
+        "easier to test",
+        "fewer model calls",
+        "less expensive",
+        "the steps are known",
+        "code can route each type to its fixed steps",
+        "each type has fixed steps"
+      ],
+      "rationale": "Full credit names a real reason: each type's steps are known, so the code can choose the type and run fixed steps, which costs fewer model calls and is more predictable and easier to test. Several request types do not make the steps unpredictable, which is why the teammate's claim shows M9. An answer that only says the workflow is more flexible, or that agents are bad, is wrong. Review: Workflows versus agents: choosing between them."
+    },
+    {
+      "id": "q6",
+      "answer": "Who decides the next step: in a workflow the code does, in an order set in advance; in an agent the model does, in a loop.",
+      "accepted": [
+        "The code, not the model, owns the control flow: the steps are fixed ahead of time, whereas an agent's model chooses what to do next.",
+        "In a workflow the steps and order are predefined by the program; an agent's model picks the next step itself.",
+        "the code decides the next step, not the model"
+      ],
+      "rationale": "Full credit says who decides the next step: the program in a workflow, the model in an agent. Saying only that a workflow is simpler or cheaper is partial, since it does not identify the difference. Saying that any model call, or using tools, makes an agent shows M7 or M8. Review: Workflows versus agents: who decides the next step."
+    }
+  ]
+}

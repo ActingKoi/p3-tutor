@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main>
+  <h1>Context and memory: cheat sheet</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 1</a>. Objective O3.</p>
+  <table>
+    <tr><th>Idea</th><th>Rule</th></tr>
+    <tr><td>Context window</td><td>Everything in a request counts: system prompt, tool definitions, all messages, tool results, and the model's own output.</td></tr>
+    <tr><td>Stateless API</td><td>The model keeps nothing between calls. Your program keeps the transcript list and sends all of it each step.</td></tr>
+    <tr><td>Cost</td><td>Each call is billed for its full input, so total input is the sum of growing requests (1k + 2k + 3k = 6k, not 3k).</td></tr>
+    <tr><td>Caching</td><td>Cheaper to re-read a repeated prompt start (0.1x). Cached tokens still fill the window.</td></tr>
+    <tr><td>Lean window</td><td>More tokens can hurt recall (context rot). Clear used tool results; compact by summarizing.</td></tr>
+    <tr><td>Memory</td><td>Notes stored outside the window by your handler. The model only sees them after they are read into the window.</td></tr>
+    <tr><td>Retrieval</td><td>Split manuals into chunks (a few hundred tokens), search, add only the top-K to the prompt. Test K on your own questions.</td></tr>
+  </table>
+  <h2>Between steps, between sessions</h2>
+  <ul>
+    <li>Between steps: the transcript list in your program is resent.</li>
+    <li>Between sessions: the window and list are gone; only saved notes survive.</li>
+  </ul>
+  <h2>Common mix-ups</h2>
+  <ul>
+    <li>The model remembers earlier turns on its own: it does not.</li>
+    <li>Only the question counts: tool definitions and results count too.</li>
+    <li>Cached tokens do not count: they still fill the window.</li>
+    <li>Memory file equals window: memory is storage until read in.</li>
+    <li>Retrieval loads the whole manual: it loads a few chunks.</li>
+  </ul>
+</main>
+</body>
+</html>

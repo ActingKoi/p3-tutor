@@ -1,0 +1,106 @@
+{
+  "duration_api_ms": 105919,
+  "stop_reason": "end_turn",
+  "session_id": "c2006594-82b7-4444-8abe-106b59b3d3b5",
+  "total_cost_usd": 0.42986679999999994,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 6240,
+    "cache_read_input_tokens": 149952,
+    "output_tokens": 4934,
+    "output_tokens_details": {
+      "thinking_tokens": 43
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 6240,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 622,
+        "cache_read_input_tokens": 51467,
+        "cache_creation_input_tokens": 3282,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3282
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 36,
+      "outputTokens": 16398,
+      "cacheReadInputTokens": 418993,
+      "cacheCreationInputTokens": 65334,
+      "webSearchRequests": 0,
+      "costUSD": 0.42986679999999994,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2945,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx6xraxm-9fb8cea0"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 2,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Score: 4 of 6** for quiz 0001, submission s2. The grades are in `grades/0001-s2.json`.\n\n| Item | Verdict | Note |\n|---|---|---|\n| q1 | Correct | The loop is what makes an agent. |\n| q2 | Correct | The model only writes a tool request. You had this wrong in s1. |\n| q3 | Wrong (M6) | You chose \"it will eventually fix the bug\". The answer is a step limit. A loop needs a stopping condition. |\n| q4 | Partial (M4) | 4 is right, but you wrote that the model runs the tools itself. The program runs them. |\n| q5 | Correct | You gave both halves: the result goes back as the next input, and the model uses it to decide what to do next. |\n| q6 | Partial | You said \"by the name\". The model works from the full tool description: name, what it does and its parameters. |\n\n**Pattern to watch:** you say the model runs the tools (M4). It showed up in q4 here and in q2 and q4 of s1. Before you answer, ask \"who runs this, the model or the program?\"\n\n**Next step:** reread `learning-records/0002-the-agent-loop.md`, then redo the line-by-line trace for q4: the model requests, the program runs the tool, the result goes back. No lesson file exists yet, so the reread lines point to this record. That is also why q6's reread line names the idea, not a section.\n\nI also wrote a learning record (`learning-records/0003-the-program-runs-the-tools.md`), updated `NOTES.md`, and saved the reviewer's findings in `review-records/0001-s2-grades.md`. The reviewer asked for revisions on both passes; I applied them to the draft after each pass. The loop stops after two reviews, so the final draft was not re-checked.\n\ns1 is still ungraded. Do you want me to grade it so you can compare the two attempts?",
+  "ttft_ms": 817,
+  "type": "result",
+  "duration_ms": 28398,
+  "uuid": "a4155b43-01c8-4dd0-99d5-421eabb234c6",
+  "ttft_stream_ms": 368,
+  "time_to_request_ms": 26,
+  "first_content_frame_ms": 368,
+  "queued_turn_count": 0,
+  "result_index": 2
+}

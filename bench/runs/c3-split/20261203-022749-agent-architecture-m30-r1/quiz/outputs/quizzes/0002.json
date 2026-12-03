@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "For every question, the makerspace assistant's code calls the model to label the question \"manual\" or \"booking\". For \"manual\" it runs search_manuals, then calls the model to write the answer. For \"booking\" it runs check_calendar, then calls the model to write the answer. Is this a workflow or an agent, and why?",
+      "options": [
+        {"id": "a", "text": "An agent, because the code calls a language model at its steps"},
+        {"id": "b", "text": "An agent, because it branches on the type of the question"},
+        {"id": "c", "text": "A workflow, because the code sets which steps run and their order"},
+        {"id": "d", "text": "A workflow, because it only ever uses two different tools in total"}
+      ],
+      "review": "Workflows versus agents: who owns the control flow"
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In one or two sentences: in a workflow, who decides which step runs next, and who decides in an agent?",
+      "review": "Workflows versus agents: who owns the control flow"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The makerspace assistant has two jobs. Job 1: book a slot, where every request goes through the same checks in the same order (training record, calendar, booking). Job 2: answer \"Why does my 3D print keep warping?\" from the manuals, where which pages to read next depends on what the earlier pages say. Which design fits best?",
+      "options": [
+        {"id": "a", "text": "A workflow for both jobs, since both jobs use the same set of tools"},
+        {"id": "b", "text": "A workflow for Job 1 and an agent for Job 2, since Job 2's path is unknown"},
+        {"id": "c", "text": "An agent for both jobs, since both jobs start from a student's message"},
+        {"id": "d", "text": "An agent for Job 1 and a workflow for Job 2, since Job 1 has more steps"}
+      ],
+      "review": "When a fixed workflow is the better choice"
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "A fixed workflow for a booking request makes 2 model calls: one to read the machine and date, one to write the confirmation; the code runs the tools. An agent handling the same kind of request makes one model call per tool request, plus one for its final answer. In one run the agent requests check_training_record, check_calendar, check_calendar again, and book_machine, then answers. How many more model calls did the agent make than the workflow?",
+      "unit": "model calls",
+      "review": "Cost of an agent's loop compared with a fixed workflow"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Booking is most of the assistant's traffic, and its steps never change, but it currently runs as an agent loop and the sponsor wants the model cost per booking cut without hurting reliability. Which change fits best?",
+      "options": [
+        {"id": "a", "text": "Switch the agent to a larger model so that it needs fewer steps"},
+        {"id": "b", "text": "Lengthen the agent's prompt to tell it to use as few steps as it can"},
+        {"id": "c", "text": "Give the agent more tools so that each step can do more work"},
+        {"id": "d", "text": "Move booking into fixed code that calls the model only to write text"}
+      ],
+      "review": "When a fixed workflow is the better choice"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A teammate says a fixed workflow is \"just a worse agent\". For a job whose steps are known in advance, name one thing a fixed workflow gives you that an agent does not, in one or two sentences.",
+      "review": "When a fixed workflow is the better choice"
+    }
+  ]
+}

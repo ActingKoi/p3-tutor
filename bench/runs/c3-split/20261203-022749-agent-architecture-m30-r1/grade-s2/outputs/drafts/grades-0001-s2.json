@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop is the structure: the model picks an action, the program runs it, the result comes back, repeat. A longer prompt or a bigger model only changes what one call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, and this fixes your answer 'a' from the first attempt. The model only writes a request (tool name plus arguments); the program around it runs check_calendar. The model never touches the booking system."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Yours: c, 'no change; it will eventually fix the bug'. Correct: b, a step limit that stops the loop and reports back. The wrong belief is that an agent with no stopping condition will eventually succeed, but the same failing test keeps coming back, so it just repeats, like a game bot walking into a wall forever or a `while True:` with no `break`. Graders take points off for a loop with no stopping condition. Reread: learning-records/0002-the-agent-loop.md, 'until ... a limit is reached' (no lesson file exists yet)."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your number is right: the model is called once for the question and once for each of the 3 tool results, so 3 + 1 = 4. Your reason breaks the rule: Yours: 'The model can only run one tool itself each time it's called'. Correct: the program runs every tool and the model only requests one, like a game NPC sending a message while the game engine does the action. A grader reading the reason would take points. Reread: learning-records/0002-the-agent-loop.md, 'the action is carried out' (no lesson file exists yet)."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, and you gave both halves: the result goes back in as the model's next input, and the model uses it to decide what to do next. That is a big improvement on the first attempt, which only had the first half. The group-chat reply picture is a good one to keep."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Yours: 'by the name'. Correct: from the tool descriptions it is given, meaning the name, what the tool does and its parameters. Like picking an app by its label alone: nothing in 'check_calendar' says which machines it covers or what date format it wants. Your first attempt said name plus 'a little description', which was the better answer. Exam slip: giving the name only. Reread: no section covers tool descriptions yet, so review the idea of a tool's name, description and parameters; the nearest material is learning-records/0002-the-agent-loop.md."
+    }
+  ],
+  "summary": "Score: 4 of 6 (q1, q2 and q5 correct; q4 and q6 partial; q3 wrong). You have the core loop down: the model asks, the program acts, and the result goes back as the next input; q2 and q5 are better than your first attempt. Work on next: who runs the tools (the program), when the loop stops (q3, which you got right the first time but missed from memory), and how the model chooses a tool (the full description, not just the name); reread learning-records/0002-the-agent-loop.md. Pattern to watch: you say the model runs the tools (M4), in q4 here and in q2 and q4 of your first attempt. Next time, check 'who runs this: the model or the program?' before you answer."
+}

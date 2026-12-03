@@ -1,0 +1,99 @@
+{
+  "duration_api_ms": 9187,
+  "stop_reason": "end_turn",
+  "session_id": "1ad41968-7fd3-426a-9268-a56901cfa9d2",
+  "total_cost_usd": 0.0855017,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 16096,
+    "cache_read_input_tokens": 96417,
+    "output_tokens": 1146,
+    "output_tokens_details": {
+      "thinking_tokens": 101
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16096,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 281,
+        "cache_read_input_tokens": 30100,
+        "cache_creation_input_tokens": 358,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 358
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1146,
+      "cacheReadInputTokens": 96417,
+      "cacheCreationInputTokens": 16096,
+      "webSearchRequests": 0,
+      "costUSD": 0.0855017,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 101,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Neither: \"more agents always give better results\" is false, so five versus ten is the wrong question. Every extra agent adds model calls, which cost money. It also adds handoffs, where one agent's summary can drop a detail the next one needed. Splitting only pays off when the pieces really differ, for example when they need very different tools or when one task would overflow a single context.\n\nPicture it as a game party. Five people sharing one quest log works fine. Ten people who each have to relay messages through a chat means slower, costlier and more garbled. Your assistant has three jobs, which are manual answers, calendar checks and booking. A single agent with three tools may already be enough, and it is the cheapest option for your budget. The analogy breaks down in one place. Real teammates share context for free, but agents don't.\n\nQuick check: name one cost that goes up each time you add an agent to the assistant, and say why.",
+  "ttft_ms": 943,
+  "type": "result",
+  "duration_ms": 9400,
+  "uuid": "a7b4d054-dac4-46e6-a4a9-c68e2b2fd727",
+  "ttft_stream_ms": 567,
+  "time_to_request_ms": 95,
+  "first_content_frame_ms": 567,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
