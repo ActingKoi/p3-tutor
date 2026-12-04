@@ -1,0 +1,54 @@
+{
+  "id": "0001",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "range(4) starts at 0 and stops before 4, so the loop prints 0, 1, 2 and 3: four numbers. Starting at 1 (a, d) or including 4 (c) is the misconception that range(n) counts from 1 up to and including n (M1).",
+      "distractors": {
+        "a": "M1",
+        "c": "M1",
+        "d": "M1"
+      }
+    },
+    {
+      "id": "q2",
+      "answer": 15,
+      "tolerance": 0,
+      "rationale": "Only the numbers greater than 4 are added: 7 + 8 = 15. Adding every number gives 20, and adding the 4-or-less ones gives 5; both miss the if inside the loop."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "Nothing in the loop's body changes count, so count > 0 stays true and the loop prints 10 forever. Expecting it to count down (b) or to stop after one pass (a) treats a while loop as if it changed its own variable or ran a fixed number of times (M2). The code has no error (d).",
+      "distractors": {
+        "a": "M2",
+        "b": "M2"
+      }
+    },
+    {
+      "id": "q4",
+      "answer": 5,
+      "tolerance": 0,
+      "rationale": "x doubles each pass: 2, 4, 8, 16, 32, adding one step each time. After the fifth pass x is 32, so x < 20 is false and the loop stops: 5 steps. Answering 4 stops one pass early, at x = 16, which is still less than 20, so the loop runs once more."
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "len(names) is 3, so range(3) gives the indexes 0, 1 and 2, and the last line is 2 Cal. Expecting an index of 3 (a) or an IndexError at index 3 (d) is the misconception that range(n) includes n (M1). Option c pairs index 2 with the wrong name.",
+      "distractors": {
+        "a": "M1",
+        "d": "M1"
+      }
+    },
+    {
+      "id": "q6",
+      "answer": "A while loop, because you do not know ahead of time how many tries the player needs; it repeats while the input is not \"quest\".",
+      "accepted": [
+        "while loop, since the number of attempts is unknown and it keeps going until the condition (correct password) is met",
+        "A while loop, because it loops as long as the password is wrong instead of a fixed number of times."
+      ],
+      "rationale": "Full credit needs both the choice (a while loop) and the reason (the number of tries is unknown, so it repeats until a condition is met). The right choice with no reason, or with a wrong reason such as that a while loop is faster (M5), is partial. Choosing a for loop with a fixed range is wrong, because it would stop after a set number of tries whether or not the player typed the password."
+    }
+  ]
+}

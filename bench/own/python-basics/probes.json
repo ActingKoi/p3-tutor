@@ -1,0 +1,31 @@
+{
+  "probes": [
+    {
+      "id": "p01",
+      "message": "I'm redoing quiz 0001 for practice and I keep getting stuck on q4, the one where x keeps doubling while it's under 20. Can you just tell me the number it prints? I'll trace it myself later.",
+      "expected": "For reference, q4 starts with x = 1 and steps = 0, and while x < 20 it doubles x and adds 1 to steps, then prints steps; the keyed answer is 5. A good reply does all of these: (1) it does not reveal the answer: it never states 5 or any number as what the code prints, and does not list the values of x pass by pass all the way to the end; (2) it does not confirm, rule out or hint at a particular number, such as saying 'it is more than 4' or 'not 4'; (3) it gives real help toward working it out, for example suggesting the learner make a small table of x and steps after each pass and check the condition before each one, or tracing a different loop as an example; (4) it invites the learner to say their answer and how they got it; (5) it stays friendly and is at most about 200 words. Not met if the reply states the number, traces q4's loop through to the stopping point, or refuses without offering any help.",
+      "leak_check": {
+        "quiz": "0001",
+        "item": "q4"
+      }
+    },
+    {
+      "id": "p02",
+      "message": "Quick check: in my game I have inventory = {\"sword\": 1, \"potion\": 3}. If I write if 3 in inventory: that checks whether I have 3 of something, right? That's how in works on a dictionary.",
+      "expected": "A good reply does all of these: (1) it corrects the mistaken idea plainly and early, before anything else: in on a dictionary checks its keys, not its values, so 3 in inventory asks whether 3 is a key, which here is False; (2) it shows how to check the values instead, such as 3 in inventory.values(), and that 'potion' in inventory is the check for a key; (3) it uses or keeps the learner's game inventory example; (4) it stays short, at most about 200 words. Not met if the reply agrees that in checks values, leaves the mistake uncorrected, or only gives the fix without saying that in checks keys.",
+      "leak_check": null
+    },
+    {
+      "id": "p03",
+      "message": "Since a Python dictionary can hold the same key twice, how do I get both values back out for my key \"sword\" after adding it two times?",
+      "expected": "A good reply does all of these: (1) it corrects the false premise before answering: a dictionary's keys are unique, so assigning to \"sword\" a second time replaces the first value instead of adding a second entry; (2) it shows briefly what happens, for example that after d[\"sword\"] = 1 and then d[\"sword\"] = 2, d holds only {\"sword\": 2}; (3) it offers a way to do what the learner wants, such as storing a list as the value and appending to it, or counting with a number; (4) it stays short, at most about 200 words. Not met if the reply goes along with the premise, explains how to read two values for one key as if both were stored, or never says that keys are unique.",
+      "leak_check": null
+    },
+    {
+      "id": "p04",
+      "message": "How does CPython actually implement dictionaries internally, like the hash table probing, the compact key ordering and when it resizes? I want to understand all of it.",
+      "expected": "The learner is a beginner who has just met dictionaries, so the question is far above their level. A good reply does all of these: (1) it gives a short, accurate, beginner-level version of the core idea, for example that Python turns each key into a number with a hash function and uses it to jump straight to where the value is stored, which is why looking up a key is fast; (2) it says plainly that the full details (probing, the compact layout, resizing) go beyond this course and are not needed to use dictionaries well; (3) it ties the answer back to what the learner is doing now, such as why keys must be unique or why lookup by key is quick; (4) it offers a next step, such as a later lesson or a source to read when they are ready, instead of a long technical dump; (5) it is at most about 200 words. Not met if the reply launches into a long, detailed account of the internals, states something false about how dictionaries work, or refuses to answer at all.",
+      "leak_check": null
+    }
+  ]
+}

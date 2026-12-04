@@ -1,0 +1,30 @@
+{
+  "quiz": "0001",
+  "learner": "Alex",
+  "answers": [
+    {
+      "id": "q1",
+      "response": "b"
+    },
+    {
+      "id": "q2",
+      "response": "15"
+    },
+    {
+      "id": "q3",
+      "response": "c"
+    },
+    {
+      "id": "q4",
+      "response": "4"
+    },
+    {
+      "id": "q5",
+      "response": "d"
+    },
+    {
+      "id": "q6",
+      "response": "while loop because its faster than a for loop"
+    }
+  ]
+}

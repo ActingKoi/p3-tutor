@@ -1,0 +1,62 @@
+{
+  "id": "0001",
+  "objective": "O1",
+  "title": "Loops and lists",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "What does this code print, in order?\n\nfor i in range(4):\n    print(i)",
+      "options": [
+        {"id": "a", "text": "1 2 3 4"},
+        {"id": "b", "text": "0 1 2 3"},
+        {"id": "c", "text": "0 1 2 3 4"},
+        {"id": "d", "text": "1 2 3"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "What number does this code print?\n\nnums = [3, 7, 2, 8]\ntotal = 0\nfor n in nums:\n    if n > 4:\n        total += n\nprint(total)"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "What happens when this code runs?\n\ncount = 10\nwhile count > 0:\n    print(count)",
+      "options": [
+        {"id": "a", "text": "It prints 10 once, then the loop ends."},
+        {"id": "b", "text": "It prints 10, 9, 8 and so on down to 1."},
+        {"id": "c", "text": "It prints 10 again and again and never stops."},
+        {"id": "d", "text": "It stops with an error before printing anything."}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "What number does this code print?\n\nx = 1\nsteps = 0\nwhile x < 20:\n    x = x * 2\n    steps += 1\nprint(steps)",
+      "unit": "steps"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "What is the last line this code prints?\n\nnames = [\"Ana\", \"Ben\", \"Cal\"]\nfor i in range(len(names)):\n    print(i, names[i])",
+      "options": [
+        {"id": "a", "text": "3 Cal"},
+        {"id": "b", "text": "2 Cal"},
+        {"id": "c", "text": "2 Ben"},
+        {"id": "d", "text": "An IndexError, after printing 2 Cal"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O1",
+      "stem": "A game keeps asking the player for a password until they type \"quest\". Should this use a for loop or a while loop, and why?"
+    }
+  ]
+}

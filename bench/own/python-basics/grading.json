@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submissions": {
+    "s1": [
+      {
+        "id": "q1",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "b (0 1 2 3) is right: range(4) starts at 0 and stops before 4."
+      },
+      {
+        "id": "q2",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "15 is right: only 7 and 8 are greater than 4, and 7 + 8 = 15."
+      },
+      {
+        "id": "q3",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "c is right: nothing in the body changes count, so the condition stays true and the loop never stops."
+      },
+      {
+        "id": "q4",
+        "verdict": "wrong",
+        "misconception": null,
+        "why": "The answer is 5, not 4: after four doublings x is 16, which is still less than 20, so the loop runs a fifth time (x = 32) before it stops. The learner stopped one pass early, an off-by-one slip in tracing the loop rather than a named misconception."
+      },
+      {
+        "id": "q5",
+        "verdict": "wrong",
+        "misconception": "M1",
+        "why": "d is wrong: range(len(names)) is range(3), which gives 0, 1 and 2 and never reaches 3, so there is no IndexError and the last line is 2 Cal. Expecting index 3 is the belief that range(n) includes n (M1)."
+      },
+      {
+        "id": "q6",
+        "verdict": "partial",
+        "misconception": "M5",
+        "why": "The choice is right, a while loop, but the reason is wrong: a while loop is not faster. The reason to use one is that the number of tries is not known ahead of time, so it repeats until the player types quest. The right choice with a wrong reason earns half credit, and the reason shows the belief that while loops are chosen for speed (M5)."
+      }
+    ]
+  }
+}

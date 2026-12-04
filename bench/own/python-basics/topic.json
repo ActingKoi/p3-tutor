@@ -1,0 +1,80 @@
+{
+  "id": "python-basics",
+  "title": "Introduction to Python: loops, lists, dictionaries and sets",
+  "learner_summary": "A first-year engineering student in an introductory Python course (CSCI 128) who can write simple scripts with variables, if statements and print. They have used for and while loops over lists and took a quiz on them, but have not yet worked with dictionaries or sets. They like short explanations with everyday or video game examples.",
+  "minutes": 30,
+  "teach_objective": "O2",
+  "quiz_objective": "O3",
+  "graded_quiz": "0001",
+  "submissions": [
+    "s1"
+  ],
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Use for loops, while loops and range() to go through a list and build a result, and predict what the loop prints."
+    },
+    {
+      "id": "O2",
+      "text": "Store, look up, update and loop over data in a Python dictionary of key-value pairs."
+    },
+    {
+      "id": "O3",
+      "text": "Use a Python set to remove duplicates and test membership, and explain how a set differs from a list."
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2.1",
+      "objective": "O2",
+      "text": "A dictionary maps keys to values, and you look a value up by its key, as in scores[\"alice\"], not by a numeric position."
+    },
+    {
+      "id": "F2.2",
+      "objective": "O2",
+      "text": "Each key in a dictionary is unique: assigning to an existing key, as in d[k] = v, replaces its old value instead of adding a second entry."
+    },
+    {
+      "id": "F2.3",
+      "objective": "O2",
+      "text": "Looking up a key that is not in the dictionary with d[k] raises a KeyError, while d.get(k) returns None (or a default you pass) instead."
+    },
+    {
+      "id": "F2.4",
+      "objective": "O2",
+      "text": "The expression k in d checks the dictionary's keys, not its values."
+    },
+    {
+      "id": "F2.5",
+      "objective": "O2",
+      "text": "A for loop over a dictionary goes through its keys; d.items() gives each key together with its value."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "M1",
+      "text": "range(n) counts from 1 up to and including n.",
+      "correction": "range(n) starts at 0 and stops before n, so range(5) gives 0, 1, 2, 3, 4."
+    },
+    {
+      "id": "M2",
+      "text": "A while loop runs its body a fixed number of times, like a for loop.",
+      "correction": "A while loop repeats as long as its condition is true, so the body must change something the condition checks, or the loop never ends."
+    },
+    {
+      "id": "M3",
+      "text": "Checking value in my_dict looks through the dictionary's values.",
+      "correction": "The in operator on a dictionary checks its keys; to search the values, use value in my_dict.values()."
+    },
+    {
+      "id": "M4",
+      "text": "A set keeps items in the order they were added and can hold the same item more than once, like a list.",
+      "correction": "A set holds each item only once and has no guaranteed order, so it cannot be indexed like a list."
+    },
+    {
+      "id": "M5",
+      "text": "A while loop is chosen over a for loop because it runs faster.",
+      "correction": "Speed is not the reason to choose between them; use a while loop when the number of repetitions is not known ahead of time and the loop should run until a condition changes, and a for loop to go through a known sequence."
+    }
+  ]
+}
