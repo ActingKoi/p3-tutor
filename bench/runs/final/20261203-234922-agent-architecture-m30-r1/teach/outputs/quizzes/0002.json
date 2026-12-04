@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "To cut cost, a teammate changes the agent loop so that each model call sends only the newest message instead of the whole list. What is the most likely result?",
+      "options": [
+        {"id": "a", "text": "Calls get cheaper and answers stay the same, because the model remembers earlier steps"},
+        {"id": "b", "text": "The model loses the earlier steps, because it holds nothing between calls"},
+        {"id": "c", "text": "The model asks the program to resend whatever history it happens to need"},
+        {"id": "d", "text": "Nothing changes, because tokens that were already sent stay in the window"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A makerspace assistant loop starts with 1,500 input tokens, and each tool result adds 700 tokens to the transcript. The model is called four times, resending the whole transcript each time. How many input tokens are sent in total across the four calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student passes laser-cutter training on Tuesday. On Friday, in a brand-new session, the assistant must know this. Which design makes that work?",
+      "options": [
+        {"id": "a", "text": "Keep Tuesday's session open so that its window still holds the training result"},
+        {"id": "b", "text": "Trust the model to have stored Tuesday's result itself when it replied"},
+        {"id": "c", "text": "Store a record in your own storage and load it into Friday's context"},
+        {"id": "d", "text": "Use prompt caching so that Tuesday's tokens are kept for Friday's call"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one or two sentences: why is searching the manuals and loading only a few matching chunks usually better than pasting a whole manual into every request?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "In a retrieval setup over the makerspace manuals, which step is repeated for every student question, rather than done once ahead of time?",
+      "options": [
+        {"id": "a", "text": "Splitting each manual into short chunks"},
+        {"id": "b", "text": "Turning each chunk into a list of numbers"},
+        {"id": "c", "text": "Building the search index over all the chunks"},
+        {"id": "d", "text": "Fetching the best-matching chunks for the question"}
+      ]
+    }
+  ]
+}

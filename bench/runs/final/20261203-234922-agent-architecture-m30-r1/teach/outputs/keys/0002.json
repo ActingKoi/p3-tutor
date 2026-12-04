@@ -1,0 +1,36 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model holds nothing between calls; the program's resent list is its only view of earlier steps, so sending only the newest message removes the history. Choosing a shows the belief that the model remembers its last call; choosing c shows the belief that the model can fetch history on its own."
+    },
+    {
+      "id": "q2",
+      "answer": 10200,
+      "tolerance": 50,
+      "rationale": "Call inputs are 1,500, 2,200, 2,900 and 3,600 tokens, since each call resends everything and each result adds 700: the sum is 10,200. An answer of 3,600 is only the final call's input; 6,000 is 1,500 sent four times."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "Memory between sessions lives in the application: the program stores a record outside the window and loads it into the new context. The old window ends with its session (a), the model stores nothing itself (b), and caching only lowers price within a short window of reuse and does not carry facts across sessions (d)."
+    },
+    {
+      "id": "q4",
+      "answer": "A pasted manual is resent and counted on every call, costing tokens and window room and risking worse recall, while retrieval adds only the few relevant chunks.",
+      "accepted": [
+        "Retrieval adds only the relevant chunks, so each call uses fewer tokens and costs less than resending the whole manual",
+        "The whole manual is resent on every call, which costs more and can hurt accuracy; retrieval loads only what the question needs",
+        "It keeps the context small, so it is cheaper and avoids context rot"
+      ],
+      "rationale": "Full credit needs the reason: the whole manual would be resent and paid for on every call and would fill the window, where recall can degrade. Answers that only say retrieval is better, or that the model cannot read long text, miss the reason."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "Chunking, embedding and building the index are done once ahead of time; only fetching the top-K chunks happens at question time."
+    }
+  ]
+}

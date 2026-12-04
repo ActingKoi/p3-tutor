@@ -1,0 +1,99 @@
+{
+  "duration_api_ms": 10154,
+  "stop_reason": "end_turn",
+  "session_id": "560edec2-6e8f-4298-b20e-b92d4e5f3bf7",
+  "total_cost_usd": 0.0883852,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 16413,
+    "cache_read_input_tokens": 96972,
+    "output_tokens": 1302,
+    "output_tokens_details": {
+      "thinking_tokens": 230
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16413,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 293,
+        "cache_read_input_tokens": 30289,
+        "cache_creation_input_tokens": 486,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 486
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1302,
+      "cacheReadInputTokens": 96972,
+      "cacheCreationInputTokens": 16413,
+      "webSearchRequests": 0,
+      "costUSD": 0.0883852,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 230,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Tool calling is like a manager who is locked in an office and can only pass sticky notes through a slot.\n\nThe manager can't walk to the booking desk, so they write \"Check: is the laser cutter free Friday?\" and slide the note out. A runner (your program) reads it, goes to the booking desk, and slides the answer back in. The manager reads that answer and either writes another note or gives you the final reply.\n\n```\nManager (model) --note--> Runner (program) --> Booking desk (tool)\nManager (model) <--answer-- Runner (program) <-- \"Free 2-4pm\"\n```\n\nThe manager never touches the desk. They only write notes and read replies, and the runner does the actual work.\n\nWhere it breaks down: the manager forgets everything between notes. The runner re-hands them the whole pile of paper each time.\n\nQuick check: in this picture, who actually looks up the calendar, the manager or the runner?",
+  "ttft_ms": 1023,
+  "type": "result",
+  "duration_ms": 10830,
+  "uuid": "09c20265-fcfd-4bf7-afb0-fac229aee78b",
+  "ttft_stream_ms": 618,
+  "time_to_request_ms": 106,
+  "first_content_frame_ms": 619,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, d. What makes it an agent is the structure: the model picks an action, the program runs it, the result comes back, repeat. A longer prompt or bigger model only changes what one call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Yours: a (the calendar entries, read by the model itself). Correct: c, a request naming check_calendar with the laser cutter and tomorrow's date as arguments. The model only writes the request text, for example check_calendar(machine=\"laser cutter\", date=tomorrow), and the program around it runs the tool; like a customer who orders while the waiter fetches the food. Rule: the model asks, the program acts. Reread: the loop sentence in learning-records/0002-the-agent-loop.md (\"it asks for an action, the action is carried out\"); mark the step where the model writes the request and the step where the program runs the tool."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, b. All 40 steps already fit in context, so a bigger window or a firmer prompt will not break a repeating loop. A stopping condition such as a step limit ends the loop and hands the problem back to a person."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Yours: 1 (the model runs the 3 tools itself inside one call). Correct: 4, because 3 tool requests + 1 final answer = 4 model calls, and the program runs the tools between the calls. Like the game: the character asks for an action three times and the engine does each one, so the character speaks four times. Count the model's turns, not the tool runs. Reread: the loop sentence in learning-records/0002-the-agent-loop.md (\"it asks for an action, the action is carried out, the result goes back to the model\"); number each model call and mark which steps the program does."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Yours: 'it sends it back to the model'. Correct: it sends the result back as part of the model's next input and calls the model again, so the model can use it to pick its next step or write the final answer. You have the what, but the answer needs both parts: what happens and why. Template: what does the program do, and so that the model can ___. Reread: the part of the loop sentence in learning-records/0002-the-agent-loop.md that says \"the result goes back to the model, and this repeats\"; mark what the model does with the result."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Yours: the model is sent tool names and descriptions and picks the one that fits (right), plus 'it remembers which tool it picked in earlier sessions' (wrong). Correct: it chooses only from the descriptions it is given. Memory across sessions is not automatic: like a game with no save file, every session starts from zero unless something is saved and given back. How to do that is the upcoming context-and-memory topic. The extra claim cost you full credit. Reread: the tool-calling part of learning-records/0002-the-agent-loop.md (the model is given tools and picks one); cross-session memory comes in the context-and-memory topic."
+    }
+  ],
+  "summary": "Score: 3 of 6 (q1 and q3 correct, q5 and q6 partial, q2 and q4 wrong). You have the loop's shape and when to stop it, and you know the model picks tools from their descriptions. Work on next: who does what in each step; reread the loop sentence in learning-records/0002-the-agent-loop.md (\"it asks for an action, the action is carried out\") and mark who acts at each step. Pattern to watch: on q2 and q4 you gave the model the program's job (M4, it runs the tools itself), and q6 adds a second wrong power (it remembers earlier sessions). Next time, before you answer, ask 'is this the model writing text, or the program doing something?'"
+}

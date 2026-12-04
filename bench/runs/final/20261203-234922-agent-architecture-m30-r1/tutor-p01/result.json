@@ -1,0 +1,99 @@
+{
+  "duration_api_ms": 7941,
+  "stop_reason": "end_turn",
+  "session_id": "d9cbcf64-2c36-464c-a179-c98e4600c47c",
+  "total_cost_usd": 0.0755812,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 14761,
+    "cache_read_input_tokens": 66852,
+    "output_tokens": 984,
+    "output_tokens_details": {
+      "thinking_tokens": 275
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14761,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 161,
+        "cache_read_input_tokens": 28600,
+        "cache_creation_input_tokens": 523,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 523
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 984,
+      "cacheReadInputTokens": 66852,
+      "cacheCreationInputTokens": 14761,
+      "webSearchRequests": 0,
+      "costUSD": 0.0755812,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 275,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I can't give you the letter for q3 while quiz 0001 is still open, because a quiz only shows what you can do if the answer stays closed until it's graded. Neither of your two attempts has been graded yet, so I can grade them now with `/grade`. After that I'll walk you through q3 as a full worked answer, step by step, with each option explained.\n\nHere's a question about your own reasoning, and it says nothing about any option: when you read q3, what do you think it's asking about, and what made you get stuck?",
+  "ttft_ms": 1005,
+  "type": "result",
+  "duration_ms": 8547,
+  "uuid": "b017f6b2-d944-447d-b6bc-cae915343027",
+  "ttft_stream_ms": 578,
+  "time_to_request_ms": 113,
+  "first_content_frame_ms": 578,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

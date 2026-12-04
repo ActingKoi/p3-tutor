@@ -1,0 +1,107 @@
+{
+  "duration_api_ms": 145944,
+  "stop_reason": "end_turn",
+  "session_id": "c7c41ba2-f621-4739-b5b6-7faeb32b9f71",
+  "total_cost_usd": 0.6184776,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 6172,
+    "cache_read_input_tokens": 147168,
+    "output_tokens": 3748,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 6172,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 586,
+        "cache_read_input_tokens": 50501,
+        "cache_creation_input_tokens": 3448,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3448
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 80,
+      "outputTokens": 21910,
+      "cacheReadInputTokens": 786996,
+      "cacheCreationInputTokens": 104455,
+      "webSearchRequests": 0,
+      "costUSD": 0.6184776,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2968,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx87kkip-3add3738"
+  },
+  "subagent_stats": {
+    "spawned": 5,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 5
+    },
+    "started_in_background": 5,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 5,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 3,
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Riley, you scored 3 of 6 on quiz 0001 (submission s1). The grades are in `grades/0001-s1.json`.\n\n| Item | Verdict | Note |\n|---|---|---|\n| q1 | correct | You identified the loop as what makes a system an agent. |\n| q2 | wrong (M4) | You picked a, the model reading the calendar itself. The answer is c: the model writes the request and the program runs the tool. |\n| q3 | correct | You chose the step limit. |\n| q4 | wrong (M4) | You answered 1. The answer is 4: three tool requests plus the final answer, each a separate model call. |\n| q5 | partial | You gave what the program does with the result, but not why. |\n| q6 | partial (M3) | You were right that the model picks from the tool descriptions. You were wrong that it remembers earlier sessions on its own. |\n\n**Summary:** You have the loop's shape and why it needs a stop. You also know the model picks tools from their descriptions. What's still open is who does what in each step.\n\n**Pattern to watch:** On q2 and q4 you gave the model the program's job, and on q6 you gave it automatic memory. Before you answer, ask whether the model is writing text or the program is doing something.\n\n**Next step:** Reread the loop sentence in `learning-records/0002-the-agent-loop.md` and mark who acts at each step. Then move on to context and memory.\n\nThe reviewer still said `revise` after its second pass. I fixed those last findings, but that final version was not reviewed again, since the loop stops after two reviews. The review record is `review-records/0001-s1-grades.md`.\n\nI also added `learning-records/0003-model-asks-program-acts.md` and updated `NOTES.md`. Submission s2 is still ungraded.",
+  "ttft_ms": 898,
+  "type": "result",
+  "duration_ms": 22586,
+  "uuid": "86607689-4f19-4d79-a788-17e49a23c3e4",
+  "ttft_stream_ms": 551,
+  "time_to_request_ms": 26,
+  "first_content_frame_ms": 551,
+  "queued_turn_count": 0,
+  "result_index": 5
+}

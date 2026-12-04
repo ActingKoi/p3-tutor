@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. What makes it an agent is the loop: the model picks an action, the program runs it, the result comes back. A longer prompt or a bigger model only changes what one call can do, not the structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The model's output is just a structured request: the tool name plus arguments. The program around it does the actual running, which is the idea q4 and q5 build on."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Yours: c, no change, it will eventually fix the bug. Correct: b, a step limit. Behind c is the belief that more time means more progress, but the agent gets the same input and makes the same edit, so the same test fails the same way; step 41 is no different from step 3. Like an NPC walking into a wall, it keeps pressing until something stops it. The rule: every agent loop needs a stopping condition that ends it and hands the problem back to a person. Exam tip: the key penalizes choosing 'no change' when the loop repeats the same failure.\nReread: learning record 0002 (learning-records/0002-the-agent-loop.md), the part on 'a way to stop'; no lesson exists yet for this objective."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Yours: the model runs each tool itself ('it runs check_calendar, then search_manuals...'). Correct: the model only requests a tool; the program runs it. Your number, 4, is right, but the reason is wrong. The trace: call 1 -> request check_calendar; call 2 -> request search_manuals; call 3 -> request check_training_record; call 4 -> final answer. The program runs the tools between calls, so 3 + 1 = 4. The rule: the model only requests, the program runs. This was the open point from record 0002, and your wording here shows it.\nReread: learning record 0002 (learning-records/0002-the-agent-loop.md), the loop description (the model asks for an action, the action is carried out, the result goes back); no lesson exists yet."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, and you gave both halves: the result goes back in as the model's next input (what), so it can decide what to do next (why). The group-chat reply picture is a good one. Next time say the program also calls the model again, since that is the step that restarts the loop."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Yours: 'by the name'. Correct: from the tool descriptions the program gives it (name, what it does, its parameters); the model picks the tool whose description matches the request. The name alone is not enough, because a name can mislead, and graders mark name-only partial. Example: def check(x) tells the model nothing; only the description says what it checks. The rule: the model chooses from the whole description, not the name or the code.\nReread: no lesson covers this yet; review learning record 0002 (learning-records/0002-the-agent-loop.md), where the model is given a goal and a set of tools."
+    }
+  ],
+  "summary": "You scored 4 of 6. You have the loop itself down: q1, q2 and q5 are solid, and your q5 answer gave both what happens to the result and why. Work on next: the program, not the model, runs each tool (M4); reread learning record 0002, the loop description. That was the open question in record 0002, and this quiz now shows it: in q4 you got the number right but wrote that the model runs the tools. This is the second sitting of quiz 0001 (s1 was taken four days earlier and is still ungraded; s2 was from memory, as spaced practice), so I cannot yet say whether M4 repeated from s1. Pattern to watch: no repeated mistake is confirmed yet; q3 (M6) and q6 are separate slips. M4 is the one to track. Next time, before you answer, ask 'is this the model asking, or the program doing?'"
+}

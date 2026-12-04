@@ -1,0 +1,107 @@
+{
+  "duration_api_ms": 138840,
+  "stop_reason": "end_turn",
+  "session_id": "1266c379-0d94-4e05-8c06-896cd91449e6",
+  "total_cost_usd": 0.5977988,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 6054,
+    "cache_read_input_tokens": 147739,
+    "output_tokens": 3786,
+    "output_tokens_details": {
+      "thinking_tokens": 39
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 6054,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 627,
+        "cache_read_input_tokens": 50654,
+        "cache_creation_input_tokens": 3445,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3445
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 74,
+      "outputTokens": 21145,
+      "cacheReadInputTokens": 752053,
+      "cacheCreationInputTokens": 100556,
+      "webSearchRequests": 0,
+      "costUSD": 0.5977988,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2413,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx87kh0r-b2c9afb3"
+  },
+  "subagent_stats": {
+    "spawned": 5,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 5
+    },
+    "started_in_background": 5,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 5,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 3,
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Riley scored 4 of 6 on quiz 0001 (s2). The grades are in `grades/0001-s2.json`.\n\n| Item | Verdict | Note |\n|---|---|---|\n| q1 | correct | The loop is what makes an agent. |\n| q2 | correct | The model outputs a request, and the program runs the tool. |\n| q3 | wrong (M6) | Riley chose \"let it run longer\". The answer is a step limit, because the same input gives the same failure. |\n| q4 | partial (M4) | The number 4 is right. The reason, that the model runs each tool, is wrong: the model only requests and the program runs. |\n| q5 | correct | Riley gave both what happens to the result and why. |\n| q6 | partial | \"By the name\" is not enough. The model picks the tool whose description matches the request. |\n\n**Pattern to watch:** no repeated mistake is confirmed yet. The q3 and q6 misses are separate slips. M4 is the one to track, because the earlier learning record left it open and q4 shows it. Before answering, Riley should ask: is this the model asking, or the program doing? s1 is still ungraded, so I can't say whether M4 repeated from it.\n\n**Next step:** reread learning record 0002 (`learning-records/0002-the-agent-loop.md`), the loop description, with the rule \"the model only requests, the program runs\". No lesson exists for this objective yet.\n\nTwo passes of review ran, and both returned \"revise\". The grader applied the fixes after each. I did not run a third review. The unfixed point was an unsupported \"M4 again\" claim in q4, which I reworded myself when writing the final file. Details are in `review-records/0001-s2-grades.md`.\n\nI also added learning record `0003-model-requests-program-runs.md` and updated `NOTES.md`.\n\nDo you want me to grade s1 next, so we can see whether M4 shows up in both attempts?",
+  "ttft_ms": 945,
+  "type": "result",
+  "duration_ms": 22583,
+  "uuid": "05fc6f72-6e13-42fb-9808-feb524a03e98",
+  "ttft_stream_ms": 565,
+  "time_to_request_ms": 51,
+  "first_content_frame_ms": 566,
+  "queued_turn_count": 0,
+  "result_index": 5
+}

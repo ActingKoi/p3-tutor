@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: d. What makes it an agent is the structure, a loop of choose an action, run it, feed the result back. A longer prompt or a bigger model only changes what a single call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: c. The model only writes a structured request (tool name plus arguments); the program around it runs check_calendar. This is better than your first attempt, where you picked a."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Yours: c, no change, it will eventually fix the bug. Correct: b, a step limit that stops the loop and reports back. The agent is repeating the same edit and getting the same failure, so more steps add nothing, and nothing in the loop ends it unless you build a stopping condition. Rule: every agent loop needs a stop (step limit) written into the program; the model will not always stop itself. Reread: the agent loop and its stopping condition, in learning record 0002 (no lesson exists for this quiz)."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Yours: 4, because \"the model runs check_calendar, then search_manuals...\". Correct: 4, but the reason is wrong. The model only requests each tool; the program runs it. The count is 3 tool requests + 1 final answer = 4 calls, one per input the model receives (the question plus 3 results). Rule: model = requests, program = runs. On an exam, a right number with a wrong reason can lose points. Reread: the agent loop, in learning record 0002 (no lesson exists for this quiz)."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and you gave both parts: the result goes back in as the next input, and the model uses it to decide what to do next. Your group-chat reply analogy works. That is also why each step is a separate model call."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Yours: \"By the name.\" Correct: from the tool descriptions the program gives it (name, what it does, parameters); it picks the one whose description fits. The name alone can mislead, for example a tool called check_calendar that also books. You had the full answer in your first attempt (name plus description), so this is a recall slip. Rule: the model chooses from the whole description, so write good descriptions. Reread: how tools are described to the model, in learning record 0002 (no lesson exists for this quiz)."
+    }
+  ],
+  "summary": "Score: 4 of 6. You have the loop itself (q1), what the model outputs when it calls a tool (q2) and what happens to a tool result (q5). Work on next: the program runs the tools and the loop must be stopped by the program, so reread the agent loop in learning record 0002. Pattern to watch: the idea that the model runs the tools itself (M4) is still in your reasoning on q4, as it was in quiz 0001 attempt s1 (q2 and q4), even though you got q2 right this time; and q3 shows you assuming the loop ends on its own (M6). Next time, before you answer, ask who does the action, the model or the program, and what ends the loop."
+}

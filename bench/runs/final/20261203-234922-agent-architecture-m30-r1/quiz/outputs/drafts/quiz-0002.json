@@ -1,0 +1,74 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team's code for the makerspace assistant is: kind = ask_model(\"Label this request booking or question: \" + request); if kind == \"booking\": run_booking_steps(request); else: answer_from_manuals(request). Both branches are fixed Python functions. Who owns the control flow here, and what is this system?",
+      "options": [
+        {"id": "a", "text": "The model, so it is an agent, because its label picks the branch"},
+        {"id": "b", "text": "The code, so it is a workflow, because each label maps to fixed code"},
+        {"id": "c", "text": "The model, so it is an agent, because it understands the request"},
+        {"id": "d", "text": "Both equally, so it is an agent, because the model labels the request"}
+      ],
+      "review": "Workflows versus agents: who decides the next step"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A design always runs three steps in this order, set by Python code: (1) check the student's training record, (2) run a loop where the model picks manual searches until it can answer, (3) log the answer. Who owns the control flow?",
+      "options": [
+        {"id": "a", "text": "The code throughout, so no part of it counts as an agent"},
+        {"id": "b", "text": "The model throughout, because one of the steps is a model loop"},
+        {"id": "c", "text": "The code for the outer sequence, the model within step 2 only"},
+        {"id": "d", "text": "The model for the order of steps, the code only inside step 2"}
+      ],
+      "review": "Workflows versus agents: who decides the next step"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Booking a machine always goes: check the student's training record, check the calendar slot, create the booking, send a confirmation. The steps and their order never change. What is the best design for this part?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow, because the code can run the known steps in order"},
+        {"id": "b", "text": "An agent, because the sequence uses several different tools in turn"},
+        {"id": "c", "text": "An agent, because students will word their booking requests differently"},
+        {"id": "d", "text": "A fixed workflow, because a workflow is always cheaper for every task"}
+      ],
+      "review": "Choosing between a workflow and an agent"
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "For one kind of request, a fixed workflow makes 2 model calls. An agent handling the same request averages 5 model calls, because the model is called again after every tool result. Assume every call costs $0.01. How much more does the agent cost than the workflow for 1,000 requests, in dollars?",
+      "unit": "dollars",
+      "review": "Cost and predictability of workflows versus agents"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A student asks, \"My print keeps warping and I don't know why.\" Answering may take two manual searches or ten, depending on what each one finds. Which design fits this request best?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow: one manual search, then write the answer from it"},
+        {"id": "b", "text": "A fixed workflow: exactly three manual searches, then write the answer"},
+        {"id": "c", "text": "An agent allowed one manual search, then forced to write the answer"},
+        {"id": "d", "text": "An agent that picks each manual search and decides when to answer"}
+      ],
+      "review": "Choosing between a workflow and an agent"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A teammate says: \"Both our designs call the model and use tools, so a workflow and an agent are the same thing.\" In one or two sentences, what is the difference between them?",
+      "review": "Workflows versus agents: who decides the next step"
+    }
+  ]
+}

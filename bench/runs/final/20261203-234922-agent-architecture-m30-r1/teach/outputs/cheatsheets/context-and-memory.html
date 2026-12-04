@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main>
+  <div class="kicker">Cheat sheet &middot; from <a href="../lessons/0001-context-and-memory.html">lesson 1</a></div>
+  <h1>Context and memory in an agent</h1>
+
+  <h2>The four facts</h2>
+  <table>
+    <tr><th>Idea</th><th>Rule</th></tr>
+    <tr><td>Context window</td><td>Everything in one call counts: system prompt, tool definitions, messages, tool results, and the reply. Bigger is a ceiling, not better recall (context rot).</td></tr>
+    <tr><td>Between steps</td><td>The model keeps nothing between calls. The program resends the whole transcript each call, so total input = sum of every call's input.</td></tr>
+    <tr><td>Between sessions</td><td>Memory is a file or database your program writes and reloads. The model only asks. A new session starts empty except what you load.</td></tr>
+    <tr><td>Long manuals</td><td>Retrieve, don't paste: chunk and embed once, then fetch the top-K chunks on each question through a tool.</td></tr>
+  </table>
+
+  <h2>Trace template for any loop</h2>
+  <ol>
+    <li>What is in <code>messages</code> at this call?</li>
+    <li>What was just appended?</li>
+    <li>Who ran it: the model (asked) or the program (ran)?</li>
+  </ol>
+  <pre><code>call 1 input = opening context + question          (e.g. 2,000)
+call 2 input = call 1 input + request 1 + result 1 (e.g. 3,000)
+call 3 input = call 2 input + request 2 + result 2 (e.g. 4,000)
+total input  = 2,000 + 3,000 + 4,000 = 9,000</code></pre>
+
+  <h2>Caching (cost detail)</h2>
+  <ul>
+    <li>Read about 0.1x base input price, 5-minute write about 1.25x (docs' pricing; check your model).</li>
+    <li>Needs an identical prefix: tools, then system prompt, then messages. Stable text first, changing text last.</li>
+    <li>Cached tokens still fill the window.</li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ul>
+    <li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a></li>
+    <li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Understanding the context window</a></li>
+    <li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Prompt caching</a></li>
+    <li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Memory tool</a></li>
+    <li><a href="https://www.anthropic.com/news/contextual-retrieval">Contextual Retrieval</a></li>
+  </ul>
+</main>
+</body>
+</html>

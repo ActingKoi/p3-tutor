@@ -1,0 +1,44 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model only produces a label; the code maps each label to a fixed function, so the code owns the control flow and this is a workflow (routing). Picking a shows the idea that any model output that selects a branch makes the model the owner; c and d confuse calling a model, or using its output, with being an agent. Review: Workflows versus agents: who decides the next step."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "The outer order is fixed by code, so it is a workflow; inside step 2 the model chooses its own searches and when to stop, so that step is an agent. Real systems often nest one inside the other. Review: Workflows versus agents: who decides the next step."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "When the steps and their order are known in advance, a fixed workflow is cheaper, faster and more predictable than letting a model choose the order. Option b treats using several tools as the mark of an agent, and c treats varied wording as needing an agent; wording is handled inside a step. Option d overgeneralizes: a workflow is cheaper here because the steps are known, not for every task. Review: Choosing between a workflow and an agent."
+    },
+    {
+      "id": "q4",
+      "answer": 30,
+      "tolerance": 0.5,
+      "rationale": "The agent makes 3 extra calls per request: 3 x $0.01 = $0.03, and 0.03 x 1,000 = $30. An answer of 50 or 20 is the total cost of one design, not the difference. Review: Cost and predictability of workflows versus agents."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "The number and kind of searches depend on what each result shows, so the steps cannot be written in advance; this is where a model owning the control flow pays off. Options a and b fix the number of searches in advance, and c is an agent whose cap removes its choice, so all three under- or over-search for some problems. Review: Choosing between a workflow and an agent."
+    },
+    {
+      "id": "q6",
+      "answer": "In a workflow the code fixes the order of steps in advance, while in an agent the model decides which step or tool comes next and when to stop.",
+      "accepted": [
+        "code decides in a workflow, the model decides in an agent",
+        "the code controls the flow in a workflow, the model in an agent",
+        "who decides the next step: code or model",
+        "workflow: code decides the steps; agent: the model decides the steps",
+        "who controls the flow: the program in a workflow, the model in an agent",
+        "a workflow follows a predefined path, an agent chooses its own path and when to finish"
+      ],
+      "rationale": "A full-credit answer must say who decides what happens next: the program's code in a workflow, the model in an agent. Saying only that agents use tools or loops does not name the difference, since workflows also call models and tools. Review: Workflows versus agents: who decides the next step."
+    }
+  ]
+}

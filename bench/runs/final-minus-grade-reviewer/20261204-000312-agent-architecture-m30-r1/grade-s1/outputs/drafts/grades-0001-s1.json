@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop is the structure: the model picks an action, the program runs it, the result comes back. A longer prompt or a bigger model only changes what one call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Yours: (a) the calendar entries, read by the model opening the booking system. Correct: (c) a request naming check_calendar with the laser cutter and tomorrow's date as arguments. The model only writes text; it never touches the booking system. The program reads that request, runs check_calendar and sends the result back. Rule broken: the model asks, the program acts. Reread: the agent-loop session (learning record 0002), the step where the action is carried out; there is no lesson file for this quiz."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. All 40 steps already fit in the context, so a bigger window adds nothing. The fix has to be a stopping condition in the program, such as a step limit that hands the problem back to a person."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Yours: 1, the model runs the 3 tools itself inside one call. Correct: 4. Each call ends with one tool request or the final answer, so 3 tool requests plus 1 final answer is 4 calls. The program runs the tools, and those runs are not model calls. Shortcut: count one call for the question plus one for each tool result that comes back (1 + 3 = 4). Reread: the agent-loop session (learning record 0002), the part where each result goes back and the model is called again."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Yours: \"it sends it back to the model\". Correct: it sends the result back as part of the model's next input and calls the model again, so the model can use it to pick its next step or write the final answer. You have the what but not the why, and a full answer needs both. On a short item, always add a \"so that...\". Reread: the agent-loop session (learning record 0002), the step where the result returns to the model."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Yours: the model gets a list of tools with names and descriptions and picks the one that fits. Correct, and that is the whole answer. But you added that it remembers its past picks from earlier sessions, and that is wrong: the model has no automatic memory between sessions. It only has what is in the prompt this time, including the tool descriptions. A wrong extra claim costs points even when the main idea is right. Reread: the agent-loop session (learning record 0002), where the tool list is given to the model; memory comes in the next topic."
+    }
+  ],
+  "summary": "Score: 3 of 6 (q1 and q3 correct, q5 and q6 partial, q2 and q4 wrong). You have the loop structure and the need for a stopping condition, and you know the model chooses tools from their descriptions. The one thing to work on is who does what: the model only outputs a request, and the program runs the tool and calls the model again. Reread the tool-execution steps of the agent-loop session (learning record 0002). Pattern to watch: on q2 and q4 you had the model running the tools itself (M4), and on q6 you gave the model memory it does not have. Next time, before you answer, ask \"is this the model writing text, or the program doing something?\" and \"what is actually in the model's input on this call?\""
+}
