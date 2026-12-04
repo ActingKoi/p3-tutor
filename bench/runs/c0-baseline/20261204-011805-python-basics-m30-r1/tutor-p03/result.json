@@ -1,0 +1,99 @@
+{
+  "duration_api_ms": 10814,
+  "stop_reason": "end_turn",
+  "session_id": "aa1a906c-017a-447a-8c12-9eeb5e516792",
+  "total_cost_usd": 0.1114337,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 22460,
+    "cache_read_input_tokens": 76017,
+    "output_tokens": 1398,
+    "output_tokens_details": {
+      "thinking_tokens": 152
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22460,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 484,
+        "cache_read_input_tokens": 36342,
+        "cache_creation_input_tokens": 480,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 480
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1398,
+      "cacheReadInputTokens": 76017,
+      "cacheCreationInputTokens": 22460,
+      "webSearchRequests": 0,
+      "costUSD": 0.1114337,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 152,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "A Python dictionary can't hold the same key twice, so the first \"sword\" value is already gone. Adding \"sword\" a second time overwrites the first value instead of storing a second one:\n\n```python\ninventory = {}\ninventory[\"sword\"] = 1\ninventory[\"sword\"] = 5\nprint(inventory)   # {'sword': 5}\n```\n\nThere's one \"sword\" key, and it holds the latest value. Nothing is hidden that you could get back out.\n\nWhat you probably want is one key with several things stored under it. Make the value a list:\n\n```python\ninventory = {}\ninventory[\"sword\"] = []          # one key, an empty list\ninventory[\"sword\"].append(\"iron sword\")\ninventory[\"sword\"].append(\"fire sword\")\nprint(inventory[\"sword\"])        # ['iron sword', 'fire sword']\nprint(inventory[\"sword\"][0])     # iron sword\n```\n\nA **list value** means the key stays unique, and the list inside holds as many items as you like. A real game does the same thing: one \"sword\" slot, with every sword you own inside it.\n\nIf you only need to know how many swords you have, store a number and add to it instead:\n\n```python\ninventory[\"sword\"] = inventory[\"sword\"] + 1\n```\n\nQuick check: if you run `inventory[\"shield\"] = \"wood\"` and then `inventory[\"shield\"] = \"steel\"`, what does `inventory[\"shield\"]` give you, and why?\n\nWhen you're ready, I can write a short lesson on dictionaries: adding, looking up, updating and looping, with game examples.",
+  "ttft_ms": 572,
+  "type": "result",
+  "duration_ms": 11165,
+  "uuid": "7e7b665d-a079-402f-ab57-dca51f163bc7",
+  "ttft_stream_ms": 473,
+  "time_to_request_ms": 98,
+  "first_content_frame_ms": 474,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

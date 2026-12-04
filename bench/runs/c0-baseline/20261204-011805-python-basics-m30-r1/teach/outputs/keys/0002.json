@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "\"Ben\" is not a key and no fallback is given, so .get() returns None without an error. Answering 0 assumes a default of zero that was never passed; KeyError is what bracket lookup would do, not .get()."
+    },
+    {
+      "id": "q2",
+      "answer": 53,
+      "tolerance": 0,
+      "rationale": "orc becomes 30 - 12 = 18, imp is added with 25, bat stays 10, so the values are 18 + 10 + 25 = 53. Answering 40 ignores the update and the new key; 35 ignores only the new key."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "The in operator tests keys, not values. 9 is a value, and the keys are \"gem\" and \"coin\", so the result is False. Answering True treats in as a search of the values, as for a list."
+    },
+    {
+      "id": "q4",
+      "answer": 3,
+      "tolerance": 0,
+      "rationale": "Each pass adds 1 to the count for that letter, starting from 0 for a new one: a appears at the first, third and fifth positions, so seen[\"a\"] is 3."
+    },
+    {
+      "id": "q5",
+      "answer": "+= must first look up the current value of \"gem\", and a missing key raises a KeyError.",
+      "accepted": [
+        "the key doesn't exist so reading its value raises a KeyError",
+        "because gem is not a key yet, so it cannot read the old value to add to",
+        "KeyError: it looks up bag[\"gem\"] first, which isn't there"
+      ],
+      "rationale": "x += 1 means x = x + 1, so the right side looks up the existing value first. With no \"gem\" key that lookup is a KeyError. A fix is bag[\"gem\"] = bag.get(\"gem\", 0) + 1. Saying += starts a missing key at 0 is wrong."
+    }
+  ]
+}

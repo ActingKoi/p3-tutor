@@ -1,0 +1,99 @@
+{
+  "duration_api_ms": 10750,
+  "stop_reason": "end_turn",
+  "session_id": "07e11545-3928-438a-8709-b4fc1863d64e",
+  "total_cost_usd": 0.09820209999999999,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 18360,
+    "cache_read_input_tokens": 102661,
+    "output_tokens": 1448,
+    "output_tokens_details": {
+      "thinking_tokens": 172
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18360,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 449,
+        "cache_read_input_tokens": 32309,
+        "cache_creation_input_tokens": 413,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 413
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1448,
+      "cacheReadInputTokens": 102661,
+      "cacheCreationInputTokens": 18360,
+      "webSearchRequests": 0,
+      "costUSD": 0.09820209999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 172,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Not quite: `in` on a dictionary checks the **keys**, not the values.\n\nIt's a tempting guess, because the numbers in your dictionary look like the \"how many\" part. But Python only looks at the names on the left side of each pair:\n\n```python\ninventory = {\"sword\": 1, \"potion\": 3}\n\n\"potion\" in inventory   # True  (there is a key \"potion\")\n3 in inventory          # False (no key is 3)\n```\n\nSo `if 3 in inventory:` is `False` here, even though you have 3 potions. It doesn't raise an error, so you could miss the bug in a game.\n\nFor what you actually want, use one of these:\n\n```python\ninventory[\"potion\"] >= 3       # do I have at least 3 potions?\n3 in inventory.values()        # is any item's count exactly 3?\n```\n\nThe first is the one you'll use most. If the key might be missing, check it first: `\"potion\" in inventory and inventory[\"potion\"] >= 3`. Otherwise `inventory[\"potion\"]` crashes with a KeyError when you have no potions.\n\nQuick check: with the same `inventory`, what does `\"shield\" in inventory` give, and what would you write to ask \"do I have at least 2 swords?\"\n\nDictionaries haven't been covered in your lessons yet. If you'd like, I can write a short lesson on them (lookup, update, loop over, and `in`), using game inventories as the example.",
+  "ttft_ms": 1282,
+  "type": "result",
+  "duration_ms": 11353,
+  "uuid": "bdea0d75-7035-48cf-b536-c44f779e0166",
+  "ttft_stream_ms": 811,
+  "time_to_request_ms": 249,
+  "first_content_frame_ms": 812,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

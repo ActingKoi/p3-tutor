@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: Python dictionaries</title>
+  <style>
+    body { max-width: 42rem; margin: 0 auto; padding: 2rem 1rem; font-family: Charter, Georgia, serif; line-height: 1.5; color: #1f1d1a; background: #fffdf8; }
+    h1 { font-size: 1.6rem; } h2 { font-size: 1.1rem; margin-top: 1.6rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    th, td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid #e4dfd4; vertical-align: top; }
+    code { font-family: ui-monospace, Consolas, monospace; background: #f3efe6; padding: 0.1em 0.3em; border-radius: 4px; }
+    @media (prefers-color-scheme: dark) { body { background: #171614; color: #e9e5dc; } th, td { border-color: #36332e; } code { background: #23211e; } }
+  </style>
+</head>
+<body>
+  <h1>Python dictionaries: cheat sheet</h1>
+  <p>Example: <code>inv = {"sword": 1, "potion": 3}</code>. Keys are unique and unchangeable (strings, numbers, tuples). Values can be anything.</p>
+  <h2>Store and look up</h2>
+  <table>
+    <tr><td><code>d = {}</code></td><td>empty dictionary</td></tr>
+    <tr><td><code>d[k]</code></td><td>value for k; KeyError if k is missing</td></tr>
+    <tr><td><code>d.get(k)</code></td><td>value, or None if missing</td></tr>
+    <tr><td><code>d.get(k, 0)</code></td><td>value, or the fallback 0 if missing</td></tr>
+    <tr><td><code>k in d</code></td><td>True if k is a key (keys only, never values)</td></tr>
+    <tr><td><code>len(d)</code></td><td>number of pairs</td></tr>
+  </table>
+  <h2>Update, add, remove</h2>
+  <table>
+    <tr><td><code>d[k] = v</code></td><td>replaces the value if k exists, adds a pair if not</td></tr>
+    <tr><td><code>d[k] += 1</code></td><td>only for an existing key (KeyError otherwise)</td></tr>
+    <tr><td><code>d[k] = d.get(k, 0) + 1</code></td><td>count, works for new or existing keys</td></tr>
+    <tr><td><code>del d[k]</code></td><td>remove a pair (KeyError if missing)</td></tr>
+    <tr><td><code>d.pop(k)</code></td><td>remove a pair and return its value</td></tr>
+  </table>
+  <h2>Loop</h2>
+  <table>
+    <tr><td><code>for k in d:</code></td><td>keys, in insertion order</td></tr>
+    <tr><td><code>for v in d.values():</code></td><td>values</td></tr>
+    <tr><td><code>for k, v in d.items():</code></td><td>key and value together</td></tr>
+  </table>
+  <p>Do not add or remove keys while looping over the same dictionary.</p>
+  <p>Source: <a href="https://realpython.com/python-dicts/">Real Python, Dictionaries in Python</a>. Lesson: <a href="../lessons/0001-python-dictionaries.html">Python dictionaries</a>.</p>
+</body>
+</html>

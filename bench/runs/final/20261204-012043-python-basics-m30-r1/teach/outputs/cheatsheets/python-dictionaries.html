@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: Python dictionaries</title>
+  <style>
+    :root { --bg: #fffdf8; --text: #1f1d1a; --rule: #e4dfd4; --accent: #9a4517; --code-bg: #f3efe6; --warn: #8c2f39; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #171614; --text: #e9e5dc; --rule: #36332e; --accent: #eaa77a; --code-bg: #23211e; --warn: #f0a3ac; } }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: Georgia, serif; line-height: 1.45; }
+    main { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem; }
+    h1 { font-size: 1.5rem; margin: 0 0 0.25rem; }
+    h2 { font-size: 1.05rem; margin: 1.2rem 0 0.4rem; color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 0.3rem 0.5rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+    code, pre { font-family: ui-monospace, Consolas, monospace; font-size: 0.85em; background: var(--code-bg); }
+    pre { padding: 0.6rem; overflow-x: auto; }
+    .warn { color: var(--warn); }
+    @media print { html { font-size: 10.5pt; } main { max-width: none; padding: 0; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Python dictionaries</h1>
+  <p>Objective O2. A dictionary stores <code>key: value</code> pairs; you find things by key, never by position. Full lesson: <a href="../lessons/0001-python-dictionaries.html">lesson 1</a>.</p>
+
+  <h2>Most likely on a quiz: what each line does</h2>
+  <table>
+    <tr><th>Code</th><th>Result</th></tr>
+    <tr><td><code>d = {"sword": 1, "potion": 3}</code></td><td>make a dictionary; <code>{}</code> is empty</td></tr>
+    <tr><td><code>d["potion"]</code></td><td>3; <span class="warn">KeyError if the key is missing</span></td></tr>
+    <tr><td><code>d[0]</code></td><td><span class="warn">KeyError</span>: 0 is looked up as a key, not a position</td></tr>
+    <tr><td><code>"bow" in d</code></td><td>True or False; checks <strong>keys only</strong> (<code>3 in d</code> is False)</td></tr>
+    <tr><td><code>d.get("bow", 0)</code></td><td>0 if missing, never a KeyError, does not change d</td></tr>
+    <tr><td><code>d.get("bow")</code></td><td>None if missing</td></tr>
+    <tr><td><code>d["potion"] = 2</code></td><td>update (key exists) or add (key is new): no error either way</td></tr>
+    <tr><td><code>del d["sword"]</code></td><td>remove the pair; <span class="warn">KeyError if missing</span></td></tr>
+    <tr><td><code>len(d)</code></td><td>number of pairs</td></tr>
+  </table>
+
+  <h2>Loops</h2>
+<pre><code>for k in d:                 # k is a KEY
+for v in d.values():        # v is a value
+for k, v in d.items():      # both: k is the key, v is the value</code></pre>
+  <p>Order is insertion order (guaranteed from Python 3.7), not sorted. Updating an existing key does not move it; a new key goes last.</p>
+
+  <h2>Mistakes to catch in yourself</h2>
+  <ul>
+    <li>Square brackets crash on a missing key; only <code>get</code> returns None or a default.</li>
+    <li><code>in</code> and <code>for x in d</code> use keys, not values.</li>
+    <li>A list cannot be a key; strings and numbers can.</li>
+    <li>Update pattern: <code>d[k] = d[k] - 1</code> (read, change, store back).</li>
+  </ul>
+  <p>Source: <a href="https://docs.python.org/3/tutorial/datastructures.html">Python tutorial, 5.5 Dictionaries</a>.</p>
+</main>
+</body>
+</html>

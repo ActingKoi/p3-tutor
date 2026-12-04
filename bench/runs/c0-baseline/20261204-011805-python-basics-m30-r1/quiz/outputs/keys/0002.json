@@ -1,0 +1,52 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": 3,
+      "tolerance": 0,
+      "rationale": "set(names) keeps each distinct name once: Ana, Ben and Cal, so len is 3. Answering 6 is the length of the original list, which shows the learner thinks set() leaves the duplicates in (M6)."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "Adding a value that is already in a set changes nothing, because a set stores each value once, so found still has sword and shield: 2 items. Answering 3 expects add to store a repeat (M6); a repeat is not an error (d).",
+      "distractors": {
+        "a": "M6"
+      }
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "A set has no positions, so items[0] raises a TypeError (sets do not support indexing). Expecting the first item written (b) or the first one stored (c) treats a set as an ordered sequence like a list (M7). Option d confuses the index with the printed value.",
+      "distractors": {
+        "b": "M7",
+        "c": "M7"
+      }
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "set(visited) builds a set with 3, 5 and 9, each once. sorted(visited) only reorders and keeps every repeat (a); remove(3) deletes just the first 3 and leaves the second 3 and both 5s (c); count(3) returns the number 2, not a collection (d). Choosing a or c shows the learner does not see that a set is what drops repeats (M6).",
+      "distractors": {
+        "a": "M6",
+        "c": "M6"
+      }
+    },
+    {
+      "id": "q5",
+      "answer": "set",
+      "accepted": ["a set", "sets", "set."],
+      "rationale": "Checking in on a set is fast however many items it holds, because Python looks the value up directly; on a list it compares against items one by one, which gets slow at 50,000 items. Order does not matter here, so nothing is lost by using a set. An answer of list is wrong (M8)."
+    },
+    {
+      "id": "q6",
+      "answer": "d",
+      "rationale": "A set stores each value once and has no positions or order to index by; a list can hold repeats and is read by position. Option a swaps the two (M6), b gives lists' indexing to sets (M7), and c is false: sets can hold strings and other values too.",
+      "distractors": {
+        "a": "M6",
+        "b": "M7"
+      }
+    }
+  ]
+}

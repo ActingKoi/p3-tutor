@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O2">
+  <title>Python dictionaries: store, look up, update and loop over game data</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --warn: #8c2f39; --warn-soft: #f9eaec;
+      --ok: #2f6b3a; --ok-soft: #e7f2e9; --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e;
+        --accent: #eaa77a; --accent-soft: #2c231d; --warn: #f0a3ac; --warn-soft: #2f1f22;
+        --ok: #9fd3a8; --ok-soft: #1c2a1f; --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing { font-family: var(--sans); }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) { html { font-size: 17px; } h1 { font-size: 1.75rem; } main { padding-top: 2rem; } }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 1 &middot; 30 minutes</div>
+    <h1>Python dictionaries: store, look up, update and loop over game data</h1>
+    <p class="lead">By the end of this lesson you can build an inventory for a game in a dictionary, look items up, change their counts, and print a report by looping over it, tracing each step without running the code.</p>
+    <div class="meta">
+      <span>Objective O2: store, look up, update and loop over data in a dictionary</span>
+      <span>About 30 minutes</span>
+      <span>Builds on your work with for loops and lists</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>CSCI 128 quizzes ask you to trace dictionary code, and a game needs somewhere to keep its inventory, its scores and its settings. A dictionary is that place. Everything here is a skill you will reuse in your own game.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#store">Why a dictionary, and how to store data</a></li>
+      <li><a href="#lookup">Looking up a value</a></li>
+      <li><a href="#update">Updating, adding and removing</a></li>
+      <li><a href="#loop">Looping over a dictionary</a></li>
+      <li><a href="#practice">Worked example and practice</a></li>
+      <li><a href="#choose">When to reach for a dictionary</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">2 min</span></h2>
+    <p>Two quick recall questions on loops and lists, which you already know. Answer in your head first, then check.</p>
+    <div class="check">
+      <span class="label">Recall 1</span>
+      <p>What does <code>for i in range(3): print(i)</code> print?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>It prints 0, 1 and 2, each on its own line. <code>range(3)</code> starts at 0 and stops before 3. Keep this "stops before" habit in mind, because today you will loop without numbers at all.</p>
+      </details>
+    </div>
+    <div class="check">
+      <span class="label">Recall 2</span>
+      <p>With <code>names = ["Ana", "Ben", "Cal"]</code>, how do you get <code>"Ben"</code>, and what is the problem if you want to find Cal's position without already knowing it?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p><code>names[1]</code> gives <code>"Ben"</code>, because indexes start at 0. To find a position you must already know the number, or search the list. That is the weakness dictionaries fix: you ask for an item by its name, not by its position.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="store">
+    <h2>Why a dictionary, and how to store data <span class="section-time">6 min</span></h2>
+
+    <p>Imagine a game inventory stored in two lists:</p>
+<pre><code>items  = ["sword", "potion", "arrow"]
+counts = [1, 3, 20]</code></pre>
+    <p>To find how many potions you have, you must first find where <code>"potion"</code> sits (position 1), then read <code>counts[1]</code>. If someone sorts one list and not the other, every answer is wrong. It would be nicer to say "give me the count for potion" directly.</p>
+
+    <p>A <dfn>dictionary</dfn> does exactly that. It is a collection of <dfn>key-value pairs</dfn>: each <dfn>key</dfn> is a label you look things up by, and each <dfn>value</dfn> is the data stored under that label. A dictionary is also called a <code>dict</code> in code. Python's own documentation describes it as a set of key-value pairs where the keys are unique (<a href="https://legacy.python.org/doc/1.5/tut/node35.html">Python tutorial, dictionaries</a>).</p>
+
+<pre><code>inventory = {"sword": 1, "potion": 3, "arrow": 20}</code></pre>
+
+    <p>Read this line left to right. Curly braces <code>{ }</code> wrap the whole dictionary. Each pair is <code>key: value</code>, and pairs are separated by commas. Here the keys are the strings <code>"sword"</code>, <code>"potion"</code> and <code>"arrow"</code>, and the values are the numbers 1, 3 and 20.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 230" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">A list is looked up by position; a dictionary is looked up by key</title>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="20" y="50" width="80" height="40"/><rect x="100" y="50" width="80" height="40"/><rect x="180" y="50" width="80" height="40"/>
+          <rect x="350" y="50" width="130" height="40"/><rect x="480" y="50" width="60" height="40"/>
+          <rect x="350" y="100" width="130" height="40"/><rect x="480" y="100" width="60" height="40"/>
+          <rect x="350" y="150" width="130" height="40"/><rect x="480" y="150" width="60" height="40"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="140" y="28" style="font-weight:600">list</text>
+          <text x="445" y="28" style="font-weight:600">dictionary</text>
+          <text x="60" y="76">sword</text><text x="140" y="76">potion</text><text x="220" y="76">arrow</text>
+          <text x="60" y="118">0</text><text x="140" y="118">1</text><text x="220" y="118">2</text>
+          <text x="415" y="76" style="fill: var(--accent)">"sword"</text><text x="510" y="76">1</text>
+          <text x="415" y="126" style="fill: var(--accent)">"potion"</text><text x="510" y="126">3</text>
+          <text x="415" y="176" style="fill: var(--accent)">"arrow"</text><text x="510" y="176">20</text>
+          <text x="60" y="210" font-size="16">find by position</text>
+          <text x="445" y="215" font-size="16">find by key</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. A list's items are reached by a number (below each box). A dictionary's values are reached by a key (in colour), which can be a word that means something.</figcaption>
+    </figure>
+
+    <h3>Rules for keys</h3>
+    <ul>
+      <li>Keys are <strong>unique</strong>. If you write the same key twice, the second value replaces the first.</li>
+      <li>Keys must be an <strong>unchangeable</strong> type, such as a string, a number or a tuple. A list cannot be a key, because it can be changed in place (<a href="https://realpython.com/python-dicts/">Real Python, Dictionaries in Python</a>).</li>
+      <li>Values can be anything, including lists and other dictionaries.</li>
+    </ul>
+
+    <p>Since Python 3.7, a dictionary also keeps its pairs in the order you inserted them, so a loop over it visits them in that order (<a href="https://realpython.com/python-dicts/">Real Python</a>).</p>
+
+    <p>You can build a dictionary empty and fill it later, which is how a game starts a new save file:</p>
+<pre><code>scores = {}              # an empty dictionary
+scores["Ana"] = 120      # store a pair
+scores["Ben"] = 95</code></pre>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Which line is a valid dictionary holding a hero's stats?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Square brackets make a list, and a list has no key: value pairs.">stats = ["hp": 50, "mana": 20]</button></li>
+        <li><button type="button" data-correct="false" data-why="Without colons Python sees a set of values, not pairs with labels.">stats = {"hp", 50, "mana", 20}</button></li>
+        <li><button type="button" data-correct="true" data-why="Curly braces, each key then a colon then its value, pairs separated by commas.">stats = {"hp": 50, "mana": 20}</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The third one. A dictionary needs curly braces and <code>key: value</code> pairs separated by commas.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="lookup">
+    <h2>Looking up a value <span class="section-time">5 min</span></h2>
+
+    <p>To look up a value, put its key in square brackets after the dictionary's name. This is the same bracket shape as list indexing, but you give a key, not a position.</p>
+<pre><code>inventory = {"sword": 1, "potion": 3, "arrow": 20}
+print(inventory["potion"])    # 3
+print(inventory["arrow"])     # 20</code></pre>
+
+    <p>What if the key is not there? Python stops with a <dfn>KeyError</dfn>, the error raised when you ask for a key the dictionary does not have (<a href="https://realpython.com/python-keyerror/">Real Python, KeyError</a>).</p>
+<pre><code>print(inventory["shield"])    # KeyError: 'shield'</code></pre>
+
+    <p>There are two safe ways to ask about a key that may be missing.</p>
+    <p><strong>Way 1: test with <code>in</code>.</strong> The expression <code>"shield" in inventory</code> is <code>True</code> or <code>False</code>. It checks keys only, never values.</p>
+<pre><code>if "shield" in inventory:
+    print("You have a shield")
+else:
+    print("No shield")</code></pre>
+
+    <p><strong>Way 2: use <code>.get()</code>.</strong> <code>inventory.get("shield")</code> gives back the value if the key exists, and <code>None</code> (Python's "nothing here") if it does not. You can pass a second argument as the fallback (<a href="https://pythondiscord.com/pages/tags/dict-get">Python Discord, dict.get</a>).</p>
+<pre><code>print(inventory.get("shield"))       # None
+print(inventory.get("shield", 0))    # 0
+print(inventory.get("potion", 0))    # 3</code></pre>
+    <p>The fallback of <code>0</code> is handy in a game: "how many shields?" gives 0 when you have none, with no crash.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>It is tempting to think <code>in</code> looks at values, as it does for a list: <code>3 in inventory</code> feels like "do I have a 3?". It does not. For a dictionary, <code>in</code> tests the <strong>keys</strong>. With the inventory above, <code>"potion" in inventory</code> is <code>True</code>, but <code>3 in inventory</code> is <code>False</code>, because no key is 3.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>With <code>inventory = {"sword": 1, "potion": 3, "arrow": 20}</code>, what does <code>print(inventory.get("bomb", 5))</code> print?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="That would happen with inventory[&quot;bomb&quot;]. With .get() a missing key never raises an error.">A KeyError stops the program</button></li>
+        <li><button type="button" data-correct="false" data-why="None is what .get() returns when you give no fallback. Here you gave one.">It prints None for the bomb</button></li>
+        <li><button type="button" data-correct="true" data-why="'bomb' is not a key, so .get() returns the fallback you supplied, 5. The dictionary itself is not changed.">It prints 5 as the fallback</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>It prints 5. The key <code>"bomb"</code> is missing, so <code>.get()</code> hands back the fallback. The dictionary is not changed.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="update">
+    <h2>Updating, adding and removing <span class="section-time">6 min</span></h2>
+
+    <p>Storing and updating use the same line. Put the key in brackets on the left of <code>=</code>:</p>
+<pre><code>inventory["potion"] = 2       # key exists: the value is replaced
+inventory["shield"] = 1       # key is new: a new pair is added</code></pre>
+    <p>Python checks whether the key exists. If it does, the old value is replaced. If not, a new pair is added. You never need to say which one you mean.</p>
+
+    <p>Games change counts all the time, so you will often compute the new value from the old one:</p>
+<pre><code>inventory["arrow"] = inventory["arrow"] - 1
+inventory["arrow"] -= 1       # same thing, shorter</code></pre>
+    <p>The right side looks up the current value first, then the result is stored back under the same key. This is the same idea as <code>total += n</code> from your loop work.</p>
+
+    <p>To remove a pair, use <code>del</code>, or <code>.pop(key)</code>, which removes the pair and hands you its value:</p>
+<pre><code>del inventory["sword"]
+used = inventory.pop("potion")    # used is now the potion count</code></pre>
+    <p>Both raise a KeyError if the key is missing, so check with <code>in</code> first if you are unsure.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>A natural thought is that you must add to a key before you can change it, or that <code>+=</code> on a new key will start from zero. It will not. <code>inventory["gem"] += 1</code> on a missing key is a KeyError, because the right side has to look up <code>"gem"</code> first. Either add it with <code>inventory["gem"] = 1</code>, or use <code>.get</code>:</p>
+<pre><code>inventory["gem"] = inventory.get("gem", 0) + 1</code></pre>
+      <p>This one line works whether or not <code>"gem"</code> exists yet. It is the standard way to count things.</p>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 640 200" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">The inventory before and after three updates</title>
+        <defs>
+          <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="20" y="30" width="230" height="140" rx="8"/>
+          <rect x="390" y="30" width="230" height="140" rx="8"/>
+          <line x1="256" y1="100" x2="384" y2="100" marker-end="url(#arrow2)"/>
+        </g>
+        <g fill="currentColor" font-family="ui-monospace, Consolas, monospace" font-size="18">
+          <text x="36" y="62">"sword": 1</text>
+          <text x="36" y="94">"potion": 3</text>
+          <text x="36" y="126">"arrow": 20</text>
+          <text x="406" y="62" style="fill: var(--warn)">"sword" removed</text>
+          <text x="406" y="94" style="fill: var(--accent)">"potion": 2</text>
+          <text x="406" y="126" style="fill: var(--accent)">"arrow": 19</text>
+          <text x="406" y="158" style="fill: var(--accent)">"shield": 1</text>
+        </g>
+        <text x="320" y="88" font-family="system-ui, sans-serif" font-size="16" text-anchor="middle" fill="currentColor">3 updates</text>
+      </svg>
+      <figcaption>Figure 2. Changing an existing key replaces its value, a new key adds a pair, and <code>del</code> removes one.</figcaption>
+    </figure>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>After <code>gold = {"coins": 10}</code> and then <code>gold["coins"] = gold["coins"] + 5</code>, what is <code>gold</code>?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="That keeps the old value. Assigning to an existing key replaces its value.">{"coins": 10}, unchanged still</button></li>
+        <li><button type="button" data-correct="false" data-why="A dictionary holds one value per key. The assignment replaces the 10; it does not add a second coins entry.">{"coins": 10, "coins": 15}</button></li>
+        <li><button type="button" data-correct="true" data-why="The right side reads 10 and adds 5, and the result 15 is stored back under the same key.">{"coins": 15}, one pair</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p><code>{"coins": 15}</code>. Keys are unique, so the old value is replaced by the new one.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="loop">
+    <h2>Looping over a dictionary <span class="section-time">6 min</span></h2>
+
+    <p>A for loop over a dictionary works like the loops you know, with one difference: by default it gives you the <strong>keys</strong>, one at a time, in the order they were inserted.</p>
+<pre><code>inventory = {"sword": 1, "potion": 3, "arrow": 20}
+for item in inventory:
+    print(item)</code></pre>
+    <p>This prints <code>sword</code>, <code>potion</code>, <code>arrow</code>. To get the value too, look it up with the key:</p>
+<pre><code>for item in inventory:
+    print(item, inventory[item])</code></pre>
+
+    <p>Python has a tidier way. The method <code>.items()</code> hands the loop each key and its value together, and you give the loop two variable names, one for each (<a href="https://realpython.com/python-dicts/">Real Python</a>):</p>
+<pre><code>for item, count in inventory.items():
+    print(item, "x", count)</code></pre>
+    <p>Output:</p>
+<pre><code>sword x 1
+potion x 3
+arrow x 20</code></pre>
+
+    <table>
+      <thead><tr><th>Loop header</th><th>The loop variable holds</th></tr></thead>
+      <tbody>
+        <tr><td><code>for k in d:</code></td><td>each key</td></tr>
+        <tr><td><code>for k in d.keys():</code></td><td>each key (same as above)</td></tr>
+        <tr><td><code>for v in d.values():</code></td><td>each value</td></tr>
+        <tr><td><code>for k, v in d.items():</code></td><td>each key and its value</td></tr>
+      </tbody>
+    </table>
+
+    <p>Looping is how you build totals and reports. This adds up the number of items carried:</p>
+<pre><code>total = 0
+for count in inventory.values():
+    total += count
+print(total)    # 24</code></pre>
+    <p>It is the same accumulator pattern as with lists: start at 0, add each pass, print at the end.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>With a list, <code>for x in list</code> gives you the items. So it is tempting to expect <code>for x in inventory</code> to give the counts 1, 3, 20. It gives the keys: <code>sword</code>, <code>potion</code>, <code>arrow</code>. Use <code>.values()</code> when you want the counts.</p>
+    </div>
+
+    <aside class="note">Do not add or remove keys while looping over the same dictionary: Python raises an error. If you need to, loop over a copy, such as <code>list(inventory)</code>. Changing the <em>value</em> of an existing key during the loop is fine.</aside>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>With <code>prices = {"gem": 50, "key": 8}</code>, what does <code>for a, b in prices.items(): print(b)</code> print?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="b receives the second part of each pair, the value, so it prints 50 then 8.">The values: 50 then 8</button></li>
+        <li><button type="button" data-correct="false" data-why="Keys go to the first name, a, not to b. Only a would print them.">The keys: gem then key</button></li>
+        <li><button type="button" data-correct="false" data-why="Each pass gives one pair split across two names; there are no tuples printed, as b holds only the value.">Pairs: (gem, 50) and more</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>It prints 50 and then 8. In <code>for a, b in prices.items()</code>, <code>a</code> is the key and <code>b</code> is the value, by position, whatever you name them.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>Worked example and practice <span class="section-time">7 min</span></h2>
+
+    <div class="box worked">
+      <span class="label">Worked example: a high-score table</span>
+      <p>Trace this code and say what it prints.</p>
+<pre><code>scores = {"Ana": 120, "Ben": 95}
+scores["Cal"] = 80
+scores["Ben"] += 10
+best = 0
+for name, pts in scores.items():
+    if pts > best:
+        best = pts
+print(best)</code></pre>
+      <ol>
+        <li>Line 1 builds <code>{"Ana": 120, "Ben": 95}</code>.</li>
+        <li>Line 2: <code>"Cal"</code> is a new key, so a pair is added: <code>{"Ana": 120, "Ben": 95, "Cal": 80}</code>.</li>
+        <li>Line 3: <code>"Ben"</code> exists, so 95 + 10 = 105 replaces 95: <code>{"Ana": 120, "Ben": 105, "Cal": 80}</code>.</li>
+        <li><code>best</code> starts at 0. Pass 1: Ana, 120 &gt; 0, so best = 120. Pass 2: Ben, 105 &gt; 120 is false, so best stays 120. Pass 3: Cal, 80 &gt; 120 is false.</li>
+        <li>The loop ends and prints <code>120</code>.</li>
+      </ol>
+    </div>
+
+    <div class="check">
+      <span class="label">Your turn: a shop</span>
+      <p>Trace this code on paper. Write the dictionary after each of the first three lines, then the value of <code>total</code> after each pass, and give the printed output. Step 1 is done for you: <code>stock</code> starts as <code>{"apple": 4, "pear": 2}</code>.</p>
+<pre><code>stock = {"apple": 4, "pear": 2}
+stock["pear"] -= 1
+stock["plum"] = 6
+stock["apple"] = stock.get("apple", 0) + 3
+total = 0
+for fruit, n in stock.items():
+    total += n
+print(total)</code></pre>
+      <details>
+        <summary>Show a solution</summary>
+        <p>After line 2: pear 2 - 1 = 1, so <code>{"apple": 4, "pear": 1}</code>. After line 3: plum is new, so <code>{"apple": 4, "pear": 1, "plum": 6}</code>. After line 4: apple exists, so 4 + 3 = 7 replaces 4: <code>{"apple": 7, "pear": 1, "plum": 6}</code>. Loop: total goes 7, then 8, then 14. It prints <code>14</code>.</p>
+      </details>
+    </div>
+
+    <div class="check">
+      <span class="label">Now write one yourself</span>
+      <p>Write code that makes <code>bag = {"rope": 2}</code>, then records picking up one torch (a key not yet in the bag, but written so that it also works if the key exists), then prints each item and count in the form <code>rope: 2</code>.</p>
+      <details>
+        <summary>Show a solution</summary>
+<pre><code>bag = {"rope": 2}
+bag["torch"] = bag.get("torch", 0) + 1
+for item, n in bag.items():
+    print(item + ": " + str(n))</code></pre>
+        <p><code>.get("torch", 0)</code> avoids the KeyError on the first pickup. <code>str(n)</code> turns the number into text so it can be joined to a string with <code>+</code>. It prints <code>rope: 2</code> and <code>torch: 1</code>.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="choose">
+    <h2>When to reach for a dictionary <span class="section-time">3 min</span></h2>
+    <p>A list and a dictionary can hold the same facts. The question to ask is how you will find things later.</p>
+    <table>
+      <thead><tr><th>You will ask...</th><th>Use</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>"What is the third item?" or "go through them in order"</td><td>a list</td><td>a queue of enemies: <code>["orc", "bat", "imp"]</code></td></tr>
+        <tr><td>"How many of this named thing?"</td><td>a dictionary</td><td>an inventory: <code>{"potion": 3}</code></td></tr>
+        <tr><td>"What is this player's score?"</td><td>a dictionary</td><td>a score table: <code>{"Ana": 120}</code></td></tr>
+        <tr><td>"What is this character's setting?"</td><td>a dictionary</td><td>settings: <code>{"volume": 7, "lives": 3}</code></td></tr>
+      </tbody>
+    </table>
+    <p>A good test: if you find yourself keeping two lists that must stay lined up, as in the inventory at the start of this lesson, you want one dictionary.</p>
+    <p>Here is a short example that uses everything. It counts how many times each word appears in a chat message, which is how a game might track what players say most:</p>
+<pre><code>words = ["gg", "wp", "gg", "gg", "wp"]
+counts = {}
+for w in words:
+    counts[w] = counts.get(w, 0) + 1
+print(counts)    # {'gg': 3, 'wp': 2}</code></pre>
+    <p>Trace it: <code>counts</code> starts empty. Pass 1 stores gg as 0 + 1 = 1. Pass 2 stores wp as 1. Pass 3 finds gg and makes it 2. Pass 4 makes it 3. Pass 5 makes wp 2. The <code>.get(w, 0)</code> is what lets a word that has not been seen yet start from zero.</p>
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>You want to store the health of each of five named monsters and look it up by name. Which fits best?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="A list can hold the numbers, but you would have to remember which position belongs to which monster.">A list of the five health numbers</button></li>
+        <li><button type="button" data-correct="true" data-why="The names are the labels you look up by, so they are keys and the health numbers are values.">A dictionary from name to health</button></li>
+        <li><button type="button" data-correct="false" data-why="Five separate variables work for five, but a loop cannot go through them and the code grows with every monster.">Five separate health variables</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>A dictionary from name to health: you look up by name, and a loop over <code>.items()</code> can print or change all of them.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">2 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>A dictionary stores key-value pairs: <code>{"potion": 3}</code>. Keys are unique and unchangeable types; you find a value by its key.</li>
+        <li><code>d[key]</code> looks up a value and raises KeyError if the key is missing; <code>key in d</code> and <code>d.get(key, fallback)</code> are the safe ways.</li>
+        <li><code>d[key] = value</code> adds a new pair or replaces an existing one; <code>del</code> and <code>.pop()</code> remove one.</li>
+        <li><code>for k in d</code> gives keys; <code>.values()</code> gives values; <code>.items()</code> gives both.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> without looking, explain what happens when you run <code>d["x"] = 5</code> if <code>"x"</code> is already a key, and if it is not.</p>
+    </div>
+    <p>Next, a good step is sets: they also use curly braces, but hold only unique values with no labels. A <a href="../cheatsheets/0001-python-dictionaries.html">one-page dictionary cheat sheet</a> is ready for quick reference.</p>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read next:</strong> <a href="https://realpython.com/python-dicts/">Real Python, Dictionaries in Python</a>, the fullest walk-through of everything above, including methods we did not need today.</p>
+    <ul>
+      <li><a href="https://realpython.com/python-keyerror/">Real Python, Python KeyError Exceptions and How to Handle Them</a>: what a KeyError is and how to avoid it.</li>
+      <li><a href="https://pythondiscord.com/pages/tags/dict-get">Python Discord, dict.get</a>: a short explanation of <code>.get()</code> and its fallback.</li>
+      <li><a href="https://legacy.python.org/doc/1.5/tut/node35.html">Python tutorial, dictionaries (historical edition)</a>: the original description of key-value pairs; older than today's Python, so treat the basics only.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> <a href="https://pythondiscord.com/pages/tags/dict-get">Python Discord</a> is a large, moderated learner community. Share a small inventory program you wrote and ask for feedback.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>A short quiz on this lesson is ready (quiz 0002): ask me for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script>
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

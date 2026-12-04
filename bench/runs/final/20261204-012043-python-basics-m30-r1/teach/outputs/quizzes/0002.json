@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "Python dictionaries: inventories and high scores",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "Run this code, then read the print line: inventory = {\"arrow\": 12, \"bomb\": 2}, then inventory[\"bomb\"] = inventory[\"bomb\"] - 1, then print(inventory[\"bomb\"], len(inventory)). What does the print line show?",
+      "options": [
+        {"id": "a", "text": "1 2"},
+        {"id": "b", "text": "2 2"},
+        {"id": "c", "text": "1 1"},
+        {"id": "d", "text": "A KeyError"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A high-score table starts as scores = {\"Ann\": 900}. Then scores[\"Bo\"] = 750 runs, then scores[\"Ann\"] = 950 runs, then for name in scores: print(name) runs. What is printed?",
+      "options": [
+        {"id": "a", "text": "Bo, then Ann"},
+        {"id": "b", "text": "Ann, then Bo"},
+        {"id": "c", "text": "950, then 750"},
+        {"id": "d", "text": "900, then 750"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "What number does print(total) show after this code runs? stock = {\"gem\": 3, \"coin\": 10}, then total = 0, then for count in stock.values(): total = total + count."
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O2",
+      "stem": "The dictionary inv may or may not contain the key \"potion\". Write one expression using the get method that gives the stored count if the key is there and 0 if it is not, without ever raising a KeyError."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "inv = {\"sword\": 1}. The code then runs, in order: if \"bow\" in inv: print(\"has bow\"), then print(inv[\"sword\"]), then inv[\"bow\"] = 2, then print(inv[\"bow\"]). What is printed, in order?",
+      "options": [
+        {"id": "a", "text": "has bow, 1, 2"},
+        {"id": "b", "text": "1, then KeyError"},
+        {"id": "c", "text": "KeyError at once"},
+        {"id": "d", "text": "1, then 2"}
+      ]
+    }
+  ]
+}

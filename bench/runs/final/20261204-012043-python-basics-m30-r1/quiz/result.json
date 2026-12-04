@@ -1,0 +1,109 @@
+{
+  "duration_api_ms": 146625,
+  "stop_reason": "end_turn",
+  "session_id": "cdc74f0f-5082-40d1-b2e7-e906473d112b",
+  "total_cost_usd": 0.49183550000000004,
+  "usage": {
+    "input_tokens": 24,
+    "cache_creation_input_tokens": 42372,
+    "cache_read_input_tokens": 498041,
+    "output_tokens": 15017,
+    "output_tokens_details": {
+      "thinking_tokens": 3481
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 42372,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 373,
+        "cache_read_input_tokens": 53185,
+        "cache_creation_input_tokens": 3549,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3549
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 36,
+      "outputTokens": 21054,
+      "cacheReadInputTokens": 540880,
+      "cacheCreationInputTokens": 65431,
+      "webSearchRequests": 0,
+      "costUSD": 0.49183550000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6059,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_018MjXzesrs4jJzwVLxjwzDW",
+      "tool_input": {
+        "file_path": "C:\\Users\\danny\\AppData\\Local\\Temp\\p3-fejldqgf\\keys\\0001.json"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "quiz-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 26,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The quiz is at `quizzes/0002.json`, with six items on O3 and its key in `keys/0002.json`. The reviewer still said \"revise\" after the second pass. I fixed its smaller findings and left one unfixed, noted below.\n\n- **Removing duplicates:** q1 (multiple choice) and q2 (numeric, how many distinct values `set()` keeps).\n- **Testing membership:** q4, a short loop that uses `in` and `add` to track visited rooms.\n- **How a set differs from a list:** q3 (indexing a set), q5 (short answer naming two differences) and q6 (the order after `list(set(...))`).\n\nNo lesson on O3 exists yet, so this quiz is ahead of the lessons. Its review tags name ideas, not lesson sections.\n\nThe unfixed finding is that q4 uses `add`, which you may not have met yet. The lesson on O3 should teach it first, or skip q4 until then.\n\nI also wrote `review-records/0002-quiz.md` with both review passes, and the drafts are in `drafts/`.\n\nYou can take the quiz here in the chat, or hand it in for grading.",
+  "ttft_ms": 1011,
+  "type": "result",
+  "duration_ms": 150152,
+  "uuid": "61af11bf-5b15-427c-b528-6a18bb840b90",
+  "ttft_stream_ms": 630,
+  "time_to_request_ms": 180,
+  "first_content_frame_ms": 630,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

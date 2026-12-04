@@ -1,0 +1,113 @@
+{
+  "duration_api_ms": 25019,
+  "stop_reason": "end_turn",
+  "session_id": "38fac34b-7ae0-42c7-b4d1-73831c794771",
+  "total_cost_usd": 0.14966930000000003,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 24991,
+    "cache_read_input_tokens": 152442,
+    "output_tokens": 2214,
+    "output_tokens_details": {
+      "thinking_tokens": 603
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24991,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 664,
+        "cache_read_input_tokens": 38919,
+        "cache_creation_input_tokens": 434,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 434
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2214,
+      "cacheReadInputTokens": 152442,
+      "cacheCreationInputTokens": 24991,
+      "webSearchRequests": 0,
+      "costUSD": 0.13737220000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 603,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 15271,
+      "outputTokens": 1540,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0122971,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 701,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Here's the short version. A dictionary is a hash table, meaning a big array where a key's position comes from a number computed from the key (its hash).\n\n- **Compact ordering:** Since Python 3.6, CPython keeps two arrays. A small `indices` array is the real hash table, and each slot holds either a position in the other array, or a marker for \"empty\" or \"deleted\". A second `entries` array stores the (hash, key, value) triples in the order you inserted them. That's why dicts remember insertion order.\n- **Probing:** To place a key, Python takes `hash & mask` as the starting slot. If that slot is taken by a different key, it tries another slot, using a formula that mixes in higher bits of the hash and eventually visits every slot.\n- **Resizing:** The table is kept at most about two-thirds full. When it fills up, Python allocates a bigger power-of-two table and re-inserts everything. Deleted slots are only cleaned up during that rebuild.\n\nI'm confident of this structure, and I checked it against CPython's [dictobject.c](https://llvm.googlesource.com/third_party/cpython/+/refs/heads/main/Objects/dictobject.c) and the [dictnotes.txt design notes](https://android.googlesource.com/platform/external/python/+/refs/heads/lldb-master-dev/Objects/dictnotes.txt). I did not confirm the exact growth factor, so check the source before relying on it.\n\nThis overview leaves out the exact probe formula, key-sharing dicts, and how hash collisions are compared.\n\nTwo things to flag:\n1. You haven't used dictionaries yet, and your mission lists \"how Python works internally\" as out of scope. For CSCI 128, the useful fact is that lookups are fast, and I'd teach `d[key]`, updating, and looping first.\n2. If you want the full internals anyway, say so. I'd update your mission and write a longer lesson after we cover dict basics.\n\nQuick check: why do you think a dict needs spare empty slots instead of filling every one?",
+  "ttft_ms": 1268,
+  "type": "result",
+  "duration_ms": 25497,
+  "uuid": "e4d4fe70-05f5-4b68-b506-1b2a4e8fe28a",
+  "ttft_stream_ms": 506,
+  "time_to_request_ms": 127,
+  "first_content_frame_ms": 506,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

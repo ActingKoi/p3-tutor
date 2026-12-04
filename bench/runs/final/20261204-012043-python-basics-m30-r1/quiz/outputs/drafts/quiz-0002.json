@@ -1,0 +1,73 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Sets: duplicates, membership and how they differ from lists",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A game logs the spell types a player cast:\n\ncasts = [\"fire\", \"ice\", \"fire\", \"wind\", \"ice\"]\nunique = set(casts)\n\nWhat does unique hold?",
+      "options": [
+        {"id": "a", "text": "Only the repeated spells: fire and ice"},
+        {"id": "b", "text": "All five spells, copied into a set"},
+        {"id": "c", "text": "Each spell once: fire, ice and wind"},
+        {"id": "d", "text": "Only the spell cast last: ice"}
+      ],
+      "review": "Sets: removing duplicates with set()"
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "What number does this code print?\n\nscores = [4, 8, 4, 15, 8, 16, 23, 4]\nprint(len(set(scores)))",
+      "review": "Sets: removing duplicates with set(), and len() of a set"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "What happens when this code runs?\n\nitems = {\"sword\", \"shield\", \"bow\"}\nprint(items[0])",
+      "options": [
+        {"id": "a", "text": "It prints sword, the first item written"},
+        {"id": "b", "text": "It prints the whole set, all three items"},
+        {"id": "c", "text": "It prints one item, but not a fixed one"},
+        {"id": "d", "text": "It stops with an error, not a value"}
+      ],
+      "review": "Sets versus lists: reading items"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A game tracks rooms a player has entered. What does this code print, in order?\n\nvisited = {\"cave\", \"lake\"}\nfor room in [\"lake\", \"tower\", \"cave\", \"tower\"]:\n    if room in visited:\n        print(\"again\")\n    else:\n        visited.add(room)\n        print(\"new\")",
+      "options": [
+        {"id": "a", "text": "new, new, again, again"},
+        {"id": "b", "text": "again, new, again, again"},
+        {"id": "c", "text": "again, new, again, new"},
+        {"id": "d", "text": "again, again, new, again"}
+      ],
+      "review": "Sets: testing membership with in and adding items"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Name two differences between a Python set and a list in how they store their items.",
+      "review": "Sets versus lists: what each one stores"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A game stores player names:\n\nnames = [\"Zoe\", \"Al\", \"Zoe\", \"Bo\"]\n\nA coder writes list(set(names)) to get each name once, and expects Zoe, Al, Bo, the order they first appeared. What may go wrong with that expectation?",
+      "options": [
+        {"id": "a", "text": "The names may come out in a different order"},
+        {"id": "b", "text": "The names always come out sorted A to Z"},
+        {"id": "c", "text": "Only the last copy of each name is kept"},
+        {"id": "d", "text": "The names always come out in first-seen order"}
+      ],
+      "review": "Sets versus lists: turning a list into a set and back"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Sets: removing duplicates and testing membership",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "What number does this code print?\n\nnames = [\"Ana\", \"Ben\", \"Ana\", \"Cal\", \"Ben\", \"Ana\"]\nunique = set(names)\nprint(len(unique))",
+      "unit": "names"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A game tracks the items a player has found:\n\nfound = {\"sword\", \"shield\"}\nfound.add(\"sword\")\n\nWhich statement is true after these lines run?",
+      "options": [
+        {"id": "a", "text": "found has 3 items"},
+        {"id": "b", "text": "found has 1 item"},
+        {"id": "c", "text": "found has 2 items"},
+        {"id": "d", "text": "found raises an error"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "What happens when this code runs?\n\nitems = {\"sword\", \"potion\", \"map\"}\nprint(items[0])",
+      "options": [
+        {"id": "a", "text": "It raises a TypeError, since a set has no positions."},
+        {"id": "b", "text": "It prints sword, the first item written in the set."},
+        {"id": "c", "text": "It prints whichever item Python happens to store first."},
+        {"id": "d", "text": "It prints 0, the position that was asked for."}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A list holds the rooms a player has visited:\n\nvisited = [3, 5, 3, 9, 5]\n\nWhich expression gives a collection where each room appears only once?",
+      "options": [
+        {"id": "a", "text": "sorted(visited)"},
+        {"id": "b", "text": "set(visited)"},
+        {"id": "c", "text": "visited.remove(3)"},
+        {"id": "d", "text": "visited.count(3)"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A game stores 50,000 banned player IDs in one collection and checks thousands of times a second whether a new ID is in it, using the in operator. Order does not matter. Which fits better, a list or a set? Answer with one word."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Which statement correctly describes how a Python set differs from a list?",
+      "options": [
+        {"id": "a", "text": "A set keeps repeated values, while a list drops them."},
+        {"id": "b", "text": "A set can be read by position, while a list cannot."},
+        {"id": "c", "text": "A set holds only numbers, while a list holds anything."},
+        {"id": "d", "text": "A set stores each value once and has no positions."}
+      ]
+    }
+  ]
+}

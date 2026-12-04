@@ -1,0 +1,99 @@
+{
+  "duration_api_ms": 35942,
+  "stop_reason": "end_turn",
+  "session_id": "45cda0b4-6abb-45f7-a89d-e19a0e4ee58e",
+  "total_cost_usd": 0.1779756,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 29050,
+    "cache_read_input_tokens": 115596,
+    "output_tokens": 5020,
+    "output_tokens_details": {
+      "thinking_tokens": 1734
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 29050,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 354,
+        "cache_read_input_tokens": 39323,
+        "cache_creation_input_tokens": 4089,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4089
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 5020,
+      "cacheReadInputTokens": 115596,
+      "cacheCreationInputTokens": 29050,
+      "webSearchRequests": 0,
+      "costUSD": 0.1779756,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1734,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 12,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0002 is ready: six items on objective O3, in `quizzes/0002.json`, with its key in `keys/0002.json`.\n\n- **Content:** it covers removing duplicates with `set()`, testing membership with `in`, and how a set differs from a list. There are three types of item: one numeric, one short and four multiple-choice.\n- **Ahead of the lessons:** sets haven't been taught yet, so this quiz checks the objective itself, at the level its wording states. I didn't write a lesson. I also didn't look anything up, so the answers come from what I already know about Python.\n- **New misconception ids:** I used M6, M7 and M8 in the key for new set misconceptions. M1, M2 and M5 already existed, and I didn't see M3 or M4 anywhere. If they're in use for something else, tell me and I'll renumber.\n- **Not done yet:** I didn't update `NOTES.md` or write a learning record, since there are no answers to go on yet.\n\nDo you want a short lesson on sets before you take the quiz, or would you rather try it cold first?",
+  "ttft_ms": 1245,
+  "type": "result",
+  "duration_ms": 36486,
+  "uuid": "56f679f7-4ab7-4a9d-98df-9787b1877343",
+  "ttft_stream_ms": 856,
+  "time_to_request_ms": 198,
+  "first_content_frame_ms": 856,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

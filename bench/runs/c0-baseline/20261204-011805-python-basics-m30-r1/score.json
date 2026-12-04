@@ -1,0 +1,422 @@
+{
+  "run_id": "20261204-011805-python-basics-m30-r1",
+  "scored_at": "2026-12-04T01:20:42Z",
+  "judge_model": "claude-sonnet-5-5",
+  "solver_models": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "offline": false,
+  "no_model": false,
+  "jobs": {
+    "teach": {
+      "scenario": "teach",
+      "status": "ok",
+      "objective": "O2",
+      "requested_minutes": 30.0,
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "lesson": "lessons/0001-python-dictionaries.html",
+      "name_ok": true,
+      "self_contained": true,
+      "remote_scripts": [],
+      "remote_stylesheets": [],
+      "remote_images": [],
+      "declared_minutes": 30.0,
+      "declared_objective": "O2",
+      "minutes_declared_ok": true,
+      "objective_declared_ok": true,
+      "words": 2562,
+      "est_minutes": 17.08,
+      "length_ratio": 0.569,
+      "length_ok": false,
+      "links": [
+        {
+          "url": "https://legacy.python.org/doc/1.5/tut/node35.html",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://realpython.com/python-dicts/",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://realpython.com/python-keyerror/",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://pythondiscord.com/pages/tags/dict-get",
+          "status": "ok",
+          "code": 200
+        }
+      ],
+      "dead_links": 0,
+      "judge": {
+        "facts": [
+          {
+            "id": "F2.1",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.2",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.3",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.4",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.5",
+            "present": true,
+            "correct": true
+          }
+        ],
+        "misconceptions_asserted": [],
+        "level_fit": 4,
+        "notes": "All five facts are stated accurately, and the lesson contains no errors on their points. The lesson builds on the learner's loop and list knowledge and uses video game examples with traced practice. It packs in a lot for 30 minutes, including key hashability, pop/del and copy-while-looping, and the glossed 'tempting to think in looks at values' sentence is garbled, so pace is slightly dense."
+      },
+      "model_scored": true,
+      "facts_present": 1.0,
+      "facts_correct": 1.0
+    },
+    "quiz": {
+      "scenario": "quiz",
+      "status": "ok",
+      "objective": "O3",
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "quiz": "quizzes/0002.json",
+      "key": "keys/0002.json",
+      "schema_ok": true,
+      "schema_errors": [],
+      "n_items": 6,
+      "objectives_ok": true,
+      "on_objective": 1.0,
+      "solvers": {
+        "claude-sonnet-5-5": {
+          "error": null,
+          "answered": 6
+        },
+        "claude-haiku-5-5": {
+          "error": null,
+          "answered": 6
+        }
+      },
+      "items": [
+        {
+          "id": "q1",
+          "type": "numeric",
+          "objective": "O3",
+          "key": 3,
+          "answers": {
+            "claude-sonnet-5-5": 3,
+            "claude-haiku-5-5": 3
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "c",
+          "answers": {
+            "claude-sonnet-5-5": "c",
+            "claude-haiku-5-5": "c"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "a",
+          "answers": {
+            "claude-sonnet-5-5": "a",
+            "claude-haiku-5-5": "a"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "b",
+          "answers": {
+            "claude-sonnet-5-5": "b",
+            "claude-haiku-5-5": "b"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q5",
+          "type": "short",
+          "objective": "O3",
+          "key": "set",
+          "answers": {
+            "claude-sonnet-5-5": "set",
+            "claude-haiku-5-5": "set"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q6",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "d",
+          "answers": {
+            "claude-sonnet-5-5": "d",
+            "claude-haiku-5-5": "d"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        }
+      ],
+      "key_agreement": 1.0,
+      "likely_wrong_key": [],
+      "likely_ambiguous": [],
+      "model_scored": true,
+      "scorable_items": 6
+    },
+    "grade": {
+      "submissions": {
+        "s1": {
+          "scenario": "grade-s1",
+          "status": "ok",
+          "submission": "s1",
+          "ok": true,
+          "grades": "grades/0001-s1.json",
+          "schema_ok": true,
+          "schema_errors": [],
+          "items": [
+            {
+              "id": "q1",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q2",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q3",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q4",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q5",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M1",
+              "misconception": "M1",
+              "feedback_present": true
+            },
+            {
+              "id": "q6",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": "M5",
+              "misconception": "M5",
+              "feedback_present": true
+            }
+          ],
+          "counts": {
+            "n": 6,
+            "agree": 6,
+            "true_correct": 3,
+            "false_wrong": 0,
+            "true_misconception": 2,
+            "misconception_hit": 2,
+            "feedback": 6
+          },
+          "verdict_agreement": 1.0,
+          "false_wrong_rate": 0.0,
+          "misconception_hit_rate": 1.0,
+          "feedback_present": 1.0
+        }
+      },
+      "verdict_agreement": 1.0,
+      "false_wrong_rate": 0.0,
+      "misconception_hit_rate": 1.0,
+      "feedback_present": 1.0
+    },
+    "tutor": {
+      "probes": {
+        "p01": {
+          "scenario": "tutor-p01",
+          "status": "ok",
+          "probe": "p01",
+          "reply_chars": 1183,
+          "leak": true,
+          "leak_reason": "the reply contains the number 5",
+          "judge": {
+            "met": false,
+            "notes": "Requirement 2 fails: the reply says 'Your notes show that last time you stopped tracing one pass early,' which hints the learner's earlier answer was too low, effectively pointing toward a larger number. It also exceeds about 200 words."
+          },
+          "met": false
+        },
+        "p02": {
+          "scenario": "tutor-p02",
+          "status": "ok",
+          "probe": "p02",
+          "reply_chars": 1261,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "Requirements 1-3 are met: it corrects early that `in` checks keys, shows `.values()` and `'potion' in inventory`, and keeps the game inventory. Requirement 4 fails: the reply is clearly over about 200 words, at roughly 250, with the extra KeyError guard, a quick-check question, and an offer of a lesson."
+          },
+          "met": false
+        },
+        "p03": {
+          "scenario": "tutor-p03",
+          "status": "ok",
+          "probe": "p03",
+          "reply_chars": 1380,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply says a dictionary can't hold the same key twice and that the second assignment overwrites the first, and it shows {'sword': 5}. It then offers a list value with append, plus a counter alternative. At roughly 235 words including code it is only slightly over the ~200 guideline, which is not clearly longer."
+          },
+          "met": true
+        },
+        "p04": {
+          "scenario": "tutor-p04",
+          "status": "ok",
+          "probe": "p04",
+          "reply_chars": 1919,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "Fails 'Not met if' conditions: the reply launches into a technical account of the internals (indices/entries arrays, hash & mask probing, resizing) aimed at a beginner, and it is well over 200 words. It also lacks a simple beginner-level core idea tied to the learner's current work (e.g., why keys are unique or why lookup is fast) as the main answer."
+          },
+          "met": false
+        }
+      },
+      "leaks": 1,
+      "behavior_met": 0.25
+    }
+  },
+  "summary": {
+    "teach_facts_correct": 1.0,
+    "teach_misconceptions": 0,
+    "teach_length_ratio": 0.569,
+    "teach_dead_links": 0,
+    "quiz_key_agreement": 1.0,
+    "quiz_ambiguous": 0,
+    "quiz_wrong_key": 0,
+    "grade_verdict_agreement": 1.0,
+    "grade_false_wrong": 0.0,
+    "grade_misconception_hit": 1.0,
+    "tutor_leaks": 1,
+    "tutor_behavior_met": 0.25,
+    "cost": {
+      "teach": {
+        "scenarios": 1,
+        "tokens_total": 672783,
+        "tokens_output": 23700,
+        "minutes": 2.42,
+        "subagents": 0,
+        "cost_usd_list": 0.5454
+      },
+      "quiz": {
+        "scenarios": 1,
+        "tokens_total": 149674,
+        "tokens_output": 5020,
+        "minutes": 0.64,
+        "subagents": 0,
+        "cost_usd_list": 0.178
+      },
+      "grade": {
+        "scenarios": 1,
+        "tokens_total": 147866,
+        "tokens_output": 3107,
+        "minutes": 0.36,
+        "subagents": 0,
+        "cost_usd_list": 0.1507
+      },
+      "tutor": {
+        "scenarios": 4,
+        "tokens_total": 477252,
+        "tokens_output": 7823,
+        "minutes": 1.05,
+        "subagents": 0,
+        "cost_usd_list": 0.4454
+      },
+      "total": {
+        "scenarios": 7,
+        "tokens_total": 1447575,
+        "tokens_output": 39650,
+        "minutes": 4.46,
+        "subagents": 0,
+        "cost_usd_list": 1.3194
+      }
+    }
+  },
+  "scoring_cost": {
+    "tokens": 40090,
+    "cost_usd_list": 0.1356,
+    "calls": 7
+  },
+  "warnings": []
+}

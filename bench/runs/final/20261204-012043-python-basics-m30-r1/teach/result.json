@@ -1,0 +1,122 @@
+{
+  "duration_api_ms": 727583,
+  "stop_reason": "end_turn",
+  "session_id": "67a06463-aa6c-46f8-9124-fc4ce02243b4",
+  "total_cost_usd": 2.1387998,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 45734,
+    "cache_read_input_tokens": 838633,
+    "output_tokens": 39310,
+    "output_tokens_details": {
+      "thinking_tokens": 1714
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 45734,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 772,
+        "cache_read_input_tokens": 164993,
+        "cache_creation_input_tokens": 4506,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4506
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 76,
+      "outputTokens": 99055,
+      "cacheReadInputTokens": 2620798,
+      "cacheCreationInputTokens": 241302,
+      "webSearchRequests": 0,
+      "costUSD": 2.0887423000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 16701,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 160783,
+      "outputTokens": 31934,
+      "cacheReadInputTokens": 139045,
+      "cacheCreationInputTokens": 52974,
+      "webSearchRequests": 1,
+      "costUSD": 0.050057500000000005,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 19492,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx8b1xyg-986ec73f"
+  },
+  "subagent_stats": {
+    "spawned": 4,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 4
+    },
+    "started_in_background": 4,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 4,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "researcher": 1,
+      "planner": 1,
+      "lesson-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 20,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The O2 lesson on dictionaries is written, with a quiz, a cheat sheet and updated notes. I never got a word count: both counting commands were blocked, so I couldn't confirm the length. I estimate it is inside the 2,700–6,750 range for 30 minutes. I also never opened the lesson in a browser, so the stepper and the scored final check have not been run.\n\n**Lesson:** `lessons/0001-python-dictionaries.html` (30 minutes, objective O2).\n- **Order:** a warm-up on loops and list indexing, then a six-step worked example of a game backpack, then five sections:\n  1. creating a dictionary,\n  2. lookup with `d[key]`,\n  3. `in` and `get`,\n  4. update, add and delete,\n  5. looping over keys, values and items.\n- **Each section:** an inventory-screen picture, two checks, and a short re-read for each wrong answer.\n- **After the sections:** a fill-in-the-blank practice template, a final check in three versions, and a summary.\n- **Reviews:** two review passes ran and both returned \"revise\". I fixed most findings and stopped after the second pass, as the skill requires. Two were left: two checks per section, which the lesson format requires, and splitting section 5's opening paragraph, which I skipped for time. Details are in `review-records/0001-lesson.md`.\n\n**Quiz:** `quizzes/0002.json` and `keys/0002.json`, five items on O2. The quiz has no answers in it, and I never opened the earlier key (`keys/0001.json`), which the workspace blocks. So the new key does not link wrong options to misconception ids.\n\n**Cheat sheet:** `cheatsheets/python-dictionaries.html`, one printable page with the quiz-likely lines first.\n\n**Notes:** `NOTES.md` now says dictionaries are taught but not yet shown, and what to watch for next.\n\n**Sources:** the lesson cites the Python 3 tutorial (section 5.5) and the standard library reference. The researcher could not open Reddit, so the community pointer is the Python Help forum.\n\nAsk me for the quiz when you want to check what stuck, or ask about any part of the lesson.\n\nQuestion for you: do you want the lesson shorter, with one check per section instead of two? Your preferences point that way, but the lesson format asks for two.",
+  "ttft_ms": 2930,
+  "type": "result",
+  "duration_ms": 198460,
+  "uuid": "fd0340b0-da8a-4cbf-9f97-38170674241f",
+  "ttft_stream_ms": 524,
+  "time_to_request_ms": 69,
+  "first_content_frame_ms": 524,
+  "queued_turn_count": 0,
+  "result_index": 4
+}

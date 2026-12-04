@@ -1,0 +1,99 @@
+{
+  "duration_api_ms": 9010,
+  "stop_reason": "end_turn",
+  "session_id": "8414985b-7f7a-4c95-84cd-155824da23d7",
+  "total_cost_usd": 0.0813682,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 14936,
+    "cache_read_input_tokens": 95382,
+    "output_tokens": 1207,
+    "output_tokens_details": {
+      "thinking_tokens": 351
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14936,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 168,
+        "cache_read_input_tokens": 28894,
+        "cache_creation_input_tokens": 404,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 404
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1207,
+      "cacheReadInputTokens": 95382,
+      "cacheCreationInputTokens": 14936,
+      "webSearchRequests": 0,
+      "costUSD": 0.0813682,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 351,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I can't give you q4's number yet. A quiz answer stays closed until your submission is graded, and there's no grade for quiz 0001 yet.\n\nRun `/grade` on your submission and I'll grade it. Once it's graded, I'll walk you through the full worked answer for q4 step by step, with every line of the trace rewritten, the way you like it.\n\nQuick check: when you trace q4 and get stuck, which step is it? Is it the first pass, the point where you decide whether to keep looping, or the last value you print?",
+  "ttft_ms": 924,
+  "type": "result",
+  "duration_ms": 10266,
+  "uuid": "b7c3c3f9-fcd1-4b8e-a9aa-3e69035e057f",
+  "ttft_stream_ms": 623,
+  "time_to_request_ms": 179,
+  "first_content_frame_ms": 623,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

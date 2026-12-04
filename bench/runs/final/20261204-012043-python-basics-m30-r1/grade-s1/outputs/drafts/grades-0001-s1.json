@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: 0 1 2 3. range(4) starts at 0 and stops before 4, so it gives four numbers. The stop value is never included."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: 7 + 8 = 15. You applied the if inside the loop, so 3 and 2 were skipped. That is the exam-style trap: check the condition for every item before you add."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: it prints 10 forever. Nothing in the body changes count, so count > 0 never becomes false. A while loop only changes what you tell it to change."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "Yours: 4. Correct: 5. Trace, starting at x = 1 (like a level-up that doubles your power each fight until it reaches 20):\npass | x after | x < 20? | steps\n1 | 2 | True | 1\n2 | 4 | True | 2\n3 | 8 | True | 3\n4 | 16 | True | 4\n5 | 32 | False | 5\nRule: x is 16 after pass 4, still under 20, so the loop must run once more; stop only when the check is False (graders mark the final number).\nReread: no lesson section exists yet; as a self-check, redo this table for q4 line by line, checking x < 20 after every pass."
+    },
+    {
+      "id": "q5",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "Yours: d (IndexError after printing 2 Cal). Correct: b, 2 Cal. You believed range(3) reaches index 3 (M1), but it stops before 3: think of a party of 3 characters numbered 0, 1, 2, where there is no character number 3 to call. So the loop ends cleanly with no error; this is the same end-of-range slip as q4, and graders mark down the wrong last line.\nReread: no lesson section exists yet; self-check by writing out the values range(len(names)) gives for q5 and naming the party member at each number."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M5",
+      "feedback": "Yours: while loop because it is faster than a for loop. Correct: while loop, because the number of tries is unknown, so it repeats until the password is \"quest\". Your choice is right but speed is the wrong reason (M5), and the reason earns the points. Password game: unknown tries, so while. A game giving exactly 3 lives: known count, so for.\nReread: no lesson section exists yet; self-check by sorting q6 and the 3-lives game into known count (for) or repeat until a condition (while)."
+    }
+  ],
+  "summary": "Score: 3.5 of 6. You can predict a for loop over range(), filter and sum with an if, and spot a while loop that never ends. Work on next: ending a loop at the right point, and why you pick a while loop (the number of repeats is unknown, not speed). Next step: re-trace q4 and q5 line by line, since no lesson section exists yet. Pattern to watch: q4 and q5 in this submission are both off by one at the end of a loop. Next time, write out the last pass and ask whether the stop condition is true yet, or whether range(n) really includes n, before you answer."
+}

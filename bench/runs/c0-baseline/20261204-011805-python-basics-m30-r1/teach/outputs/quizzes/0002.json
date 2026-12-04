@@ -1,0 +1,49 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "Dictionaries: store, look up, update and loop",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "What does this code print?\n\nscores = {\"Ana\": 5}\nprint(scores.get(\"Ben\"))",
+      "options": [
+        {"id": "a", "text": "It prints 0"},
+        {"id": "b", "text": "It prints None"},
+        {"id": "c", "text": "It raises KeyError"},
+        {"id": "d", "text": "It prints 5"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "What number does this code print?\n\nhp = {\"orc\": 30, \"bat\": 10}\nhp[\"orc\"] -= 12\nhp[\"imp\"] = 25\ntotal = 0\nfor v in hp.values():\n    total += v\nprint(total)"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "What does this code print?\n\nloot = {\"gem\": 2, \"coin\": 9}\nprint(9 in loot)",
+      "options": [
+        {"id": "a", "text": "It prints True"},
+        {"id": "b", "text": "It raises KeyError"},
+        {"id": "c", "text": "It prints False"},
+        {"id": "d", "text": "It prints 9"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "What number does this code print?\n\nseen = {}\nfor x in [\"a\", \"b\", \"a\", \"c\", \"a\"]:\n    seen[x] = seen.get(x, 0) + 1\nprint(seen[\"a\"])"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O2",
+      "stem": "The dictionary bag = {\"rope\": 2} has no \"gem\" key. In one sentence, why does bag[\"gem\"] += 1 crash?"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "set() keeps one copy of each distinct value, so unique holds fire, ice and wind. Choosing only the repeats (a) or only the last spell (d) misreads what removing duplicates means (M6), and copying all five (b) forgets that a set cannot hold a value twice (M7). Review: Sets: removing duplicates with set()",
+      "distractors": {"a": "M6", "b": "M7", "d": "M6"}
+    },
+    {
+      "id": "q2",
+      "answer": 5,
+      "tolerance": 0,
+      "rationale": "The distinct values are 4, 8, 15, 16 and 23, so the set has 5 items. An answer of 8 is the list's length, which means set() was ignored (M7). Review: Sets: removing duplicates with set(), and len() of a set"
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "A set has no positions, so items[0] raises an error (a TypeError); only lists support indexing. Picking a or c treats a set as having a first item or a usable order (M8), and b ignores the [0]. Review: Sets versus lists: reading items",
+      "distractors": {"a": "M8", "c": "M8"}
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "Trace: lake is already in visited (again); tower is not, so it is added (new); cave is in (again); tower is now in the set because of the add, so it prints again. Option c forgets that add changes later membership tests (M10); a and d misread which rooms start in the set. Review: Sets: testing membership with in and adding items",
+      "distractors": {"c": "M10"}
+    },
+    {
+      "id": "q5",
+      "answer": "A set has no duplicates and no order (no index), while a list allows repeats and keeps its order.",
+      "accepted": [
+        "no duplicates, no order",
+        "unique and unordered",
+        "a set has no duplicates and is unordered, a list can have duplicates and is ordered",
+        "sets hold each value once and have no order, lists can repeat values and are ordered",
+        "a set has no repeated values and no indexes, a list has repeats and indexes"
+      ],
+      "rationale": "Full credit needs both differences: a set keeps each value at most once, and a set has no order or index positions, against the list's repeats and order. Only one of the two is partial; claiming a set keeps order or allows repeats is wrong (M7, M8). Review: Sets versus lists: what each one stores"
+    },
+    {
+      "id": "q6",
+      "answer": "a",
+      "rationale": "A set promises no order, so list(set(names)) has each name once but possibly in a different order from first appearance. A set does not sort (b, M9), does not keep only last copies (c, M6), and it does not promise first-seen order either (d, M8). Review: Sets versus lists: turning a list into a set and back",
+      "distractors": {"b": "M9", "c": "M6", "d": "M8"}
+    }
+  ]
+}

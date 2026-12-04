@@ -1,0 +1,32 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "The right side reads the old count (2), subtracts 1, and stores 1 back under the same key, so bomb is 1 and there are still 2 pairs. Option b forgets the update; option c thinks assignment replaces a pair or shrinks the dictionary."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "A for loop over a dictionary gives keys in insertion order, and updating the existing key Ann does not move it, so the loop prints Ann then Bo. Options c and d show the belief that a plain loop gives values."
+    },
+    {
+      "id": "q3",
+      "answer": 13,
+      "tolerance": 0,
+      "rationale": "values() gives 3 then 10, and the loop adds them to total: 0 + 3 + 10 = 13."
+    },
+    {
+      "id": "q4",
+      "answer": "inv.get(\"potion\", 0)",
+      "accepted": ["inv.get('potion', 0)", "inv.get(\"potion\",0)", "inv.get('potion',0)", "inv.get(\"potion\", 0) "],
+      "rationale": "get(key, default) returns the stored value when the key exists and the default otherwise, and never raises KeyError when a default is given. Square-bracket lookup or an in test alone would not return 0."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "The in test is False so nothing prints for it, then inv[\"sword\"] prints 1, the assignment adds the bow key, and inv[\"bow\"] prints 2. Option a thinks in checks values or always passes; options b and c think assigning a new key raises KeyError."
+    }
+  ]
+}

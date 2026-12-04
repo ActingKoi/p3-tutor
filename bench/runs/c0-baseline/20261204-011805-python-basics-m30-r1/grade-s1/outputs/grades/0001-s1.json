@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: range(4) starts at 0 and stops before 4, so it prints 0 1 2 3. Four numbers, and 4 itself never appears."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: only 7 and 8 pass the if n > 4 test, so the total is 15. You kept the if inside the loop in mind, which is what this item was checking."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: nothing in the loop changes count, so count > 0 stays true forever and it prints 10 again and again. A while loop only ends if something inside it changes the condition."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "You answered 4, but the answer is 5. x goes 1 to 2, 4, 8, 16, and at 16 the test x < 20 is still true, so the loop runs once more (x = 32, steps = 5) before it stops. Next time, write the values of x and steps on each pass, and check the condition against the new x before you stop."
+    },
+    {
+      "id": "q5",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "You picked an IndexError, as if range(len(names)) reaches index 3. len(names) is 3, but range(3) stops before 3 and gives only 0, 1 and 2, so the last line is 2 Cal with no error. The last valid index of a list is always len minus 1, and range(n) never includes n."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M5",
+      "feedback": "A while loop is the right choice. The reason is off, though: while is not faster than for. You pick it because you do not know how many tries the player needs, so it repeats while the input is not \"quest\". A for loop fits when you know the count up front, like going through a list."
+    }
+  ],
+  "summary": "You can trace for loops over range() and lists, and you know that a while loop with an unchanged condition never ends. Two things to work on: stopping points. Loops stop before the end value of range(n), and a while loop checks its condition after every pass. Also, choose a while loop because the number of repeats is unknown, not because it is faster. Next step: trace q4 and q5 again on paper, writing out the variable values on each pass, then try a similar loop of your own."
+}
