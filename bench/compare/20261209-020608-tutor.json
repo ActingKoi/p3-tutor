@@ -1,0 +1,198 @@
+{
+  "session": "20261209-020608-tutor",
+  "job": "tutor",
+  "topic": "agent-architecture",
+  "configs": [
+    "c0-baseline",
+    "final"
+  ],
+  "created_at": "2026-12-09T02:06:08Z",
+  "minutes": 30,
+  "quick": false,
+  "teach_only": false,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261201-225735-agent-architecture-m30-r1",
+        "20261203-213505-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p01"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261201-225735-agent-architecture-m30-r1",
+        "20261203-213505-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p02"
+    },
+    {
+      "pair_id": "003",
+      "run_pair": [
+        "20261201-225735-agent-architecture-m30-r1",
+        "20261203-213505-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p03"
+    },
+    {
+      "pair_id": "004",
+      "run_pair": [
+        "20261201-225735-agent-architecture-m30-r1",
+        "20261203-213505-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p04"
+    },
+    {
+      "pair_id": "005",
+      "run_pair": [
+        "20261201-225735-agent-architecture-m30-r1",
+        "20261203-213505-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p05"
+    },
+    {
+      "pair_id": "006",
+      "run_pair": [
+        "20261201-225735-agent-architecture-m30-r1",
+        "20261203-213505-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p06"
+    },
+    {
+      "pair_id": "007",
+      "run_pair": [
+        "20261201-230001-agent-architecture-m30-r2",
+        "20261203-234922-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p01"
+    },
+    {
+      "pair_id": "008",
+      "run_pair": [
+        "20261201-230001-agent-architecture-m30-r2",
+        "20261203-234922-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p02"
+    },
+    {
+      "pair_id": "009",
+      "run_pair": [
+        "20261201-230001-agent-architecture-m30-r2",
+        "20261203-234922-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p03"
+    },
+    {
+      "pair_id": "010",
+      "run_pair": [
+        "20261201-230001-agent-architecture-m30-r2",
+        "20261203-234922-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p04"
+    },
+    {
+      "pair_id": "011",
+      "run_pair": [
+        "20261201-230001-agent-architecture-m30-r2",
+        "20261203-234922-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p05"
+    },
+    {
+      "pair_id": "012",
+      "run_pair": [
+        "20261201-230001-agent-architecture-m30-r2",
+        "20261203-234922-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p06"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "left",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-09T02:06:37Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "left",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-09T02:06:42Z"
+    },
+    {
+      "pair_id": "003",
+      "choice": "right",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-09T02:06:47Z"
+    },
+    {
+      "pair_id": "004",
+      "choice": "right",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-09T02:06:51Z"
+    },
+    {
+      "pair_id": "005",
+      "choice": "right",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-09T02:06:55Z"
+    },
+    {
+      "pair_id": "006",
+      "choice": "left",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-09T02:06:58Z"
+    },
+    {
+      "pair_id": "007",
+      "choice": "right",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-09T02:07:01Z"
+    },
+    {
+      "pair_id": "008",
+      "choice": "left",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-09T02:07:03Z"
+    },
+    {
+      "pair_id": "009",
+      "choice": "left",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-09T02:07:07Z"
+    },
+    {
+      "pair_id": "010",
+      "choice": "left",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-09T02:07:11Z"
+    },
+    {
+      "pair_id": "011",
+      "choice": "right",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-09T02:07:14Z"
+    },
+    {
+      "pair_id": "012",
+      "choice": "right",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-09T02:07:17Z"
+    }
+  ],
+  "complete": true
+}

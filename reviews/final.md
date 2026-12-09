@@ -149,7 +149,7 @@ TODO
 
 ### What I would do next
 
-I would try to lower the costs of grading because of how expensive it is and improve lesson creation time because 13 minutes between lesson is inefficient unless it is building in the background of the current lesson.
+I would try to lower the costs of grading because of how expensive it is at 1.76M tokens per run in the final and improve lesson creation time because 13 minutes between lessons is inefficient unless it is building in the background of the current lesson.
 
 ## Learning sessions
 
