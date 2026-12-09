@@ -76,7 +76,12 @@ You reviewed `final` openly, knowing you built it, and then compared it with `c0
 Give the blind tally for each job, and say where it agreed with your open reviews and where it did not.
 Where they disagreed, say what you think happened.
 
-TODO: your answer to prompt 6.
+Teach 1-1
+Quiz baseline 2-0
+Grade final,baseline, tie 14-9-1
+Tutor final 12-0
+
+The tallies above agreed on teach, grade, and tutor. But disagreed on quiz. The tutor being personalized was a huge improvement but it was barely blind I can definitely tell because of the length and specific problem. The quiz was more thorough which is why I preferred the baseline option.
 
 ---
 
