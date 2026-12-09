@@ -57,7 +57,7 @@ The lesson didn't get better by my own ratings: they were already high and staye
 Which components did `final` keep and which did it drop, and what rule did you use to decide?
 Then name one change anywhere on the ladder that did not pay off: what you expected, what you measured, and what you did about it.
 
-TODO: your answer to prompt 4.
+The final didn't drop any components and kept all four. The rule I used to decide was if it was slightly helpful then the cost didn't matter as long as the learner benefitted. However, the grade loop didn't earn its cost of +0.58M tokens and I wouldn't pay the price for the split again. I expected better lessons and lower cost but I rated the lessons about the same while the lesson tokens rose 44%. I still kept it though because my initial ratings were biased and they were slightly better but not enough to warrant a whole number change. These are still kept because the grade reviewer still benefitted the learner and the personalized feedback is nice. 
 
 ---
 
@@ -67,6 +67,10 @@ Which component did you remove, and what did you predict would happen to quality
 Then the result, with the numbers of the ablation's run beside `final`'s, and what one run lets you claim and what it does not.
 
 I removed the grade reviewer and I predict that the grading will get cheaper without the reviewer because adding costed me about .58M more per run. I imagine the verdict agreement to be the same but the feedback to get worse since its not double checking them.
+
+Grade tokens: 1.76M in final (2 runs) against 0.70M in the ablation (1 run)
+
+The run lets me claim of the verdict agreement / false-wrong / misconception hits: 1.00 / 0.00 / 1.00 in both. However it can't show whether the 0.70M usage holds every time or if the feedback got worse.
 
 ---
 
@@ -111,4 +115,4 @@ What you tried, what it showed, and the one number that says so.
 For the length study, give the outcome your `PREREG.md` rule points to.
 If you did not take a stretch, write "No stretch."
 
-TODO: your answer to prompt 9.
+No stretch
