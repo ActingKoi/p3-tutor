@@ -1,0 +1,39 @@
+{
+  "id": "0001",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The recursive case is the branch that calls the function's own name with a modified argument: return [n] + countdown_list(n - 1). Option a is the base case, the branch with no self-call, so picking it shows the two branches being swapped.",
+      "distractors": {"a": "M4"}
+    },
+    {
+      "id": "q2",
+      "answer": 12,
+      "rationale": "Down: double_sum(3) = 6 + double_sum(2), double_sum(2) = 4 + double_sum(1), double_sum(1) = 2 + double_sum(0), double_sum(0) = 0. Up: 0, then 2, then 6, then 12. An answer of 0 takes the base case's value as the result, which shows M3; an answer of 6 stops after the first call's own term."
+    },
+    {
+      "id": "q3",
+      "answer": "the argument never gets smaller, so the base case n == 0 is never reached",
+      "accepted": [
+        "it passes n unchanged",
+        "n never changes",
+        "the argument does not shrink",
+        "it should be f(n - 1)",
+        "it never moves toward the base case",
+        "n stays 4 forever so it recurses forever"
+      ],
+      "rationale": "A base case only ends the recursion if the argument moves toward it; f(n) passes the same value, so every call takes the same branch forever. An answer blaming a missing base case shows M2."
+    },
+    {
+      "id": "q4",
+      "answer": 2,
+      "rationale": "length(\"bc\") returns 1 + length(\"c\") = 1 + (1 + length(\"\")) = 1 + 1 + 0 = 2, and it hands that 2 up to length(\"abc\"), which returns 3. An answer of 3 gives the outer call's value, and an answer of 0 gives the base case's value, which shows M3."
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "Handing on the rest of the list each time means the list eventually becomes empty, so the base case must test for the empty list and return 0, the sum of no numbers. Option a stops one item early and drops the last number, option c indexes an empty list and raises an error, and option d inverts the test so the recursion ends immediately."
+    }
+  ]
+}

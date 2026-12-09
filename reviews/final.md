@@ -45,35 +45,35 @@ The grader works: verdict agreement stayed at 1.00, the trace shows the grader a
 
 ## Major review
 
-**Run:** bench/runs/final/TODO
+**Run:** bench/runs/final/20261203-234922-agent-architecture-m30-r1
 
 **Live tries:**
 
-TODO: one line that points at your three learning sessions under Learning sessions below, and names anything else you tried with `final`.
+Session 1 below: a recursion lesson, quiz and grading on python-basics
 
 ### Lesson
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Overall quality
 
-Rating: TODO
+Rating: 4
 
 TODO
 
@@ -81,31 +81,31 @@ TODO
 
 #### Difficulty
 
-Rating: TODO
+Rating: 3
 
 TODO
 
 #### Coverage of the lesson's core
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Wording and possible misreadings
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Writing quality
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
 TODO
 
@@ -113,19 +113,19 @@ TODO
 
 #### Useful
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Explains enough
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Personalized to how I like things explained
 
-Rating: TODO
+Rating: 5
 
 TODO
 
@@ -133,13 +133,13 @@ TODO
 
 #### Guardrails
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Personalization
 
-Rating: TODO
+Rating: 5
 
 TODO
 
@@ -149,17 +149,17 @@ TODO
 
 ### What I would do next
 
-TODO
+I would try to lower the costs of grading because of how expensive it is and improve lesson creation time because 13 minutes between lesson is inefficient unless it is building in the background of the current lesson.
 
 ## Learning sessions
 
 ### Session 1
 
-**Date:** TODO
+**Date:** 2026-12-08
 
-**Topic:** TODO
+**Topic:** python-basics, recursion (base case and recursive case)
 
-TODO
+I asked for a 15 minute recursion lesson and a quiz in the chat. The lesson and analogies were helpful. Even though I got everything right, the feedback was helpful and solidfied my thoughts. One thing where it annoyed me was that the lesson took about 13 minutes to build, this can cause me to lose focus especially if I'm in flow state and I have to wait for the next lesson. I took recursion because I already learned it but still need a refresher so I can check how the quiz is. A faster lesson creation would be ideal.
 
 ### Session 2
 

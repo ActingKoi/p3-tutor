@@ -1,0 +1,49 @@
+{
+  "id": "0001",
+  "objective": "O1",
+  "title": "Recursion: base case, recursive case, and tracing a call",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "Here is a Python function:\n\ndef countdown_list(n):\n    if n == 1:\n        return [1]\n    return [n] + countdown_list(n - 1)\n\nWhich part of it is the recursive case?",
+      "options": [
+        {"id": "a", "text": "The line if n == 1: return [1]"},
+        {"id": "b", "text": "The parameter n in the function header"},
+        {"id": "c", "text": "The line return [n] + countdown_list(n - 1)"},
+        {"id": "d", "text": "The square brackets that build the list"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "Trace this function by hand:\n\ndef double_sum(n):\n    if n == 0:\n        return 0\n    return 2 * n + double_sum(n - 1)\n\nWhat number does double_sum(3) return?"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O1",
+      "stem": "A classmate writes def f(n): return 1 if n == 0 else n * f(n) and calls f(4). The base case n == 0 is written correctly, but the call never finishes. In one sentence, what is wrong with the recursive call?"
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "Here is a Python function:\n\ndef length(s):\n    if s == \"\":\n        return 0\n    return 1 + length(s[1:])\n\nWhile length(\"abc\") is running, what number does the inner call length(\"bc\") return to the call above it?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "You are writing a recursive function that adds up the numbers in a list, where each call handles the first number and hands the rest on. Which base case is correct for it?",
+      "options": [
+        {"id": "a", "text": "if len(nums) == 1: return 0"},
+        {"id": "b", "text": "if nums == []: return 0"},
+        {"id": "c", "text": "if nums == []: return nums[0]"},
+        {"id": "d", "text": "if len(nums) > 0: return 0"}
+      ]
+    }
+  ]
+}

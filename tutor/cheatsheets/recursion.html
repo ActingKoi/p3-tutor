@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recursion cheat sheet: label it, trace it</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --warn: #8c2f39; --warn-soft: #f9eaec;
+      --ok: #2f6b3a; --ok-soft: #e7f2e9; --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e; --accent: #eaa77a;
+              --accent-soft: #2c231d; --warn: #f0a3ac; --warn-soft: #2f1f22; --ok: #9fd3a8; --ok-soft: #1c2a1f; --code-bg: #23211e; }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 18px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.45; }
+    main { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: 1.7rem; margin: 0 0 0.25rem; }
+    h2 { font-family: var(--sans); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
+         color: var(--accent); margin: 1.5rem 0 0.4rem; }
+    p, li { margin: 0.3rem 0; }
+    .kicker { font-family: var(--sans); font-size: 0.78rem; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 0.7rem; overflow-x: auto; line-height: 1.4; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 0.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--rule); }
+    th { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; }
+    .box { border-radius: 6px; padding: 0.6rem 0.9rem; margin: 0.6rem 0; }
+    .warn { background: var(--warn-soft); border-left: 3px solid var(--warn); }
+    .ok { background: var(--ok-soft); border-left: 3px solid var(--ok); }
+    a { color: var(--accent); }
+    footer { font-family: var(--sans); font-size: 0.8rem; color: var(--muted); margin-top: 1.5rem; border-top: 1px solid var(--rule); padding-top: 0.6rem; }
+    @media (max-width: 34rem) { .cols { grid-template-columns: 1fr; } }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #333; --rule: #bbb; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 10.5pt; }
+      main { max-width: none; padding: 0; }
+      a[href^="http"]::after { content: ""; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="kicker">Cheat sheet &middot; from <a href="../lessons/0001-recursion-basics.html">lesson 0001</a></div>
+  <h1>Recursion: label it, trace it</h1>
+
+  <h2>The two parts, every time</h2>
+  <table>
+    <tr><th>Part</th><th>How to spot it</th><th>In <code>factorial</code></th></tr>
+    <tr><td>Base case</td><td>the branch with <strong>no call to the function's own name</strong></td><td><code>if n == 0 or n == 1: return 1</code></td></tr>
+    <tr><td>Recursive case</td><td>the branch that calls its own name with a <strong>changed</strong> argument</td><td><code>return n * factorial(n - 1)</code></td></tr>
+  </table>
+
+  <h2>Writing one: fill in the blanks</h2>
+  <pre><code>def f(&lt;input&gt;):
+    if &lt;the smallest input&gt;:      # base case
+        return &lt;the answer outright&gt;
+    return &lt;this step&gt; &lt;combine&gt; f(&lt;smaller input&gt;)   # recursive case</code></pre>
+  <div class="cols">
+    <div>
+      <h2>The shrink must match the test</h2>
+      <table>
+        <tr><th>Base case tests</th><th>Call must pass</th></tr>
+        <tr><td><code>n == 0</code></td><td><code>n - 1</code></td></tr>
+        <tr><td><code>nums == []</code></td><td><code>nums[1:]</code></td></tr>
+        <tr><td><code>s == ""</code></td><td><code>s[1:]</code></td></tr>
+      </table>
+    </div>
+    <div>
+      <h2>Three ways it runs forever</h2>
+      <ul>
+        <li>no base case at all</li>
+        <li>argument unchanged: <code>f(n)</code></li>
+        <li>argument moving the wrong way: <code>f(n + 1)</code></li>
+      </ul>
+      <p class="kicker">Python stops it with an error after about 1000 calls.</p>
+    </div>
+  </div>
+
+  <h2>Tracing by hand: two columns, down then up</h2>
+  <pre><code>down                        up
+f(3) = 3 * f(2)             = 3 * 2 = 6    &lt;- the answer
+f(2) = 2 * f(1)             = 2 * 1 = 2
+f(1) = 1   (base case)      = 1</code></pre>
+  <ol>
+    <li>Test the base case first on each new argument.</li>
+    <li>Not the base case? Write the line with the call left unevaluated, and go down one.</li>
+    <li>At the base case, write its value.</li>
+    <li>Substitute upward, one line at a time. The <strong>first</strong> line holds the answer.</li>
+  </ol>
+
+  <div class="box ok">Answer check: <code>factorial(3)</code> is 6, <code>total([4,1,2])</code> is 7, <code>length("abc")</code> is 3.</div>
+  <div class="box warn">Points lost most often: giving the base case's value (1 or 0) as the final answer, and swapping the labels on the two branches.</div>
+
+  <h2>Words to use on an exam</h2>
+  <p>"Base case: <code>&lt;condition&gt;</code>, returns <code>&lt;value&gt;</code> with no further call. Recursive case: calls itself with <code>&lt;smaller argument&gt;</code>, which moves toward the base case. The returns combine upward, so the outermost call produces the result."</p>
+
+  <footer>Full lesson, with the figures and the practice: <a href="../lessons/0001-recursion-basics.html">lesson 0001, recursion basics</a>.</footer>
+</main>
+</body>
+</html>

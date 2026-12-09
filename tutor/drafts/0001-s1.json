@@ -1,0 +1,37 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, c. The recursive case is the branch with the self-call, return [n] + countdown_list(n - 1); the branch without a self-call (if n == 1: return [1]) is the base case. Keep that test in mind: self-call present means recursive case, no self-call means base case."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "12 is right. The rule: each call's return value has to travel back up through every call above it before the trace is done, not just down to the base case."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct idea: n stays 4 forever because the call is f(n), not f(n - 1), so the base case n == 0 never gets reached. 'Decrements' is a fine word here since n is a number, but the general rule underneath it is that the argument must move toward whatever the base case tests, not specifically shrink numerically: a list has to get shorter, a string has to lose characters. Same idea, different word depending on the data."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "2 is right. The rule: the inner call's value has to come back before the outer call adds its own 1."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "b is right. Since each call hands on the rest of the list, the list eventually becomes empty, so the base case has to test for nums == [] and return 0, the sum of nothing. You avoided the off-by-one trap in option a and the empty-index error in option c."
+    }
+  ],
+  "summary": "5 of 5, a clean pass. You traced both the down and up sides of a call correctly (q2, q4), picked the right base case for a shrinking argument (q5), and diagnosed the broken recursion by reasoning, not just by matching a symptom (q3). Pattern to watch: nothing in this set tripped you, but when you see a different data type (a list or a string instead of a number), restate 'the argument moves toward the base case' in that type's terms before you answer, since that's the form q3's rationale takes on other items."
+}
