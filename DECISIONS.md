@@ -95,7 +95,7 @@ You tuned the tutor on the shared topic only.
 On your test topic, did `final` still beat `c0-baseline`, and was the gain smaller, the same, or larger than on the shared topic?
 Give one number or one quote from each config's output on it.
 
-The final was behind on the shared topic because it was 0.83 against 1.00 score but tied on the test topic with 1.00 each. The length of the final was closer to the asked length at 0.82 compared to the baseline's 0.57. However the final cost 3.5 times against the baseline on the test topic so I would say the final did beat the baseline but the gain is minimal for the cost required for it. The final was smaller than the baseline on the shared topic but was larger on the length.
+The final was behind on the shared topic because it was 0.83 against 1.00 score but tied on the test topic with 1.00 each. The length of the final was closer to the asked length at 0.82 compared to the baseline's 0.57. However the final cost 3.5 times against the baseline on the test topic so I would say the final did beat the baseline but the gain is minimal for the cost required for it. On my test topic, final's gain over the baseline was greater than on the shared topic, because on facts it went from 0.83 on the shared topic to 1.00 on the test topic, and on length it was 1.15 to 0.82.
 
 ---
 
