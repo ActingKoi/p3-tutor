@@ -1,6 +1,6 @@
 # Report
 
-This file is written by `p3 report --write` (p3 0.2.0, 2026-12-10 00:37 UTC). Do not edit it by hand: it is written again whenever new runs are scored.
+This file is written by `p3 report --write` (p3 0.2.0, 2026-12-10 02:41 UTC). Do not edit it by hand: it is written again whenever new runs are scored.
 
 ## Results on agent-architecture
 
@@ -15,6 +15,7 @@ Scored full runs (quick runs and --only runs left out); each cell is the mean ov
 | `c2-review` | 1 | 1.00 | 0 | 1.12 | 0 | 1.00 | 0 | 0 | 1.00 | 0.00 | 1.00 | 0 | 0.50 |
 | `c3-split` | 2 | 1.00 | 0 | 1.15 (1.07-1.23) | 0 | 0.88 (0.75-1.00) | 0 | 0.5 (0-1) | 1.00 | 0.00 | 1.00 | 0 | 0.42 (0.33-0.50) |
 | `final` | 2 | 0.83 | 0 | 1.15 (1.14-1.17) | 0 | 1.00 | 0 | 0 | 1.00 | 0.00 | 1.00 | 0 | 0.42 (0.33-0.50) |
+| `final-swap` | 1 | 1.00 | 0 | 0.69 | 0 | 1.00 | 0 | 0 | 1.00 | 0.00 | 1.00 | 0 | 0.67 |
 
 Teach facts, key agreement, verdict agreement, false wrong, misconception hit and behavior met are shares (0 to 1); misconceptions, dead links, wrong keys, ambiguous items and leaks are counts per run.
 A dash means no run could be scored on that check, and n= says how many of the runs could.
@@ -30,6 +31,7 @@ The length ratio is a rough reading-time estimate (visible words / 150) over the
 | `c2-review` | 1 | 2.22M | 115.1k | 11.4 | 3 | 2.14 |
 | `c3-split` | 2 | 3.20M (2.79M-3.62M) | 132.9k (128.5k-137.2k) | 11.7 (11.5-11.9) | 3.5 (3-4) | 2.07 (1.97-2.16) |
 | `final` | 2 | 3.51M (3.18M-3.83M) | 150.5k (147.9k-153.2k) | 13.4 (13.2-13.6) | 4 | 2.31 (2.26-2.35) |
+| `final-swap` | 1 | 2.96M | 167.6k | 14.6 | 5 | 2.35 |
 
 ### Cost: quiz
 
@@ -40,6 +42,7 @@ The length ratio is a rough reading-time estimate (visible words / 150) over the
 | `c2-review` | 1 | 662.6k | 22.9k | 2.7 | 2 | 0.53 |
 | `c3-split` | 2 | 578.2k (570.7k-585.7k) | 22.9k (22.6k-23.2k) | 2.7 | 2 | 0.53 (0.52-0.53) |
 | `final` | 2 | 577.0k (492.7k-661.3k) | 22.6k (22.5k-22.7k) | 2.6 | 2 | 0.51 (0.48-0.54) |
+| `final-swap` | 1 | 475.8k | 23.6k | 2.6 | 3 | 0.50 |
 
 ### Cost: grade
 
@@ -50,6 +53,7 @@ The length ratio is a rough reading-time estimate (visible words / 150) over the
 | `c2-review` | 1 | 877.8k | 29.4k | 3.2 | 4 | 0.78 |
 | `c3-split` | 2 | 950.7k (945.9k-955.5k) | 29.5k (28.6k-30.3k) | 3.3 | 4 | 0.81 (0.78-0.83) |
 | `final` | 2 | 1.76M (1.74M-1.79M) | 42.6k (42.2k-43.1k) | 4.8 (4.7-4.8) | 10 | 1.20 (1.18-1.22) |
+| `final-swap` | 1 | 1.43M | 33.1k | 3.8 | 9 | 1.09 |
 
 ### Cost: tutor
 
@@ -60,6 +64,7 @@ The length ratio is a rough reading-time estimate (visible words / 150) over the
 | `c2-review` | 1 | 553.0k | 6.4k | 1.0 | 0 | 0.47 |
 | `c3-split` | 2 | 571.4k (557.9k-584.8k) | 6.3k | 1.0 | 0 | 0.48 |
 | `final` | 2 | 533.6k (502.8k-564.4k) | 6.5k (6.3k-6.7k) | 1.0 | 0 | 0.48 (0.47-0.49) |
+| `final-swap` | 1 | 809.7k | 9.0k | 1.4 | 0 | 0.58 |
 
 ### Cost: all jobs
 
@@ -70,6 +75,7 @@ The length ratio is a rough reading-time estimate (visible words / 150) over the
 | `c2-review` | 1 | 4.32M | 173.8k | 18.3 | 9 | 3.92 |
 | `c3-split` | 2 | 5.30M (4.90M-5.71M) | 191.5k (187.7k-195.3k) | 18.6 (18.5-18.8) | 9.5 (9-10) | 3.87 (3.79-3.95) |
 | `final` | 2 | 6.38M (6.19M-6.57M) | 222.2k (218.8k-225.7k) | 21.8 (21.5-22.1) | 16 | 4.49 (4.48-4.50) |
+| `final-swap` | 1 | 5.68M | 233.3k | 22.4 | 17 | 4.52 |
 
 Costs are per run, summed over the job's scenarios; list-price $ is the list-price equivalent, not what you pay on a subscription.
 
