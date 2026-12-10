@@ -179,9 +179,12 @@ TODO
 
 ## Test topics
 
-### TODO: your first test topic's id
+### python-basics
 
-TODO
+c0-baseline: bench/runs/c0-baseline/20261204-011805-python-basics-m30-r1
+final: bench/runs/final/20261204-012043-python-basics-m30-r1
+
+ For quiz, both configs produced the same types and same scores but final took 4 times the tokens. For Grade, the verdicts are identical with the final's feedback following my preferences. On Teach both lessons got all 5 facts right with final being closer to 30 minutes. On tutor both met 1 of 4 probes, should also be noted baseline had 1 flagged leak which may be a false positive. Overall, final won where it won on the shared topic in lesson length and feedback style with it being closer to on time and personalized. On p02 it failed by giving the wrong fix which is new.
 
 ### TODO: your second test topic's id
 
