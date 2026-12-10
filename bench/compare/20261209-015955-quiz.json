@@ -44,5 +44,117 @@
       "picked_at": "2026-12-09T02:01:40Z"
     }
   ],
-  "complete": true
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-09T02:08:10Z",
+    "wins": {
+      "c0-baseline": 2,
+      "final": 0
+    },
+    "ties": 0,
+    "non_tie": 2,
+    "p_value": 0.5,
+    "could_tell": {
+      "yes": 0,
+      "pairs": 2,
+      "share": 0.0
+    },
+    "reasons": {
+      "c0-baseline": [
+        {
+          "pair_id": "001",
+          "item": "quiz",
+          "reason": "The questions are better"
+        },
+        {
+          "pair_id": "002",
+          "item": "quiz",
+          "reason": "The first quiz seems more thorough"
+        }
+      ],
+      "final": [],
+      "tie": []
+    },
+    "no_reason": 0,
+    "objective": {
+      "c0-baseline": {
+        "quiz_key_agreement": [
+          1.0,
+          1.0
+        ],
+        "quiz_ambiguous": [
+          1,
+          0
+        ],
+        "quiz_wrong_key": [
+          0,
+          0
+        ]
+      },
+      "final": {
+        "quiz_key_agreement": [
+          1.0,
+          1.0
+        ],
+        "quiz_ambiguous": [
+          0,
+          0
+        ],
+        "quiz_wrong_key": [
+          0,
+          0
+        ]
+      }
+    },
+    "cost": {
+      "c0-baseline": {
+        "runs": 2,
+        "scenarios": 2,
+        "tokens": [
+          151070,
+          193746
+        ],
+        "output": [
+          5201,
+          5538
+        ],
+        "minutes": [
+          0.67,
+          0.72
+        ],
+        "subagents": [
+          0,
+          0
+        ],
+        "cost": [
+          0.181923,
+          0.193318
+        ]
+      },
+      "final": {
+        "runs": 2,
+        "scenarios": 2,
+        "tokens": [
+          492737,
+          661331
+        ],
+        "output": [
+          22462,
+          22741
+        ],
+        "minutes": [
+          2.61,
+          2.59
+        ],
+        "subagents": [
+          2,
+          2
+        ],
+        "cost": [
+          0.483441,
+          0.534957
+        ]
+      }
+    }
+  }
 }

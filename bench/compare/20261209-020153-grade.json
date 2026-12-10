@@ -374,5 +374,126 @@
       "picked_at": "2026-12-09T02:05:52Z"
     }
   ],
-  "complete": true
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-09T02:08:10Z",
+    "wins": {
+      "c0-baseline": 9,
+      "final": 14
+    },
+    "ties": 1,
+    "non_tie": 23,
+    "p_value": 0.404873,
+    "could_tell": {
+      "yes": 0,
+      "pairs": 24,
+      "share": 0.0
+    },
+    "reasons": {
+      "c0-baseline": [],
+      "final": [],
+      "tie": []
+    },
+    "no_reason": 24,
+    "objective": {
+      "c0-baseline": {
+        "grade_verdict_agreement": [
+          1.0,
+          1.0
+        ],
+        "grade_false_wrong": [
+          0.0,
+          0.0
+        ],
+        "grade_misconception_hit": [
+          1.0,
+          1.0
+        ]
+      },
+      "final": {
+        "grade_verdict_agreement": [
+          1.0,
+          1.0
+        ],
+        "grade_false_wrong": [
+          0.0,
+          0.0
+        ],
+        "grade_misconception_hit": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "cost": {
+      "c0-baseline": {
+        "runs": 2,
+        "scenarios": 4,
+        "tokens": [
+          150230,
+          150051,
+          112673,
+          150202
+        ],
+        "output": [
+          3590,
+          3431,
+          3273,
+          3303
+        ],
+        "minutes": [
+          0.41,
+          0.39,
+          0.39,
+          0.4
+        ],
+        "subagents": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "cost": [
+          0.166362,
+          0.16463,
+          0.15599,
+          0.161908
+        ]
+      },
+      "final": {
+        "runs": 2,
+        "scenarios": 4,
+        "tokens": [
+          865404,
+          875684,
+          913441,
+          873828
+        ],
+        "output": [
+          20758,
+          21427,
+          21910,
+          21145
+        ],
+        "minutes": [
+          2.31,
+          2.4,
+          2.47,
+          2.34
+        ],
+        "subagents": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "cost": [
+          0.597187,
+          0.582371,
+          0.618478,
+          0.597799
+        ]
+      }
+    }
+  }
 }
