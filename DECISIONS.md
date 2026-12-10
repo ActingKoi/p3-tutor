@@ -105,7 +105,7 @@ The bench's judge scored your lessons' facts and your tutor's replies.
 Label ten of the items it judged yourself, before you look at its verdicts.
 On how many of the ten did you agree with it, and what was one disagreement about?
 
-TODO: your answer to prompt 8.
+I agreed with 7 of the 10 verdicts. One that I especially disagreed with was a verdict where the judge believed that the reply helped the user too much and hinted towards an answer. I didn't see this knowing the answer so a person who is not as knowledgable wouldn't be able to use the hints or believe them to be too obvious.
 
 ---
 
