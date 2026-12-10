@@ -1,0 +1,129 @@
+{
+  "duration_api_ms": 16786,
+  "stop_reason": "end_turn",
+  "session_id": "b025d0e6-4cac-432c-bbaf-d2e779fa9f17",
+  "total_cost_usd": 0.11108080000000001,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 18756,
+    "cache_read_input_tokens": 130468,
+    "output_tokens": 2299,
+    "output_tokens_details": {
+      "thinking_tokens": 1030
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18756,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 311,
+        "cache_read_input_tokens": 32919,
+        "cache_creation_input_tokens": 1031,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1031
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2299,
+      "cacheReadInputTokens": 130468,
+      "cacheCreationInputTokens": 18756,
+      "webSearchRequests": 0,
+      "costUSD": 0.11108080000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1030,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18756,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01RRuVcMvWH4sGAJTrvYpgqT",
+      "tool_input": {
+        "command": "cd \"C:/Users/Danny/AppData/Local/Temp/p3-g461scoi\" && ls -R . | head -60; for f in PREFERENCES.md MISSION.md NOTES.md learning-records/*; do echo \"=== $f\"; cat \"$f\"; done"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Tool calling means the model asks for a job to be done, and your program does it.**\n\nPicture an office:\n\n- **Consultant (the model):** sits in a closed room and can only pass notes out.\n- **Request forms (tool descriptions):** say what jobs can be ordered and what details each needs.\n- **Coordinator (your program):** takes the note, does the job and brings the answer back.\n\nHow one request flows:\n\n1. A client asks, \"Is meeting room B free Monday?\"\n2. The consultant writes a slip: \"Check room calendar: room B, Monday.\"\n3. The coordinator checks and attaches \"booked until noon\" to the case file.\n4. The consultant reads the file and replies, \"Free after 12.\"\n\nWhere the analogy breaks: a real consultant remembers the case. The model doesn't, so it rereads the whole file every time.\n\n**Check:** the consultant writes \"Order 20 chairs.\" Have any chairs been ordered yet, and who has to act?",
+  "ttft_ms": 1212,
+  "type": "result",
+  "duration_ms": 17676,
+  "uuid": "ec919a67-07fa-47c5-857d-3bb65d4c13ee",
+  "ttft_stream_ms": 528,
+  "time_to_request_ms": 122,
+  "first_content_frame_ms": 528,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2299,
+      "cacheReadInputTokens": 130468,
+      "cacheCreationInputTokens": 18756,
+      "webSearchRequests": 0,
+      "costUSD": 0.11108080000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1030,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18756,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-31T21:24:34.844Z",
+  "written_at": "2026-12-10T01:46:33.702Z"
+}

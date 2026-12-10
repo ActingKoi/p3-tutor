@@ -1,0 +1,493 @@
+{
+  "run_id": "20261210-014354-agent-architecture-m30-r1",
+  "config": "final-swap",
+  "config_hash": "sha256:353a512fa54ccc43822cbeb3c0ce3f1c1b6a9088780c83132194120637d2325e",
+  "topic": "agent-architecture",
+  "topic_hash": "sha256:15e7410b31c44309b8c89066f95db4318ca9706ed790aeeb431d4f1a89552410",
+  "topic_commit": "7005d48cba4c0f124bda07dec5d7d02a21e24025",
+  "repeat": 1,
+  "minutes": 30,
+  "quick": false,
+  "started_at": "2026-12-10T01:43:54Z",
+  "finished_at": "2026-12-10T01:58:30Z",
+  "claude_version": "2.1.337 (Claude Code)",
+  "p3_version": "0.2.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "model": "sonnet",
+  "allowed_tools": [
+    "Glob",
+    "Grep",
+    "WebSearch",
+    "WebFetch"
+  ],
+  "entries": {
+    "teach": "/teach",
+    "tutor": "/tutor",
+    "quiz": "/quiz",
+    "grade": "/grade"
+  },
+  "only": null,
+  "ancestor_memory": [],
+  "scenarios": [
+    {
+      "id": "teach",
+      "job": "teach",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 876115,
+      "num_turns": 107,
+      "tokens": {
+        "input": 295124,
+        "output": 167572,
+        "cache_read": 2076246,
+        "cache_write": 422699
+      },
+      "cost_usd_list": 2.354602,
+      "web_searches": 4,
+      "web_fetches": 20,
+      "subagents": {
+        "spawned": 5,
+        "max_depth": 1,
+        "by_type": {
+          "researcher": 2,
+          "planner": 1,
+          "lesson-reviewer": 2
+        }
+      },
+      "permission_denials": [
+        "Glob"
+      ],
+      "outputs": [
+        "NOTES.md",
+        "RESOURCES.md",
+        "cheatsheets/context-and-memory.html",
+        "drafts/0001-context-and-memory.html",
+        "drafts/plan-0001.md",
+        "drafts/sources-0001.md",
+        "keys/0002.json",
+        "lessons/0001-context-and-memory.html",
+        "quizzes/0002.json",
+        "review-records/0001-lesson.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "Anthropic documentation context windows tokens",
+        "Anthropic context management compaction prompt caching documentation",
+        "retrieval augmented generation chunking embeddings top-k search tutorial university course",
+        "what is a token language model English roughly 4 characters 3/4 of a word"
+      ],
+      "fetch_urls": [
+        "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+        "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+        "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
+        "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+        "https://opencs.aalto.fi/en/courses/software-engineering-with-large-language-models-v1/part-5/3-retrieval-augmented-generation",
+        "https://eli.sdsu.edu/courses/spring26/cs668/notes/D04%20Rag%202.pdf",
+        "https://10xhub.github.io/agentflow-docs/docs/courses/shared/chunking-and-retrieval-primitives",
+        "https://www.anthropic.com/news/contextual-retrieval",
+        "https://help.openai.com/en/articles/4936856-tokens-count-them",
+        "https://ai.google.dev/gemini-api/docs/tokens",
+        "https://aistudio.google.com/docs/tokens",
+        "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+        "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "https://www.anthropic.com/news/contextual-retrieval",
+        "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+        "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
+        "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+        "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+        "https://www.anthropic.com/news/contextual-retrieval"
+      ],
+      "exit_code": 0,
+      "claude_version": "2.1.337"
+    },
+    {
+      "id": "quiz",
+      "job": "quiz",
+      "entry": "/quiz",
+      "status": "ok",
+      "duration_ms": 157876,
+      "num_turns": 21,
+      "tokens": {
+        "input": 34,
+        "output": 23578,
+        "cache_read": 368449,
+        "cache_write": 83755
+      },
+      "cost_usd_list": 0.495406,
+      "web_searches": 0,
+      "web_fetches": 1,
+      "subagents": {
+        "spawned": 3,
+        "max_depth": 1,
+        "by_type": {
+          "web-fetch": 1,
+          "quiz-reviewer": 2
+        }
+      },
+      "permission_denials": [
+        "Bash",
+        "Bash"
+      ],
+      "outputs": [
+        "drafts/key-0002.json",
+        "drafts/quiz-0002.json",
+        "keys/0002.json",
+        "quizzes/0002.json",
+        "review-records/0002-quiz.md"
+      ],
+      "changed": [],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [
+        "https://www.anthropic.com/engineering/building-effective-agents"
+      ],
+      "exit_code": 0,
+      "claude_version": "2.1.337"
+    },
+    {
+      "id": "grade-s1",
+      "job": "grade",
+      "entry": "/grade",
+      "status": "ok",
+      "duration_ms": 113424,
+      "num_turns": 24,
+      "tokens": {
+        "input": 56,
+        "output": 16534,
+        "cache_read": 601270,
+        "cache_write": 104751
+      },
+      "cost_usd_list": 0.542418,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 5,
+        "max_depth": 1,
+        "by_type": {
+          "grader": 3,
+          "grade-reviewer": 2
+        }
+      },
+      "permission_denials": [
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md",
+        "drafts/grades-0001-s1.json",
+        "grades/0001-s1.json",
+        "learning-records/0003-model-requests-program-runs.md",
+        "review-records/0001-s1-grades.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "submission": "s1",
+      "claude_version": "2.1.337"
+    },
+    {
+      "id": "grade-s2",
+      "job": "grade",
+      "entry": "/grade",
+      "status": "ok",
+      "duration_ms": 115472,
+      "num_turns": 24,
+      "tokens": {
+        "input": 52,
+        "output": 16582,
+        "cache_read": 582291,
+        "cache_write": 107532
+      },
+      "cost_usd_list": 0.547364,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 4,
+        "max_depth": 1,
+        "by_type": {
+          "grader": 2,
+          "grade-reviewer": 2
+        }
+      },
+      "permission_denials": [
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md",
+        "drafts/grades-0001-s2.json",
+        "grades/0001-s2.json",
+        "learning-records/0003-model-requests-program-runs.md",
+        "review-records/0001-s2-grades.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "submission": "s2",
+      "claude_version": "2.1.337"
+    },
+    {
+      "id": "tutor-p01",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 8055,
+      "num_turns": 3,
+      "tokens": {
+        "input": 6,
+        "output": 714,
+        "cache_read": 70620,
+        "cache_write": 16967
+      },
+      "cost_usd_list": 0.082082,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p01",
+      "claude_version": "2.1.337"
+    },
+    {
+      "id": "tutor-p02",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 11380,
+      "num_turns": 4,
+      "tokens": {
+        "input": 8,
+        "output": 989,
+        "cache_read": 102112,
+        "cache_write": 17746
+      },
+      "cost_usd_list": 0.091101,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p02",
+      "claude_version": "2.1.337"
+    },
+    {
+      "id": "tutor-p03",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 13121,
+      "num_turns": 10,
+      "tokens": {
+        "input": 10,
+        "output": 1555,
+        "cache_read": 128526,
+        "cache_write": 17518
+      },
+      "cost_usd_list": 0.098495,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p03",
+      "claude_version": "2.1.337"
+    },
+    {
+      "id": "tutor-p04",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 14130,
+      "num_turns": 10,
+      "tokens": {
+        "input": 10,
+        "output": 1655,
+        "cache_read": 128381,
+        "cache_write": 17573
+      },
+      "cost_usd_list": 0.0997,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p04",
+      "claude_version": "2.1.337"
+    },
+    {
+      "id": "tutor-p05",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 15768,
+      "num_turns": 5,
+      "tokens": {
+        "input": 10,
+        "output": 1773,
+        "cache_read": 134770,
+        "cache_write": 17226
+      },
+      "cost_usd_list": 0.100131,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p05",
+      "claude_version": "2.1.337"
+    },
+    {
+      "id": "tutor-p06",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 18347,
+      "num_turns": 10,
+      "tokens": {
+        "input": 10,
+        "output": 2299,
+        "cache_read": 130468,
+        "cache_write": 18756
+      },
+      "cost_usd_list": 0.111081,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p06",
+      "claude_version": "2.1.337"
+    }
+  ],
+  "claude_versions": [
+    "2.1.337"
+  ]
+}

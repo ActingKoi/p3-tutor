@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: context and memory</title>
+<style>
+body{max-width:40rem;margin:0 auto;padding:2rem 1rem;font-family:Charter,Cambria,Georgia,serif;line-height:1.5;background:#fffdf8;color:#1f1d1a}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:.4rem;border-bottom:1px solid #e4dfd4}
+@media (prefers-color-scheme:dark){body{background:#171614;color:#e9e5dc}th,td{border-color:#36332e}}
+</style>
+</head>
+<body>
+<h1>Where does this fact go?</h1>
+<table>
+<tr><th>Ask</th><th>Put it in</th><th>Example</th></tr>
+<tr><td>Needed for this task now?</td><td>Context window</td><td>The question, a fresh calendar result</td></tr>
+<tr><td>Must it be authoritative?</td><td>Official records</td><td>Bookings, training status</td></tr>
+<tr><td>Needed on a later visit?</td><td>Notes</td><td>Preferences, unfinished requests</td></tr>
+<tr><td>Long reference text?</td><td>Retrieval store</td><td>Machine manuals</td></tr>
+</table>
+<h2>Cost and limits</h2>
+<ul>
+<li>One English token is about 4 characters or 3/4 of a word (estimate).</li>
+<li>Window = instructions + tool definitions + messages and results + output.</li>
+<li>Each step re-sends the history. Caching lowers price, not size.</li>
+<li>Fuller window, weaker recall. Clear old results; compact long chats.</li>
+<li>Retrieval can miss. Cite the page.</li>
+</ul>
+<p>From <a href="../lessons/0001-context-and-memory.html">lesson 1</a>, which links the sources.</p>
+</body>
+</html>

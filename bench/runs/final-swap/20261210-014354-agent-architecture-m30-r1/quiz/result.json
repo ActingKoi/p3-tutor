@@ -1,0 +1,173 @@
+{
+  "duration_api_ms": 153542,
+  "stop_reason": "end_turn",
+  "session_id": "b7d6118b-4529-4db7-a16a-85408116f71f",
+  "total_cost_usd": 0.49540592,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 40634,
+    "cache_read_input_tokens": 297957,
+    "output_tokens": 12128,
+    "output_tokens_details": {
+      "thinking_tokens": 2758
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 40634,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 360,
+        "cache_read_input_tokens": 52488,
+        "cache_creation_input_tokens": 3340,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3340
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 30,
+      "outputTokens": 21518,
+      "cacheReadInputTokens": 365292,
+      "cacheCreationInputTokens": 72065,
+      "webSearchRequests": 0,
+      "costUSD": 0.49288270000000006,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9439,
+      "cacheCreationEphemeral5mInputTokens": 31431,
+      "cacheCreationEphemeral1hInputTokens": 40634,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 2060,
+      "cacheReadInputTokens": 3157,
+      "cacheCreationInputTokens": 11690,
+      "webSearchRequests": 0,
+      "costUSD": 0.00252322,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 820,
+      "cacheCreationEphemeral5mInputTokens": 11690,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01FcyP1Y7jHwcCLG7TY3Q4b3",
+      "tool_input": {
+        "command": "cd \"C:/Users/Danny/AppData/Local/Temp/p3-rv437w5d\" && cat quizzes/0001.json keys/0001.json learning-records/* submissions/*; ls -a lessons grades drafts review-records .claude/agents 2>&1; cat .claude/agents/quiz-reviewer.md",
+        "description": "Read earlier quiz, key, records and submissions"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_018oU9u2trGTjLwZqvsWM2Q9",
+      "tool_input": {
+        "command": "cd \"C:/Users/Danny/AppData/Local/Temp/p3-rv437w5d\" && cat > /dev/null <<'X'\nX\necho ok",
+        "description": "No-op check"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "quiz-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 21,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**Quiz 0002 is ready:** `quizzes/0002.json`, \"Workflows vs agents: who owns the control flow\".\n\n- **Six items on O4:** four multiple-choice, one numeric, one short answer.\n- **Covers:** telling the two apart, routing, when to use a fixed workflow, when an agent is worth it, model-call cost, and making a step impossible to skip.\n- **No O4 lesson yet:** this quiz is ahead of your lessons. It's based on Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents), and the review tags name topics rather than lesson sections.\n\nTake it here in chat or hand it in for grading. Quiz 0001 is still ungraded; run `/grade` on it.",
+  "ttft_ms": 1598,
+  "type": "result",
+  "duration_ms": 157096,
+  "uuid": "3aa45b93-91e6-4e84-a42e-f3acf76fb3b7",
+  "ttft_stream_ms": 762,
+  "time_to_request_ms": 324,
+  "first_content_frame_ms": 762,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 30,
+      "outputTokens": 21518,
+      "cacheReadInputTokens": 365292,
+      "cacheCreationInputTokens": 72065,
+      "webSearchRequests": 0,
+      "costUSD": 0.49288270000000006,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9439,
+      "cacheCreationEphemeral5mInputTokens": 31431,
+      "cacheCreationEphemeral1hInputTokens": 40634,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 2060,
+      "cacheReadInputTokens": 3157,
+      "cacheCreationInputTokens": 11690,
+      "webSearchRequests": 0,
+      "costUSD": 0.00252322,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 820,
+      "cacheCreationEphemeral5mInputTokens": 11690,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-31T21:24:34.844Z",
+  "written_at": "2026-12-10T01:46:31.874Z"
+}

@@ -1,0 +1,648 @@
+<!doctype html>
+<!--
+  Lesson template for the teach skill.
+  Copy this file to lessons/NNNN-<slug>.html, replace every {{PLACEHOLDER}}, keep the components you need,
+  repeat the ones you need more of, and delete these guidance comments.
+  Keep the CSS and the script inline (or link ../assets/lesson.css if the workspace has one); load nothing from the web.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="{{MINUTES}}">
+  <meta name="p3-objective" content="{{OBJECTIVE_ID}}">
+  <title>{{TITLE}}</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing {
+      font-family: var(--sans);
+    }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .analogy { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; background: var(--accent-soft); }
+    .analogy svg { background: var(--bg); border-radius: 4px; }
+    .analogy-map { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1rem; margin: 0.75rem 0 0; font-size: 0.95rem; }
+    .analogy-map dt { font-weight: 600; }
+    .analogy-map dd { margin: 0; }
+    .analogy-map dt.breaks { color: var(--warn); }
+    .js .stepper [data-step] { opacity: 0; transition: opacity 0.5s ease; }
+    .js .stepper [data-step].shown { opacity: 0.45; }
+    .js .stepper [data-step].current { opacity: 1; }
+    .js .stepper .step-captions li { display: none; }
+    .js .stepper .step-captions li.current { display: list-item; }
+    .stepper .step-captions { margin: 0.75rem 0 0; font-size: 0.95rem; }
+    .step-controls { display: none; gap: 0.5rem; align-items: center; margin-top: 0.75rem; }
+    .js .step-controls { display: flex; }
+    .step-controls button { font: inherit; font-size: 0.9rem; color: inherit; background: transparent; border: 1px solid var(--rule); border-radius: 6px; padding: 0.35rem 0.8rem; cursor: pointer; }
+    .step-controls button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .step-controls button:disabled { opacity: 0.4; cursor: default; }
+    .step-count { font-size: 0.85rem; color: var(--muted); min-width: 6rem; text-align: center; }
+    @media (prefers-reduced-motion: reduce) { .js .stepper [data-step] { transition: none; } }
+    @media print {
+      .js .stepper [data-step] { opacity: 1; }
+      .js .stepper .step-captions li { display: list-item; }
+      .js .step-controls { display: none; }
+    }
+    .final-form { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.5rem 0; }
+    .final-form .label { color: var(--accent); }
+    .final-item { margin: 1rem 0 1.5rem; }
+    .final-item p { margin: 0.25rem 0; }
+    .choices button.picked { border-color: var(--accent); background: var(--accent-soft); }
+    .score-final { font: inherit; font-size: 0.95rem; color: var(--bg); background: var(--accent); border: 0; border-radius: 6px; padding: 0.55rem 1rem; cursor: pointer; }
+    .score-final:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .final-result { margin-top: 0.75rem; }
+    .final-result:empty { margin: 0; }
+    .repair { border-left: 3px solid var(--rule); padding: 0.25rem 0 0.25rem 1rem; margin: 1rem 0; }
+    .repair.needed { border-left-color: var(--warn); }
+    .repair > summary { font-size: 0.95rem; }
+    .repair .check { margin: 1rem 0 0.5rem; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) {
+      html { font-size: 17px; }
+      h1 { font-size: 1.75rem; }
+      main { padding-top: 2rem; }
+    }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <!-- Opening: the win in one sentence, and why it matters for the learner's mission. -->
+  <header>
+    <div class="kicker">Lesson {{NUMBER}} &middot; {{MINUTES}} minutes</div>
+    <h1>{{TITLE}}</h1>
+    <p class="lead">By the end of this lesson you can {{THE ONE TANGIBLE WIN}}.</p>
+    <div class="meta">
+      <span>Objective {{OBJECTIVE_ID}}: {{OBJECTIVE IN PLAIN WORDS}}</span>
+      <span>About {{MINUTES}} minutes</span>
+      <span>Builds on <a href="{{EARLIER LESSON FILE}}">{{EARLIER LESSON TITLE}}</a></span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>{{ONE OR TWO SENTENCES TYING THE WIN TO THE MISSION}}</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#s1">{{SECTION TITLE}}</a></li>
+      <li><a href="#practice">Worked example and practice</a></li>
+      <li><a href="#final-check">Final check</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <!-- Warm-up: recall from earlier lessons or learning records (spacing). Answers on demand. -->
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">2 min</span></h2>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>{{A QUESTION ON SOMETHING THE LEARNER ALREADY LEARNED}}</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>{{THE ANSWER, AND HOW IT CONNECTS TO TODAY}}</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- One section per idea: explain, show an example, check with immediate feedback. Repeat as needed. -->
+  <section id="s1">
+    <h2>{{SECTION TITLE}} <span class="section-time">{{N}} min</span></h2>
+    <p>{{EXPLANATION, WITH A NEW TERM DEFINED AT FIRST USE:}} <dfn>{{TERM}}</dfn> {{IS ...}} (<a href="{{SOURCE URL FROM THIS SESSION}}">{{SOURCE NAME}}</a>).</p>
+
+    <aside class="note">{{A SIDE REMARK THAT WOULD INTERRUPT THE MAIN LINE}}</aside>
+
+    <!-- An analogy picture: a small drawn scene from the learner's world (PREFERENCES.md, "Examples I relate to"),
+         each part labeled with its everyday name and, in the accent color, the technical term it stands for.
+         Simple shapes with soft fills and currentColor outlines; keep the same scene across the lesson.
+         This skeleton shows a person at a desk with a notepad; replace it with the lesson's own scene. -->
+    <figure class="analogy">
+      <svg viewBox="0 0 640 260" role="img" aria-labelledby="an1-title">
+        <title id="an1-title">{{THE SCENE, AND WHAT EACH PART STANDS FOR}}</title>
+        <g stroke="currentColor" stroke-width="2">
+          <!-- desk -->
+          <rect x="140" y="170" width="360" height="16" rx="3" style="fill: var(--accent-soft)"/>
+          <!-- person: head and body -->
+          <circle cx="240" cy="96" r="26" style="fill: var(--ok-soft)"/>
+          <path d="M200 170 q40 -60 80 0 z" style="fill: var(--ok-soft)"/>
+          <!-- notepad on the desk -->
+          <rect x="330" y="120" width="90" height="50" rx="4" style="fill: var(--bg)"/>
+          <line x1="342" y1="136" x2="408" y2="136"/><line x1="342" y1="150" x2="398" y2="150"/>
+          <!-- a shelf of books -->
+          <rect x="520" y="60" width="90" height="110" rx="4" style="fill: var(--warn-soft)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="240" y="40">{{EVERYDAY PART}}</text>
+          <text x="240" y="62" style="fill: var(--accent)">{{TERM}}</text>
+          <text x="375" y="212">{{EVERYDAY PART}}</text>
+          <text x="375" y="234" style="fill: var(--accent)">{{TERM}}</text>
+          <text x="565" y="212">{{EVERYDAY PART}}</text>
+          <text x="565" y="234" style="fill: var(--accent)">{{TERM}}</text>
+        </g>
+      </svg>
+      <figcaption>Picture it like this: {{THE ANALOGY IN ONE SENTENCE}}</figcaption>
+      <dl class="analogy-map">
+        <dt>{{EVERYDAY PART}}</dt><dd>is like the <strong>{{TERM}}</strong>: {{WHY THEY MATCH}}</dd>
+        <dt>{{EVERYDAY PART}}</dt><dd>is like the <strong>{{TERM}}</strong>: {{WHY THEY MATCH}}</dd>
+        <dt class="breaks">Where it breaks</dt><dd>{{WHAT THE ANALOGY GETS WRONG, SO IT TEACHES NO MISCONCEPTION}}</dd>
+      </dl>
+    </figure>
+
+    <!-- A figure: inline SVG, text labels inside, colors from CSS variables or currentColor, a title, a caption.
+         Give each figure its own ids (fig2-title, arrow2, ...). -->
+    <figure>
+      <svg viewBox="0 0 640 120" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">{{WHAT THE FIGURE SHOWS}}</title>
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="20" y="30" width="160" height="60" rx="8"/>
+          <rect x="240" y="30" width="160" height="60" rx="8" style="stroke: var(--accent)"/>
+          <rect x="460" y="30" width="160" height="60" rx="8"/>
+          <line x1="180" y1="60" x2="236" y2="60" marker-end="url(#arrow)"/>
+          <line x1="400" y1="60" x2="456" y2="60" marker-end="url(#arrow)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="100" y="66">{{STEP 1}}</text>
+          <text x="320" y="66" style="fill: var(--accent)">{{STEP 2}}</text>
+          <text x="540" y="66">{{STEP 3}}</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. {{WHAT TO NOTICE IN THE FIGURE}}</figcaption>
+    </figure>
+
+    <!-- A misconception where it bites: name it, say why it is tempting, show why it is wrong. -->
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>{{THE WRONG IDEA, WHY IT IS TEMPTING, AND THE EXAMPLE THAT SHOWS WHAT IS TRUE}}</p>
+    </div>
+
+    <!-- Read, check, repair: every section ends with two checks on its idea. Options: the same number of words,
+         the right one in a varied position. Each button's data-why explains that choice. Each wrong option names,
+         in data-gap, the repair block for the gap that choice reveals; two wrong options that come from the same
+         gap share one repair. Never reuse a quiz item here. -->
+    <div class="check" data-check>
+      <span class="label">Check yourself 1 of 2</span>
+      <p>{{PRACTICE QUESTION ON THE SECTION'S IDEA}}</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-gap="s1-gap-a" data-why="{{WHY THIS IS TEMPTING BUT WRONG}}">{{OPTION}}</button></li>
+        <li><button type="button" data-correct="true" data-why="{{WHY THIS IS RIGHT}}">{{OPTION}}</button></li>
+        <li><button type="button" data-correct="false" data-gap="s1-gap-b" data-why="{{WHY THIS IS TEMPTING BUT WRONG}}">{{OPTION}}</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>{{THE RIGHT OPTION AND WHY, FOR READERS WITHOUT SCRIPTS OR ON PAPER}}</p>
+      </details>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself 2 of 2</span>
+      <p>{{A SECOND QUESTION THAT APPLIES THE IDEA TO A NEW CASE}}</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="{{WHY THIS IS RIGHT}}">{{OPTION}}</button></li>
+        <li><button type="button" data-correct="false" data-gap="s1-gap-b" data-why="{{WHY THIS IS TEMPTING BUT WRONG}}">{{OPTION}}</button></li>
+        <li><button type="button" data-correct="false" data-gap="s1-gap-c" data-why="{{WHY THIS IS TEMPTING BUT WRONG}}">{{OPTION}}</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>{{THE RIGHT OPTION AND WHY, FOR READERS WITHOUT SCRIPTS OR ON PAPER}}</p>
+      </details>
+    </div>
+
+    <!-- Repairs: one short re-read per gap, opened by a wrong answer. Each teaches the missing piece from a new angle
+         (a different example, picture or analogy, not the section's words again), then ends with one fresh retry
+         question on the same gap. Closed until needed, so a learner who got both right reads on. -->
+    <details class="repair" id="s1-gap-a">
+      <summary>Fill the gap: {{THE MISSING PIECE, IN A FEW WORDS}}</summary>
+      <p>{{60 TO 120 WORDS THAT RE-TEACH ONLY THIS PIECE, FROM A NEW ANGLE}}</p>
+      <div class="check" data-check>
+        <span class="label">Try again</span>
+        <p>{{A FRESH QUESTION ON THE SAME GAP}}</p>
+        <ul class="choices">
+          <li><button type="button" data-correct="false" data-why="{{WHY THIS IS TEMPTING BUT WRONG}}">{{OPTION}}</button></li>
+          <li><button type="button" data-correct="true" data-why="{{WHY THIS IS RIGHT}}">{{OPTION}}</button></li>
+        </ul>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+    </details>
+    <!-- ...and one <details class="repair" id="s1-gap-b">, id="s1-gap-c" in the same shape. -->
+  </section>
+
+  <!-- Worked example step by step, then a similar task with the steps faded, solution on demand. -->
+  <section id="practice">
+    <h2>Worked example and practice <span class="section-time">{{N}} min</span></h2>
+    <!-- The worked example plays out in phases: a stepper figure whose SVG parts appear one phase at a time
+         (data-step on each <g>), with a caption per phase. Back, Next and Play move through it; each new phase
+         fades in and is highlighted while the earlier ones stay, so the picture builds up the way the process does.
+         Without scripts, or in print, every phase shows at once. The numbered steps under it give the reasons. -->
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>{{THE PROBLEM}}</p>
+      <figure class="stepper" data-stepper>
+        <svg viewBox="0 0 640 220" role="img" aria-labelledby="step1-title">
+          <title id="step1-title">{{WHAT THE WHOLE PROCESS SHOWS}}</title>
+          <g data-step="1" stroke="currentColor" stroke-width="2" fill="none">
+            <rect x="20" y="70" width="160" height="70" rx="8" style="fill: var(--ok-soft)"/>
+            <text x="100" y="112" fill="currentColor" stroke="none" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">{{PHASE 1}}</text>
+          </g>
+          <g data-step="2" stroke="currentColor" stroke-width="2" fill="none">
+            <line x1="180" y1="105" x2="236" y2="105"/>
+            <rect x="240" y="70" width="160" height="70" rx="8" style="fill: var(--accent-soft)"/>
+            <text x="320" y="112" fill="currentColor" stroke="none" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">{{PHASE 2}}</text>
+          </g>
+          <g data-step="3" stroke="currentColor" stroke-width="2" fill="none">
+            <line x1="400" y1="105" x2="456" y2="105"/>
+            <rect x="460" y="70" width="160" height="70" rx="8" style="fill: var(--warn-soft)"/>
+            <text x="540" y="112" fill="currentColor" stroke="none" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">{{PHASE 3}}</text>
+          </g>
+        </svg>
+        <ol class="step-captions">
+          <li>{{WHAT HAPPENS IN PHASE 1, AND WHAT TO NOTICE}}</li>
+          <li>{{WHAT HAPPENS IN PHASE 2, AND WHAT CHANGED}}</li>
+          <li>{{WHAT HAPPENS IN PHASE 3, AND THE RESULT}}</li>
+        </ol>
+        <div class="step-controls">
+          <button type="button" data-step-back>Back</button>
+          <span class="step-count" aria-live="polite"></span>
+          <button type="button" data-step-next>Next</button>
+          <button type="button" data-step-play>Play</button>
+        </div>
+      </figure>
+      <ol>
+        <li>{{STEP, WITH THE REASON FOR IT}}</li>
+        <li>{{STEP, WITH THE REASON FOR IT}}</li>
+        <li>{{STEP, WITH THE REASON FOR IT}}</li>
+      </ol>
+    </div>
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p>{{A SIMILAR PROBLEM, WITH THE FIRST STEP GIVEN AND THE REST LEFT TO THE LEARNER}}</p>
+      <details>
+        <summary>Show a solution</summary>
+        <p>{{THE SOLUTION, STEP BY STEP}}</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Final check: did the whole lesson stick? Three versions (data-version 1, 2, 3) with the same number of items
+       on the same sections and different questions in each. The page shows one version per visit, rotating, and
+       shuffles every item's options, so a learner cannot pass by remembering answers or positions.
+       Each item names the section it tests (data-section is that section's id); every option has a data-why,
+       shown after scoring, that says why it is right or why it is tempting but wrong. Scoring lists a reread link
+       for every miss, and a score under the pass mark (data-pass, a share) opens the next version.
+       All items are new: not the section checks, not the repairs' retries, and not the quiz file's items. -->
+  <section id="final-check">
+    <h2>Final check <span class="section-time">{{N}} min</span></h2>
+    <p>Answer every question, then score it. You'll see why each answer is right or wrong, and which section to reread for each miss. Under 80%, reread those sections and take another version, which asks different questions. Each visit starts on a different version.</p>
+
+    <div class="final-form" data-final data-version="1" data-pass="0.8" hidden>
+      <span class="label">Final check, version 1 of 3</span>
+      <div class="final-item" data-section="s1">
+        <p>{{A QUESTION ON SECTION 1'S IDEA}}</p>
+        <ul class="choices">
+          <li><button type="button" data-correct="false" data-why="{{WHY THIS IS TEMPTING BUT WRONG}}">{{OPTION}}</button></li>
+          <li><button type="button" data-correct="true" data-why="{{WHY THIS IS RIGHT}}">{{OPTION}}</button></li>
+          <li><button type="button" data-correct="false" data-why="{{WHY THIS IS TEMPTING BUT WRONG}}">{{OPTION}}</button></li>
+        </ul>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+      <!-- ...one or two .final-item per section, five to eight in all. -->
+      <button type="button" class="score-final">Score my answers</button>
+      <div class="final-result" aria-live="polite"></div>
+    </div>
+
+    <!-- Versions 2 and 3: the same shape, the same number of items on the same sections, and new questions,
+         not rewordings of another version. -->
+    <div class="final-form" data-final data-version="2" data-pass="0.8" hidden>
+      <span class="label">Final check, version 2 of 3</span>
+      <!-- ...items... -->
+      <button type="button" class="score-final">Score my answers</button>
+      <div class="final-result" aria-live="polite"></div>
+    </div>
+    <div class="final-form" data-final data-version="3" data-pass="0.8" hidden>
+      <span class="label">Final check, version 3 of 3</span>
+      <!-- ...items... -->
+      <button type="button" class="score-final">Score my answers</button>
+      <div class="final-result" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">2 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>{{KEY IDEA}}</li>
+        <li>{{KEY IDEA}}</li>
+        <li>{{KEY IDEA}}</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> {{A PROMPT TO EXPLAIN THE MAIN IDEA WITHOUT LOOKING}}</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read or watch next:</strong> <a href="{{PRIMARY SOURCE URL}}">{{PRIMARY SOURCE TITLE}}</a>, {{WHY IT IS THE BEST NEXT STEP}}.</p>
+    <ul>
+      <li><a href="{{SOURCE URL}}">{{SOURCE TITLE}}</a>: {{WHAT IT COVERS}}</li>
+      <li><a href="{{SOURCE URL}}">{{SOURCE TITLE}}</a>: {{WHAT IT COVERS}}</li>
+    </ul>
+    <p><strong>Test it with others:</strong> <a href="{{COMMUNITY URL}}">{{COMMUNITY}}</a>, {{WHAT TO ASK OR SHARE THERE}}.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>A short quiz on this lesson is ready (quiz {{QUIZ NUMBER}}): ask me for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script>
+  // Scripts run: let the CSS hide stepper phases and show their controls (without scripts every phase shows).
+  document.documentElement.classList.add("js");
+
+  // Steppers: a worked example that builds up one phase at a time. Earlier phases stay dimmed, the
+  // current one is highlighted and its caption shown. Play advances every few seconds until the end.
+  document.querySelectorAll("[data-stepper]").forEach(function (fig) {
+    var steps = fig.querySelectorAll("[data-step]");
+    var captions = fig.querySelectorAll(".step-captions li");
+    var count = fig.querySelector(".step-count");
+    var back = fig.querySelector("[data-step-back]");
+    var next = fig.querySelector("[data-step-next]");
+    var play = fig.querySelector("[data-step-play]");
+    var total = Math.max(captions.length, steps.length ? Math.max.apply(null, Array.prototype.map.call(steps, function (s) {
+      return parseInt(s.getAttribute("data-step"), 10) || 1;
+    })) : 0);
+    var current = 1, timer = null;
+    function render() {
+      steps.forEach(function (s) {
+        var n = parseInt(s.getAttribute("data-step"), 10) || 1;
+        s.classList.toggle("shown", n < current);
+        s.classList.toggle("current", n === current);
+      });
+      captions.forEach(function (c, i) { c.classList.toggle("current", i + 1 === current); });
+      if (count) { count.textContent = "Phase " + current + " of " + total; }
+      if (back) { back.disabled = current <= 1; }
+      if (next) { next.disabled = current >= total; }
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; if (play) { play.textContent = "Play"; } } }
+    if (back) { back.addEventListener("click", function () { stop(); if (current > 1) { current--; render(); } }); }
+    if (next) { next.addEventListener("click", function () { stop(); if (current < total) { current++; render(); } }); }
+    if (play) {
+      play.addEventListener("click", function () {
+        if (timer) { stop(); return; }
+        if (current >= total) { current = 1; render(); }
+        play.textContent = "Pause";
+        timer = setInterval(function () {
+          if (current >= total) { stop(); return; }
+          current++; render();
+        }, 2500);
+      });
+    }
+    render();
+  });
+
+  // Practice checks: mark the chosen option and explain it at once.
+  // A wrong option with data-gap also opens that gap's repair block, so the learner re-reads
+  // exactly the piece they missed and then retries it.
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll(":scope > .choices button[data-correct]");
+    var out = box.querySelector(":scope > .feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        var repair = right ? null : document.getElementById(button.getAttribute("data-gap") || "");
+        var why = button.getAttribute("data-why") || "";
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + why + (repair ? " The short re-read below fills this gap." : ""); }
+        if (repair) {
+          repair.open = true;
+          repair.classList.add("needed");
+          repair.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+    });
+  });
+
+  // Final check: three versions on the same sections. One is shown per visit, rotating through them
+  // (remembered in localStorage when the browser allows it), and every item's options are shuffled,
+  // so a retake tests understanding rather than memory of answers or positions.
+  (function () {
+    var forms = Array.prototype.slice.call(document.querySelectorAll("[data-final]"));
+    if (!forms.length) { return; }
+    var key = "final-check-version:" + location.pathname;
+    var start = 0;
+    try {
+      var last = parseInt(localStorage.getItem(key), 10);
+      start = isNaN(last) ? Math.floor(Math.random() * forms.length) : (last + 1) % forms.length;
+      localStorage.setItem(key, String(start));
+    } catch (e) {
+      start = Math.floor(Math.random() * forms.length);
+    }
+    var taken = 0;
+
+    function shuffle(list) {
+      var kids = Array.prototype.slice.call(list.children);
+      for (var i = kids.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = kids[i]; kids[i] = kids[j]; kids[j] = tmp;
+      }
+      kids.forEach(function (k) { list.appendChild(k); });
+    }
+
+    function show(index) {
+      var form = forms[index];
+      form.hidden = false;
+      taken++;
+      return form;
+    }
+
+    forms.forEach(function (form, index) {
+      var items = form.querySelectorAll(".final-item");
+      var result = form.querySelector(".final-result");
+      var scored = false;
+      items.forEach(function (item) {
+        var list = item.querySelector(".choices");
+        if (list) { shuffle(list); }
+        var buttons = item.querySelectorAll("button[data-correct]");
+        buttons.forEach(function (button) {
+          button.addEventListener("click", function () {
+            if (scored) { return; }
+            buttons.forEach(function (b) { b.classList.remove("picked"); });
+            button.classList.add("picked");
+          });
+        });
+      });
+
+      form.querySelector(".score-final").addEventListener("click", function () {
+        if (scored) { return; }
+        var unanswered = 0;
+        items.forEach(function (item) { if (!item.querySelector("button.picked")) { unanswered++; } });
+        result.textContent = "";
+        if (unanswered) {
+          result.textContent = "Answer all " + items.length + " questions first (" + unanswered + " left).";
+          return;
+        }
+        scored = true;
+        var right = 0, reread = {};
+        items.forEach(function (item) {
+          var picked = item.querySelector("button.picked");
+          var ok = picked.getAttribute("data-correct") === "true";
+          var correct = item.querySelector('button[data-correct="true"]');
+          picked.classList.add(ok ? "right" : "wrong");
+          if (correct) { correct.classList.add("right"); }
+          var feedback = item.querySelector(".feedback");
+          if (feedback) {
+            feedback.textContent = ok
+              ? "Yes. " + (picked.getAttribute("data-why") || "")
+              : "Not quite. " + (picked.getAttribute("data-why") || "") +
+                (correct ? " The right answer: " + (correct.getAttribute("data-why") || "") : "");
+          }
+          if (ok) { right++; return; }
+          var id = item.getAttribute("data-section");
+          var heading = document.querySelector("#" + id + " h2");
+          reread[id] = heading ? heading.firstChild.textContent.trim() : id;
+        });
+
+        var share = right / items.length;
+        var p = document.createElement("p");
+        p.textContent = "You got " + right + " of " + items.length + " (" + Math.round(share * 100) + "%).";
+        result.appendChild(p);
+        var ids = Object.keys(reread);
+        if (ids.length) {
+          var intro = document.createElement("p");
+          intro.textContent = "Reread these sections:";
+          var list = document.createElement("ul");
+          ids.forEach(function (id) {
+            var li = document.createElement("li");
+            var a = document.createElement("a");
+            a.href = "#" + id;
+            a.textContent = reread[id];
+            li.appendChild(a);
+            list.appendChild(li);
+          });
+          result.appendChild(intro);
+          result.appendChild(list);
+        }
+        var pass = parseFloat(form.getAttribute("data-pass") || "0.8");
+        var note = document.createElement("p");
+        if (share >= pass) {
+          note.textContent = "That's a pass: the lesson stuck. The quiz is ready when you are.";
+        } else if (taken < forms.length) {
+          var next = show((index + 1) % forms.length);
+          note.textContent = "Under " + Math.round(pass * 100) + "%: reread the sections above, then take the next version below, which asks different questions.";
+          result.appendChild(note);
+          next.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        } else {
+          note.textContent = "Still under " + Math.round(pass * 100) + "% after every version: reread those sections, and ask me in the chat about whatever is still unclear.";
+        }
+        result.appendChild(note);
+      });
+    });
+
+    show(start);
+  })();
+</script>
+</body>
+</html>

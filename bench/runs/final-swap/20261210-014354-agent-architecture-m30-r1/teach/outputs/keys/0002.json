@@ -1,0 +1,32 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": 7200,
+      "tolerance": 0,
+      "rationale": "Call 1 sends 3,000 + 200 = 3,200. Call 2 re-sends that plus the 100-token request and 700-token result, 4,000. Total 7,200. An answer of 4,000 counts only the last call, as if earlier input were not billed; 4,000 or less can also show the idea that the model keeps earlier text."
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "The model keeps nothing between calls, so a new chat knows only what the program saved and loads into the context."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "The error code needs exact-word matching and the scorching question needs matching by meaning, both over small chunks."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "Output counts toward the window: 190,000 + 30,000 exceeds 200,000, although the input alone fits."
+    },
+    {
+      "id": "q5",
+      "answer": 40000,
+      "tolerance": 2000,
+      "rationale": "30,000 words divided by 0.75 words per token is about 40,000 tokens. An answer of 22,500 multiplied instead of divided."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "In an agent the model directs the next step and when to stop. In a and b the code fixes the order and the loop; d is a single call. Picking b mistakes any loop for an agent. Review: who decides the next step, the code or the model."
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "Routing is a workflow: the model returns a label and code decides what each label does. b treats any model decision as agency. c has the right verdict for the wrong reason: the model does not run tools itself in an agent either. Review: a model making one choice inside a fixed design (routing)."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "The steps and their order are known, and consistency matters, so code should own the control flow and call the model only to interpret text. Varied wording or several tools do not call for an agent. Review: when a fixed workflow is the better choice."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "Troubleshooting has no path that can be written in advance, since each finding determines the next check. The other three have known steps, even where there are several. Review: when an agent is worth it."
+    },
+    {
+      "id": "q5",
+      "answer": 200,
+      "tolerance": 0,
+      "rationale": "Design A makes 2 model calls per question. Design B makes 3 (lookup, lookup, answer). It saves 1 per question, 200 in total. 400 counts A as one call or B as four; 600 is B's total, not the saving. Review: counting model calls and cost."
+    },
+    {
+      "id": "q6",
+      "answer": "Make code run the training check before any booking, so the model cannot skip it.",
+      "accepted": [
+        "Put the check inside book_machine so code refuses untrained students and the model cannot skip it",
+        "Use a fixed workflow where code checks training first and only then books, so the model cannot skip the check"
+      ],
+      "rationale": "Full credit needs both: (1) code enforces the check, either as a fixed step before booking or inside book_machine, and (2) the reason: the model cannot skip what code controls, whereas a prompt is only an instruction. A stronger prompt or bigger model is wrong. Review: instructions in a prompt vs steps written in code."
+    }
+  ]
+}

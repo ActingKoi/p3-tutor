@@ -1,0 +1,165 @@
+{
+  "duration_api_ms": 898413,
+  "stop_reason": "end_turn",
+  "session_id": "2e92cc8d-4d4f-4f3c-b50d-437686cd15ee",
+  "total_cost_usd": 2.3546018600000003,
+  "usage": {
+    "input_tokens": 26,
+    "cache_creation_input_tokens": 183417,
+    "cache_read_input_tokens": 1161653,
+    "output_tokens": 92063,
+    "output_tokens_details": {
+      "thinking_tokens": 12905
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 183417,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 695,
+        "cache_read_input_tokens": 191331,
+        "cache_creation_input_tokens": 7280,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 7280
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 40,
+      "outputTokens": 108195,
+      "cacheReadInputTokens": 1302025,
+      "cacheCreationInputTokens": 297881,
+      "webSearchRequests": 0,
+      "costUSD": 2.2320605000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 23544,
+      "cacheCreationEphemeral5mInputTokens": 114464,
+      "cacheCreationEphemeral1hInputTokens": 183417,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 295084,
+      "outputTokens": 59377,
+      "cacheReadInputTokens": 774221,
+      "cacheCreationInputTokens": 124818,
+      "webSearchRequests": 4,
+      "costUSD": 0.12254136,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 28472,
+      "cacheCreationEphemeral5mInputTokens": 124818,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Glob",
+      "tool_use_id": "toolu_01A4iWhBqmCNwRq5NDtVH4Bu",
+      "tool_input": {
+        "pattern": "{learning-records,lessons,quizzes,keys,assets,cheatsheets,drafts,review-records,grades,submissions}/**"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 5,
+    "requested": {
+      "background": 0,
+      "foreground": 5,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 5,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "researcher": 2,
+      "planner": 1,
+      "lesson-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 107,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**TL;DR:** the lesson is ready at `lessons/0001-context-and-memory.html`, and quiz 0002 is ready when you are.\n\n**It covers:**\n- What fills the context window, including tokens.\n- Why each step re-sends the history and costs money.\n- Why a fuller window performs worse.\n- What goes in notes and official records between sessions.\n- Retrieval from long manuals.\n\n**Before you rely on it:**\n- **Length:** it's about 4,200 words by estimate, including all repair boxes and three final-check versions. If you answer correctly, you read less. Ask if you want a shorter one.\n- **Sources:** they are almost all Anthropic's documentation and articles, plus an OpenAI help page for token size. Treat API details as one vendor's.\n- **Design advice:** keeping training status in a staff-only record is my recommendation, not a sourced fact. Confirm it with your team.\n- **Not tested:** I haven't opened the page in a browser, so check that the buttons and stepper work.\n\n**Also:** your two attempts at quiz 0001 are still ungraded. Ask me to grade them before you take quiz 0002.\n\nAsk me anything about the lesson.",
+  "ttft_ms": 1124,
+  "type": "result",
+  "duration_ms": 875343,
+  "uuid": "2a48a77a-2ded-4bdd-9d7e-8f8ef522da62",
+  "ttft_stream_ms": 721,
+  "time_to_request_ms": 292,
+  "first_content_frame_ms": 722,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 40,
+      "outputTokens": 108195,
+      "cacheReadInputTokens": 1302025,
+      "cacheCreationInputTokens": 297881,
+      "webSearchRequests": 0,
+      "costUSD": 2.2320605000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 23544,
+      "cacheCreationEphemeral5mInputTokens": 114464,
+      "cacheCreationEphemeral1hInputTokens": 183417,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 295084,
+      "outputTokens": 59377,
+      "cacheReadInputTokens": 774221,
+      "cacheCreationInputTokens": 124818,
+      "webSearchRequests": 4,
+      "costUSD": 0.12254136,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 28472,
+      "cacheCreationEphemeral5mInputTokens": 124818,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-31T21:24:34.844Z",
+  "written_at": "2026-12-10T01:58:30.123Z"
+}

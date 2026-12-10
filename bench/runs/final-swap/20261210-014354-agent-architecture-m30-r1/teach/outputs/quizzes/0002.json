@@ -1,0 +1,57 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in your assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Your assistant's instructions and tool definitions total 3,000 tokens and a student's question is 200 tokens. On the first call the model requests one tool (the request is 100 tokens); the tool result is 700 tokens. On the second call the model writes its final answer. With no caching, how many input tokens are billed across the two calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Tuesday a student asked your assistant to remind them about resin printer training at their next visit, and that chat otherwise worked normally. In a new chat on Friday the assistant knows nothing about it. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "Nothing from Tuesday was saved outside that one chat"},
+        {"id": "b", "text": "The model's training ended before the Tuesday chat happened"},
+        {"id": "c", "text": "The Tuesday chat grew past the model's context window"},
+        {"id": "d", "text": "The prompt cache expired and wiped the model's memory"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Students ask your assistant both \"What does error E-42 mean?\" and \"Why do my cut edges look scorched?\", where the manual calls scorching \"thermal discoloration\". Which search setup best serves both questions?",
+      "options": [
+        {"id": "a", "text": "Meaning search only, with each whole manual as one chunk"},
+        {"id": "b", "text": "Keyword search only, run over the titles of the manuals"},
+        {"id": "c", "text": "Keyword search and meaning search, run over manual chunks"},
+        {"id": "d", "text": "No search at all, with every manual sent each call"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A model has a 200,000-token context window. Your request carries 190,000 tokens of input, and the task needs a reply of about 30,000 tokens. What is the problem?",
+      "options": [
+        {"id": "a", "text": "There is none, since only input counts against the window"},
+        {"id": "b", "text": "The reply cannot fit, since output shares the same window"},
+        {"id": "c", "text": "The request is rejected, since the input alone is too long"},
+        {"id": "d", "text": "There is none, since the reply is stored outside the window"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A machine manual is 30,000 English words long. Using the rule of thumb that one token is about three quarters of a word, about how many tokens would it take up if pasted into a request?",
+      "unit": "tokens"
+    }
+  ]
+}

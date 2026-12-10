@@ -1,0 +1,74 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows vs agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A company is automating expense claims. Which of these designs is an agent?",
+      "options": [
+        {"id": "a", "text": "Code has the model read the receipt, then checks policy, then has it draft a reply"},
+        {"id": "b", "text": "Code has the model read the receipt, and repeats that call until the output is valid"},
+        {"id": "c", "text": "The model reads the claim, then picks each next lookup and decides when to stop"},
+        {"id": "d", "text": "The model reads a long prompt of policy rules, then writes its verdict in one reply"}
+      ],
+      "review": "Workflows vs agents: control flow"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In a help desk system, the model labels each ticket \"billing\", \"login\" or \"other\". Code then runs the steps written for that label. A teammate says, \"The model chooses the path, so this is an agent.\" What is the best reply?",
+      "options": [
+        {"id": "a", "text": "It is a workflow: code fixes every path, and the model only picks a label"},
+        {"id": "b", "text": "It is an agent: the model made a decision that changed which steps ran"},
+        {"id": "c", "text": "It is a workflow: the model cannot run any of the steps in a path itself"},
+        {"id": "d", "text": "It is an agent: the system has several paths instead of one straight line"}
+      ],
+      "review": "Workflows vs agents: routing"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every supplier invoice goes through the same four steps in the same order: read it, match it to a purchase order, check the total, file it. Invoices are worded in many different ways, and auditors want every one handled consistently. Which design fits best?",
+      "options": [
+        {"id": "a", "text": "An agent, because invoices that vary in wording need a model to plan the steps"},
+        {"id": "b", "text": "An agent, because a job with four separate steps needs a model in charge of them"},
+        {"id": "c", "text": "Plain code alone, because a fixed order of steps leaves a model nothing to do"},
+        {"id": "d", "text": "A fixed workflow, because the order is known and only some steps need a model"}
+      ],
+      "review": "Choosing between workflows and agents"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your makerspace assistant handles several kinds of request. For which one is an agent most justified over a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Booking a slot for a student who has given the machine, date and start time"},
+        {"id": "b", "text": "Working out why a student's 3D print failed, whatever the cause turns out to be"},
+        {"id": "c", "text": "Sending a reminder each evening to every student with a booking the next day"},
+        {"id": "d", "text": "Telling a student what hours the makerspace is open on the day they name"}
+      ],
+      "review": "Choosing between workflows and agents"
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Two designs handle a booking question that needs the calendar and the training record. Design A: one model call reads the question, code does both lookups, and one model call writes the answer. Design B: each model call either requests exactly one lookup or writes the final answer, and it does both lookups before answering. How many model calls does Design A save over 200 such questions?",
+      "unit": "model calls",
+      "review": "When a fixed workflow is the better choice: counting model calls and cost"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your assistant is an agent with check_training and book_machine tools. Its prompt says to check training before booking, but sometimes it books without checking. In one or two sentences, how would you redesign booking so the check cannot be skipped, and why does that work?",
+      "review": "Workflows vs agents: control flow"
+    }
+  ]
+}
