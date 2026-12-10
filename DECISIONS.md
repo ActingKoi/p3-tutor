@@ -57,7 +57,7 @@ The lesson didn't get better by my own ratings: they were already high and staye
 Which components did `final` keep and which did it drop, and what rule did you use to decide?
 Then name one change anywhere on the ladder that did not pay off: what you expected, what you measured, and what you did about it.
 
-The final didn't drop any components and kept all four. The rule I used to decide was if it was slightly helpful then the cost didn't matter as long as the learner benefitted. I expected better lessons and lower cost but I rated the lessons about the same while the lesson tokens rose 44%. I still kept it though because my initial ratings were biased and they were slightly better but not enough to warrant a whole number change. These are still kept because the grade reviewer still benefitted the learner and the personalized feedback is nice. 
+The final didn't drop any components and kept all four skills and 6 subagents. The rule I used to decide was if it was slightly helpful then the cost didn't matter as long as the learner benefitted. I expected better lessons and lower cost but I rated the lessons about the same while the lesson tokens rose 44%. I still kept it though because my initial ratings were biased and they were slightly better but not enough to warrant a whole number change. These are still kept because the grade reviewer still benefitted the learner and the personalized feedback is nice. 
 
 ---
 
@@ -115,4 +115,4 @@ What you tried, what it showed, and the one number that says so.
 For the length study, give the outcome your `PREREG.md` rule points to.
 If you did not take a stretch, write "No stretch."
 
-I tried a personalization swap run where I changed the preferences of the tutor to one that is short, concise, and looked at the bbig picture first. Even though the lesson went from 5409 to 3357 words, the quality still held as the facts went up, agreements stayed the same at 1 and the behavior range was above the final run going from 0.33-0.50 to 0.67. The run can't be decisively better in general because the length ratio is at the bare minimum and its 1 run against two final runs. 
+I tried a personalization swap run where I changed the preferences of the tutor to one that is short, concise, and looked at the big picture first. Even though the lesson went from 5409 to 3357 words, the quality still held as the facts went up, agreements stayed the same at 1 and the behavior range was above the final run going from 0.33-0.50 to 0.67. The run can't be decisively better in general because the length ratio is at the bare minimum and its 1 run against two final runs. 
